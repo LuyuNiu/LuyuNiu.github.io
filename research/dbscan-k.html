@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBSCAN+K: Cost-Aware Marker Detection for Intraday Trading · Luyu Niu</title>
+<meta name="description" content="Luyu Niu, Ph.D. student in Computer Science at Baylor University. LLM reliability, representation learning, machine learning for finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><script>
+(function(){var k='lang',l=localStorage.getItem(k)||((navigator.language||'').indexOf('zh')===0?'zh':'en');
+function s(x){document.documentElement.setAttribute('data-lang',x);document.documentElement.lang=x==='zh'?'zh-CN':'en';localStorage.setItem(k,x);}
+s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-btn')){s(document.documentElement.getAttribute('data-lang')==='zh'?'en':'zh');}});})();
+</script><script defer src="../fx.js"></script>
+</head><body><nav class="nav"><div class="wrap nav-in"><a class="logo" href="../index.html">Luyu Niu<span class="zh-name"> · 牛鲁豫</span></a>
+<div class="nav-right"><div class="nav-links"><a href="../index.html#research"><span class="en">← All research</span><span class="zh">← 全部研究</span></a></div>
+<button class="lang-btn" aria-label="Switch language"><span class="en">中文</span><span class="zh">EN</span></button></div></div></nav>
+<header class="paper-hero"><div class="wrap narrow">
+ <div class="card-top"><span class="venue">ACM ICAIF 2026</span><span class="status s-ok"><span class="en">Accepted</span><span class="zh">已录用</span></span></div>
+ <h1><span class="en">DBSCAN+K: Cost-Aware Marker Detection for Intraday Trading</span><span class="zh">DBSCAN+K：考虑交易成本的日内交易信号检测</span></h1>
+ <p class="authors"><b>Luyu Niu</b>, Henry Han · <span class="en">First author</span><span class="zh">第一作者</span></p>
+ <div class="actions"><a class="btn primary" href="../papers/DBSCAN_K_ICAIF2026.pdf" download><svg viewBox="0 0 24 24"><path d="M12 16 6 10h4V3h4v7h4l-6 6zM4 19h16v2H4z"/></svg><span class="en">Download PDF</span><span class="zh">下载 PDF</span></a><a class="btn" href="https://github.com/LuyuNiu/dbscan-k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span class="en">Code</span><span class="zh">代码</span></a></div>
+</div></header>
+<main class="wrap narrow paper">
+ <figure class="hero-fig reveal zoom"><img src="../assets/icaif.png" alt=""></figure>
+ <p class="tldr"><b><span class="en">In one sentence</span><span class="zh">一句话总结</span></b><span class="en">A filter that keeps only the strongest trading signals, and gets stricter as trading costs rise.</span><span class="zh">一个只保留最强交易信号的筛选方法，交易成本越高，筛得越严。</span></p>
+ <div class="stats reveal"><div><b>35</b><span><span class="en">U.S. stocks</span><span class="zh">只美股</span></span></div><div><b>12.4–14.3</b><span><span class="en">pp higher net return</span><span class="zh">个百分点净收益提升</span></span></div><div><b>17% vs 1%</b><span><span class="en">ours vs random control</span><span class="zh">我们 vs 随机对照</span></span></div></div>
+ <div class="reveal"><h2><span class="en">The problem</span><span class="zh">要解决的问题</span></h2><p><span class="en">A detector based on t-SNE and DBSCAN marks many intraday buy and sell points. Once you pay transaction costs, most of those trades lose money.</span><span class="zh">基于 t-SNE 和 DBSCAN 的检测方法会标出很多日内买卖点。一旦算上交易成本，大部分交易其实是亏的。</span></p></div>
+ <h2><span class="en">What we did</span><span class="zh">我们的方法</span></h2><ol class="steps reveal"><li><span class="en">Map 5-minute price bars onto a 2D embedding and find outlying points with DBSCAN.</span><span class="zh">把 5 分钟 K 线映射到二维平面，用 DBSCAN 找出离群的点。</span></li><li><span class="en">Score each candidate by how isolated it is and how much the embedding distorts it.</span><span class="zh">按离群程度和投影失真程度给每个候选点打分。</span></li><li><span class="en">Keep only the top share, and lower that share as trading cost goes up, using one rule for every stock.</span><span class="zh">只保留得分最高的一部分；成本越高，保留得越少。所有股票用同一条规则。</span></li></ol>
+ <h2><span class="en">Key results</span><span class="zh">主要结果</span></h2><ul class="results reveal"><li><span class="en">Tested on 35 U.S. stocks from all 11 GICS sectors, 60 trading days of 5-minute bars, costs from 0 to 2 bp.</span><span class="zh">在 35 只美股上测试，覆盖全部 11 个 GICS 行业，60 个交易日的 5 分钟数据，成本从 0 到 2 bp。</span></li><li><span class="en">Mean net return is 12.4 to 14.3 percentage points higher than the original detector, and it wins on every stock at every cost level.</span><span class="zh">平均净收益比原方法高 12.4 到 14.3 个百分点，每只股票、每个成本水平都更好。</span></li><li><span class="en">A random control with the same number of trades earns 1%, versus 17% for ours. The gain comes from where we trade, not how often.</span><span class="zh">交易次数相同的随机对照只赚 1%，我们是 17%。收益来自买卖点选得准，而不是交易次数。</span></li><li><span class="en">Highest return, highest Sharpe ratio and lowest maximum drawdown among the seven methods compared.</span><span class="zh">在对比的七种方法中，收益最高、夏普比率最高、最大回撤最低。</span></li></ul>
+ <a class="next" href="llm-certainty.html"><small><span class="en">Next paper</span><span class="zh">下一篇</span></small><b><span class="en">Training Small Agents to Act on Outdated Information</span><span class="zh">训练小模型 Agent 识别过时信息</span> →</b></a>
+</main>
+<footer class="footer slim"><div class="wrap"><div class="social light">
+<a href="https://scholar.google.com/citations?user=Rb_cmcgAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3z"/></svg>Google Scholar</a>
+<a href="https://github.com/LuyuNiu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/niu-luyu-379399288" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+<a href="mailto:xiaohuanxiongcat@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9z"/></svg>Email</a></div><small>© 2026 Luyu Niu</small></div></footer>
+</body></html>

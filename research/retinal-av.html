@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Retinal Artery/Vein Classification with Dense Color-Invariant Feature Learning · Luyu Niu</title>
+<meta name="description" content="Luyu Niu, Ph.D. student in Computer Science at Baylor University. LLM reliability, representation learning, machine learning for finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><script>
+(function(){var k='lang',l=localStorage.getItem(k)||((navigator.language||'').indexOf('zh')===0?'zh':'en');
+function s(x){document.documentElement.setAttribute('data-lang',x);document.documentElement.lang=x==='zh'?'zh-CN':'en';localStorage.setItem(k,x);}
+s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-btn')){s(document.documentElement.getAttribute('data-lang')==='zh'?'en':'zh');}});})();
+</script><script defer src="../fx.js"></script>
+</head><body><nav class="nav"><div class="wrap nav-in"><a class="logo" href="../index.html">Luyu Niu<span class="zh-name"> · 牛鲁豫</span></a>
+<div class="nav-right"><div class="nav-links"><a href="../index.html#research"><span class="en">← All research</span><span class="zh">← 全部研究</span></a></div>
+<button class="lang-btn" aria-label="Switch language"><span class="en">中文</span><span class="zh">EN</span></button></div></div></nav>
+<header class="paper-hero"><div class="wrap narrow">
+ <div class="card-top"><span class="venue">Neural Computing and Applications 2024</span><span class="status s-ok"><span class="en">Published</span><span class="zh">已发表</span></span></div>
+ <h1><span class="en">Efficient Retinal Artery/Vein Classification with Dense Color-Invariant Feature Learning</span><span class="zh">基于颜色不变特征学习的高效视网膜动静脉分类</span></h1>
+ <p class="authors">Xiaojuan Chen, <b>Luyu Niu</b>, Song Guo · <span class="en">Second author</span><span class="zh">第二作者</span></p>
+ <div class="actions"><a class="btn primary" href="../papers/EAV-Net_NCA2024.pdf" download><svg viewBox="0 0 24 24"><path d="M12 16 6 10h4V3h4v7h4l-6 6zM4 19h16v2H4z"/></svg><span class="en">Download PDF</span><span class="zh">下载 PDF</span></a><a class="btn" href="https://doi.org/10.1007/s00521-024-10696-z" target="_blank" rel="noopener"><span class="en">Publisher page ↗</span><span class="zh">出版社页面 ↗</span></a><a class="btn" href="https://github.com/guomugong/EAV-Net" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span class="en">Code</span><span class="zh">代码</span></a></div>
+</div></header>
+<main class="wrap narrow paper">
+ <figure class="hero-fig reveal zoom"><img src="../assets/nca.png" alt=""></figure>
+ <p class="tldr"><b><span class="en">In one sentence</span><span class="zh">一句话总结</span></b><span class="en">Label each retinal vessel as artery (red) or vein (blue), and stay accurate when image colors change.</span><span class="zh">把每根视网膜血管分成动脉（红）或静脉（蓝），图像颜色变化时也能分准。</span></p>
+ <div class="stats reveal"><div><b>96.59%</b><span><span class="en">accuracy, AV-DRIVE</span><span class="zh">AV-DRIVE 准确率</span></span></div><div><b>97.28%</b><span><span class="en">accuracy, WIDE</span><span class="zh">WIDE 准确率</span></span></div><div><b>99.34%</b><span><span class="en">accuracy, HRF</span><span class="zh">HRF 准确率</span></span></div></div>
+ <div class="reveal"><h2><span class="en">The problem</span><span class="zh">要解决的问题</span></h2><p><span class="en">Changes in retinal arteries and veins are early signs of diabetes and high blood pressure. Existing models often break vessels apart or mix up arteries and veins, especially in low-contrast images.</span><span class="zh">视网膜动静脉的变化是糖尿病和高血压的早期信号。现有模型容易把血管断开，或把动静脉搞混，在低对比度图像上更明显。</span></p></div>
+ <h2><span class="en">What we did</span><span class="zh">我们的方法</span></h2><ol class="steps reveal"><li><span class="en">A multi-scale convolution block with strip depthwise separable convolutions, which learns vessel features with fewer parameters.</span><span class="zh">多尺度卷积模块，配合条形深度可分离卷积，用更少的参数学习血管特征。</span></li><li><span class="en">Color-invariant feature learning: an image and its color-shifted copy should give the same features and predictions.</span><span class="zh">颜色不变特征学习：原图和变色后的图，特征和预测都应一致。</span></li></ol>
+ <h2><span class="en">Key results</span><span class="zh">主要结果</span></h2><ul class="results reveal"><li><span class="en">Accuracy of 96.59%, 97.28% and 99.34% on AV-DRIVE, WIDE and HRF.</span><span class="zh">在 AV-DRIVE、WIDE、HRF 上准确率分别为 96.59%、97.28% 和 99.34%。</span></li><li><span class="en">State-of-the-art results on all three datasets at the time of publication.</span><span class="zh">发表时在三个数据集上均达到当时最好水平。</span></li></ul>
+ <a class="next" href="dbscan-k.html"><small><span class="en">Next paper</span><span class="zh">下一篇</span></small><b><span class="en">DBSCAN+K: Cost-Aware Marker Detection for Intraday Trading</span><span class="zh">DBSCAN+K：考虑交易成本的日内交易信号检测</span> →</b></a>
+</main>
+<footer class="footer slim"><div class="wrap"><div class="social light">
+<a href="https://scholar.google.com/citations?user=Rb_cmcgAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3z"/></svg>Google Scholar</a>
+<a href="https://github.com/LuyuNiu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/niu-luyu-379399288" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+<a href="mailto:xiaohuanxiongcat@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9z"/></svg>Email</a></div><small>© 2026 Luyu Niu</small></div></footer>
+</body></html>
