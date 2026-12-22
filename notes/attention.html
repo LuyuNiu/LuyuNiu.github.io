@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注意力函数：点一行看一步 · Luyu Niu</title>
+<meta name="description" content="点开四行 attention 代码里的任意一段，看这一步执行完，数字变成了什么。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../notes.css"><script>
+(function(){var k='lang',l=localStorage.getItem(k)||((navigator.language||'').indexOf('zh')===0?'zh':'en');
+function s(x){document.documentElement.setAttribute('data-lang',x);document.documentElement.lang=x==='zh'?'zh-CN':'en';localStorage.setItem(k,x);}
+s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-btn')){s(document.documentElement.getAttribute('data-lang')==='zh'?'en':'zh');}});})();
+</script><script defer src="../fx.js"></script>
+</head><body><nav class="nav"><div class="wrap nav-in"><a class="logo" href="../index.html">Luyu Niu<span class="zh-name"> · 牛鲁豫</span></a>
+<div class="nav-right"><div class="nav-links"><a class="keep" href="index.html"><span class="en">← All notes</span><span class="zh">← 全部笔记</span></a></div>
+<button class="lang-btn" aria-label="Switch language"><span class="en">中文</span><span class="zh">EN</span></button></div></div></nav>
+<header class="paper-hero nt-hero"><div class="wrap"><span class="venue"><span class="en">Transformer</span><span class="zh">Transformer</span></span>
+ <h1><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span></h1><p class="nt-lang en">This note is written in Chinese.</p></div></header>
+<main class="wrap nt" lang="zh-CN">
+<p class="nt-sub">这是完整代码。点带虚线的那一段，就能看到这一步执行完，数变成了什么。例子从头到尾是同一个：苹果、香蕉、椅子。</p>
+<div class="nt-grid">
+<div class="nt-left">
+<pre id="code"><span class="dim">def attention(query, key, value):</span>
+    <span class="seg" role="button" tabindex="0" data-s="1">d_k = query.size(-1)</span>
+    <span class="seg" role="button" tabindex="0" data-s="3">scores = torch.matmul(query,</span> <span class="seg" role="button" tabindex="0" data-s="2">key.transpose(-2, -1)</span><span class="seg" role="button" tabindex="0" data-s="3">)</span> <span class="seg" role="button" tabindex="0" data-s="4">/ math.sqrt(d_k)</span>
+    <span class="seg" role="button" tabindex="0" data-s="5">p_attn = scores.softmax(dim=-1)</span>
+    <span class="seg" role="button" tabindex="0" data-s="8">return torch.matmul(p_attn, value), p_attn</span></pre>
+<div class="nt-steps" id="steps"></div>
+<div class="nt-nav"><button id="prev">← 上一步</button><button id="next">下一步 →</button></div>
+</div>
+<div class="nt-panel" id="detail" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+// ---------- the example's numbers and the text of every step ----------
+const W=['苹果','香蕉','椅子'];
+const Q=[[1,0],[0.8,0.2],[0,1]];
+const KT=[[1,0.8,0],[0,0.2,1]];
+const DOT=[[1,0.8,0],[0.8,0.68,0.2],[0,0.2,1]];
+const SC=[[0.71,0.57,0],[0.57,0.48,0.14],[0,0.14,0.71]];
+const EX=[[2.03,1.76,1],[1.76,1.62,1.15],[1,1.15,2.03]];
+const SUM=[[4.79],[4.53],[4.18]];
+const P=[[0.42,0.37,0.21],[0.39,0.36,0.25],[0.24,0.28,0.49]];
+const V=[[10],[5],[2]];
+const OUT=[[6.49],[6.18],[4.74]];
+const f=x=>Number.isInteger(x)&&Math.abs(x)>=2?String(x):x.toFixed(2);
+function tb(cap,cols,rows,data,mark){
+  let h='<div class="tb"><div class="cap">'+cap+'</div><div class="sc"><table><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+  data.forEach((r,i)=>{h+='<tr><th class="r">'+rows[i]+'</th>'+r.map((x,j)=>'<td'+(mark&&mark(i,j)?' class="m"':'')+'>'+f(x)+'</td>').join('')+'</tr>'});
+  return h+'</table></div></div>';
+}
+const AR='<div class="arrow">→</div>';
+const F2=['水果','家具'];
+const S=[
+{t:'开始',n:'例子长什么样',line:'',h:()=>
+ '<p>一句话 3 个词。每个词用 2 个数表示：有多像水果，有多像家具。</p><div class="tbls">'+tb('Q（K 和它一样）',F2,W,Q)+tb('V：每个词要被取走的内容',['内容'],W,V)+'</div>'+
+ '<p class="shape">Q 的形状 (1, 3, 2)：1 句话，3 个词，每个词 2 个数。</p>'+
+ '<div class="note">自注意力里 Q 和 K 来自同一句话，这里先让它们完全一样，方便看。</div>'},
+{t:'第 1 行',n:'每个词几个数',line:'d_k = query.size(-1)',h:()=>
+ '<p>看 Q 的形状 (1, 3, 2)，<b>-1 就是取最后那个数</b>。</p><div class="tbls">'+tb('Q：每一行有 2 个数',F2,W,Q,(i,j)=>i===0)+'</div>'+
+ '<div class="note">结果：d_k = 2。意思是每个词有 2 个 feature。跟句子有几个词没关系。</div>'},
+{t:'2a',n:'把 K 转置',line:'key.transpose(-2, -1)',h:()=>
+ '<p>把行和列对调。原来一个词是一<b>行</b>，转完一个词变成一<b>列</b>。</p><div class="tbls">'+tb('转置前：3 行 2 列',F2,W,Q,(i,j)=>i===1)+AR+tb('转置后：2 行 3 列',W,F2,KT,(i,j)=>j===1)+'</div>'+
+ '<p class="shape">形状 (1, 3, 2) → (1, 2, 3)。-2 和 -1 指最后两个方向，只对调它们。</p>'+
+ '<div class="note">为什么要转：3×2 乘 3×2 乘不了。转成 2×3 之后，3×2 乘 2×3 中间的 2 对上了。黄色是香蕉，转之前横着，转之后竖着。</div>'},
+{t:'2b',n:'Q 乘 K 转置',line:'torch.matmul(query, key.transpose(-2, -1))',h:()=>
+ '<p>矩阵乘法 = 一行乘一列 = 一次点积。3 个词对 3 个词，一共 9 次点积。</p><div class="tbls">'+tb('Q',F2,W,Q,(i,j)=>i===1)+'<div class="arrow">×</div>'+tb('K 转置',W,F2,KT,(i,j)=>j===0)+'</div><div class="tbls">'+AR+tb('点积表：谁和谁有多像',W,W,DOT,(i,j)=>i===1&&j===0)+'</div>'+
+ '<div class="note">黄色那格：香蕉 · 苹果 = 0.8×1 + 0.2×0 = 0.80。行是"谁在看"，列是"看谁"。</div>'},
+{t:'2c',n:'除以 √dk',line:'/ math.sqrt(d_k)',h:()=>
+ '<p>d_k 是 2，√2 ≈ 1.41。每个数都除以 1.41。</p><div class="tbls">'+tb('除之前',W,W,DOT)+AR+tb('除之后 = scores 分数表',W,W,SC)+'</div>'+
+ '<div class="note">这一步只是把数整体缩小一点，谁大谁小的顺序不变。到这里第 2 行代码执行完了。</div>'},
+{t:'3a',n:'每个数算 e 的 x 次方',line:'scores.softmax(dim=-1)',h:()=>
+ '<p>softmax 的第一小步。每个数各算各的，互不影响。</p><div class="tbls">'+tb('scores',W,W,SC)+AR+tb('e 的 x 次方',W,W,EX)+'</div>'+
+ '<div class="note">比如苹果行第一格：e 的 0.71 次方 ≈ 2.03。分数是 0 的格子变成 1。</div>'},
+{t:'3b',n:'每一行自己加起来',line:'scores.softmax(dim=-1)',h:()=>
+ '<p><b>dim=-1 的意思就在这一步</b>：横着分组，一行是一组。</p><div class="tbls">'+tb('e 的 x 次方',W,W,EX,(i,j)=>i===1)+AR+tb('每行的总和',['总和'],W,SUM,(i,j)=>i===1)+'</div>'+
+ '<div class="note">香蕉这行：1.76 + 1.62 + 1.15 = 4.53。只加自己这一行，不管别的行。</div>'},
+{t:'3c',n:'除以自己那行的总和',line:'p_attn = scores.softmax(dim=-1)',h:()=>
+ '<p>每个数除以自己那一行的总和，得到权重。</p><div class="tbls">'+tb('e 的 x 次方',W,W,EX,(i,j)=>i===1)+AR+tb('p_attn 权重表',W,W,P,(i,j)=>i===1)+'</div>'+
+ '<div class="note">香蕉这行：1.76÷4.53 = 0.39，1.62÷4.53 = 0.36，1.15÷4.53 = 0.25。加起来是 1。意思是香蕉把 39% 的注意力给苹果，36% 给自己，25% 给椅子。</div>'},
+{t:'第 4 行',n:'用权重取 V',line:'return torch.matmul(p_attn, value), p_attn',h:()=>
+ '<p>权重表乘 V，就是加权求和。</p><div class="tbls">'+tb('p_attn',W,W,P,(i,j)=>i===1)+'<div class="arrow">×</div>'+tb('V',['内容'],W,V)+AR+tb('输出',['结果'],W,OUT,(i,j)=>i===1)+'</div>'+
+ '<div class="note">香蕉这行：0.39×10 + 0.36×5 + 0.25×2 = 6.18。<br>函数交回两样东西：这个输出，和权重表 p_attn 本身。</div>'}
+];
+// ---------- show one step ----------
+let cur=0;
+const $=id=>document.getElementById(id),code=$('code'),segs=[...document.querySelectorAll('.seg')];
+const SEG_OF={1:[1],2:[2],3:[3,2],4:[4],5:[5],6:[5],7:[5],8:[8]};  // step -> highlighted code segments
+function show(i){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  const s=S[cur];
+  $('detail').innerHTML='<h2>'+s.t+'：'+s.n+'</h2>'+(s.line?'<div class="line">'+s.line+'</div>':'')+s.h();
+  segs.forEach(e=>e.classList.toggle('on',(SEG_OF[cur]||[]).includes(+e.dataset.s)));
+  [...$('steps').children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+  $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
+  // on a narrow screen the code scrolls sideways: bring the highlighted part into view
+  const on=segs.filter(e=>e.classList.contains('on'));
+  if(!on.length){code.scrollLeft=0;return}
+  const x0=code.getBoundingClientRect().left-code.scrollLeft;
+  const l=on[0].getBoundingClientRect().left-x0,r=on[on.length-1].getBoundingClientRect().right-x0;
+  code.scrollLeft=r+16<=code.clientWidth?0:Math.min(l-16,r+16-code.clientWidth);
+}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.t;b.onclick=()=>show(i);$('steps').appendChild(b)});
+segs.forEach(e=>{e.onclick=()=>show(+e.dataset.s);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();show(+e.dataset.s)}}});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+show(0);
+})();
+</script>
+</main>
+<footer class="footer slim"><div class="wrap"><div class="social light">
+<a href="https://scholar.google.com/citations?user=Rb_cmcgAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3z"/></svg>Google Scholar</a>
+<a href="https://github.com/LuyuNiu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/niu-luyu-379399288" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+<a href="mailto:xiaohuanxiongcat@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9z"/></svg>Email</a></div><small>© 2026 Luyu Niu</small></div></footer>
+</body></html>
