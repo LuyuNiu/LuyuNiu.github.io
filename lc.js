@@ -138,9 +138,20 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&wor
 try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){works=false}
 draw();
 
+// ---------- short page: the full problem, English and Chinese each with its own button; both on = side by side ----------
+var full=[].slice.call(document.querySelectorAll('[data-full]'));
+function fullText(b,on){
+  b.setAttribute('aria-expanded',on);
+  var open=full.filter(function(x){return x.getAttribute('aria-expanded')==='true'}),box=$('problem');
+  box.hidden=!open.length;
+  full.forEach(function(x){box.classList.toggle('no-'+x.dataset.full,open.indexOf(x)<0)});
+}
+full.forEach(function(b){b.onclick=function(){fullText(b,b.getAttribute('aria-expanded')!=='true')}});
+
 // ---------- a link to something inside a closed box opens the box ----------
 function reveal(){
   var e=location.hash.length>1&&$(decodeURIComponent(location.hash.slice(1))),shut=false;
+  if(e&&e.hidden&&full.length&&e.id==='problem'){full.forEach(function(b){fullText(b,true)});shut=true}
   for(var p=e&&e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)p.open=shut=true;
   if(shut)e.scrollIntoView({behavior:'instant'});
 }

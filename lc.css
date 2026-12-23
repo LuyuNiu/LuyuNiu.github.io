@@ -169,7 +169,12 @@ html:has(.lc-con){scroll-behavior:auto} /* long page: jump straight to the conce
 
 /* short pages: one key idea; the rest waits in a closed box */
 .lc-one{font-size:18px;line-height:1.8}
-.nt .lc-orig{display:flex;gap:20px;font-size:14px}
+.nt .lc-orig{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:14px;margin-top:16px}
+.nt .lc-orig button{font-size:16px;font-weight:600;padding:11px 20px;border-radius:12px;border:2px solid var(--accent)}
+.nt .lc-orig button[aria-expanded=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.lc-prob{margin-top:16px;scroll-margin-top:84px}
+.lc-prob.no-e .lc-pair>[lang=en],.lc-prob.no-c .lc-pair>.z{display:none}
+.lc-prob.no-e .lc-pair,.lc-prob.no-c .lc-pair{grid-template-columns:minmax(0,1fr)}
 .lc-orig a{text-decoration:underline;text-underline-offset:3px}
 .lc-key{background:var(--rose);border-radius:18px;padding:22px 28px;margin-bottom:44px}
 .nt .lc-key h2{font:600 15px Inter,"Noto Sans SC",sans-serif;color:var(--muted);margin:0 0 8px}
