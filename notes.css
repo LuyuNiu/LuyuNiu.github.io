@@ -114,3 +114,9 @@ html[data-theme=dark] .nt pre{box-shadow:inset 0 0 0 1px var(--code-line)}
 .qz-qs li{border-top:1px solid var(--line)}
 .qz-qs a{display:block;padding:10px 0}
 @media(max-width:520px){.qz-find{flex:1 1 100%}.qz summary{padding:13px 16px;gap:8px}.qz-body{padding:0 16px 16px}}
+
+/* self-test page: company and knowledge-point filters */
+.qz-sel{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;color:var(--muted)}
+.qz-sel select,.qz-sel button{font:15px Inter,"Noto Sans SC",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;max-width:100%}
+.qz-sel button{cursor:pointer}
+.qz-co{color:var(--muted);font-size:14px;margin-bottom:10px}
