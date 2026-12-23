@@ -41,6 +41,7 @@
   if (!cv) return;
   var ctx = cv.getContext('2d'), W, H, DPR = Math.min(window.devicePixelRatio || 1, 2);
   var COLORS = ['#2f4b7c', '#b5577a', '#3fa874', '#d9894a', '#7a5fb5', '#3a9bb8'];
+  var DARK = ['#8fb0ee', '#e88fb2', '#63cf9b', '#eda968', '#ad95ea', '#66c4e0'], root = document.documentElement;
   var N = window.innerWidth < 820 ? 520 : 1100, P = [];
   var centers = COLORS.map(function (_, k) {
     var a = k / COLORS.length * Math.PI * 2;
@@ -62,7 +63,8 @@
   var px = -999, py = -999; window.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; tx = (e.clientX / window.innerWidth - 0.5); ty = (e.clientY / window.innerHeight - 0.5); });
   var t0 = performance.now();
   function frame(now) {
-    var t = (now - t0) / 1000;
+    var t = Math.max(0, now - t0) / 1000;  // the first frame can be stamped before t0
+    var colors = root.getAttribute('data-theme') === 'dark' ? DARK : COLORS;
     form = Math.min(1, t / 2.2); var ease = 1 - Math.pow(1 - form, 3);      // clusters assemble on load
     var sc = Math.min(1, window.scrollY / (H * 0.9)); var spread = sc * sc;  // scatter on scroll
     mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
@@ -85,7 +87,7 @@
     for (var j = 0; j < pts.length; j++) {
       var q = pts[j], r = q[3].z * q[2] * 1.6 * (1 + q[4] * 1.4);
       ctx.globalAlpha = Math.max(0.12, Math.min(0.95, (q[2] - 0.55) * 1.4)) * (1 - spread * 0.7) * (W >= 820 && q[0] < W * 0.5 ? 0.45 : 1) + q[4] * 0.5;
-      ctx.fillStyle = COLORS[q[3].k];
+      ctx.fillStyle = colors[q[3].k];
       ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;

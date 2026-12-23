@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var k='theme',d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)');
+function g(){try{return localStorage.getItem(k)}catch(e){return null}}
+function a(){var x=g()||(m.matches?'dark':'light');d.setAttribute('data-theme',x);d.style.colorScheme=x;}
+a();if(m.addEventListener)m.addEventListener('change',a);window.addEventListener('storage',a);window.addEventListener('pageshow',a);
+document.addEventListener('click',function(e){if(e.target.closest('.theme-btn')){var x=d.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(k,x)}catch(_){}d.setAttribute('data-theme',x);d.style.colorScheme=x;}});})();
+</script>
 <title>多头注意力：切开、各算各的、再拼回去 · Luyu Niu</title>
 <meta name="description" content="跟着 forward 一行一行走，每一步都看得到形状，和每个头手里的数。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +19,7 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
 </script><script defer src="../fx.js"></script>
 </head><body><nav class="nav"><div class="wrap nav-in"><a class="logo" href="../index.html">Luyu Niu<span class="zh-name"> · 牛鲁豫</span></a>
 <div class="nav-right"><div class="nav-links"><a class="keep" href="index.html"><span class="en">← All notes</span><span class="zh">← 全部笔记</span></a></div>
+<button class="theme-btn" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 10 10 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.9 2.9-1.4 1.4zM16.2 17.6l1.4-1.4 2.9 2.9-1.4 1.4zM3.5 19.1l2.9-2.9 1.4 1.4-2.9 2.9zM16.2 6.4l2.9-2.9 1.4 1.4-2.9 2.9z"/></svg><span class="sr"><span class="en">Switch dark / light mode</span><span class="zh">切换深色 / 浅色模式</span></span></button>
 <button class="lang-btn" aria-label="Switch language"><span class="en">中文</span><span class="zh">EN</span></button></div></div></nav>
 <header class="paper-hero nt-hero"><div class="wrap"><span class="venue"><span class="en">Transformer</span><span class="zh">Transformer</span></span>
  <h1><span class="en">Multi-head attention: split, compute, glue back</span><span class="zh">多头注意力：切开、各算各的、再拼回去</span></h1><p class="nt-lang en">This note is written in Chinese.</p></div></header>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var k='theme',d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)');
+function g(){try{return localStorage.getItem(k)}catch(e){return null}}
+function a(){var x=g()||(m.matches?'dark':'light');d.setAttribute('data-theme',x);d.style.colorScheme=x;}
+a();if(m.addEventListener)m.addEventListener('change',a);window.addEventListener('storage',a);window.addEventListener('pageshow',a);
+document.addEventListener('click',function(e){if(e.target.closest('.theme-btn')){var x=d.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(k,x)}catch(_){}d.setAttribute('data-theme',x);d.style.colorScheme=x;}});})();
+</script>
+<title>自测题：点题目看知识点，点知识点看题目 · Luyu Niu</title>
+<meta name="description" content="28 道题，11 个知识点，互相点得到。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><meta name="robots" content="noindex"><link rel="stylesheet" href="../notes.css"><script>
+(function(){var k='lang',l=localStorage.getItem(k)||((navigator.language||'').indexOf('zh')===0?'zh':'en');
+function s(x){document.documentElement.setAttribute('data-lang',x);document.documentElement.lang=x==='zh'?'zh-CN':'en';localStorage.setItem(k,x);}
+s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-btn')){s(document.documentElement.getAttribute('data-lang')==='zh'?'en':'zh');}});})();
+</script><script defer src="../fx.js"></script>
+</head><body><nav class="nav"><div class="wrap nav-in"><a class="logo" href="../index.html">Luyu Niu<span class="zh-name"> · 牛鲁豫</span></a>
+<div class="nav-right"><div class="nav-links"><a class="keep" href="index.html"><span class="en">← All notes</span><span class="zh">← 全部笔记</span></a></div>
+<button class="theme-btn" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 10 10 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.9 2.9-1.4 1.4zM16.2 17.6l1.4-1.4 2.9 2.9-1.4 1.4zM3.5 19.1l2.9-2.9 1.4 1.4-2.9 2.9zM16.2 6.4l2.9-2.9 1.4 1.4-2.9 2.9z"/></svg><span class="sr"><span class="en">Switch dark / light mode</span><span class="zh">切换深色 / 浅色模式</span></span></button>
+<button class="lang-btn" aria-label="Switch language"><span class="en">中文</span><span class="zh">EN</span></button></div></div></nav>
+<header class="paper-hero nt-hero"><div class="wrap"><span class="venue"><span class="en">Self-test</span><span class="zh">自测</span></span>
+ <h1><span class="en">Self-test questions, linked to knowledge points</span><span class="zh">自测题：点题目看知识点，点知识点看题目</span></h1><p class="nt-lang en">This note is written in Chinese.</p></div></header>
+<main class="wrap nt" lang="zh-CN">
+<div class="qz-bar">
+ <div class="nt-steps" role="group">
+  <button type="button" data-view="q" class="on" aria-pressed="true"><span class="en">By question</span><span class="zh">按题目看</span></button>
+  <button type="button" data-view="k" aria-pressed="false"><span class="en">By knowledge point</span><span class="zh">按知识点看</span></button>
+ </div>
+ <label class="qz-find"><span class="sr"><span class="en">Filter</span><span class="zh">筛选</span></span><input type="search" id="find" autocomplete="off" placeholder="筛选 / Filter：softmax、mask"></label>
+</div>
+<section data-list="q">
+<p class="qz-count"><b>28</b> <span class="en">questions. Click one to see the knowledge point behind it.</span><span class="zh">道题。点一道题，看它对应的知识点。</span></p>
+<details class="qz" id="q1"><summary><span class="no">1</span>Linear 层做什么？有多少参数？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">对输入做线性变换，y = xWᵀ，把输入维度变成输出维度。参数量 = 输出维度 × 输入维度，带偏置 b 的话再加上输出维度个。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k1">Linear 层（线性层）</a><p class="qz-src">CS336 作业 1 第 3.4 节</p><div class="qz-txt">做什么：把一组数变成另一组数，对应相乘再相加。
+例：成绩 [90, 80, 70]，文科标准 [0.5, 0.1, 0.4]，文科分 = 90×0.5 + 80×0.1 + 70×0.4 = 81。
+几条打分标准摞在一起就是权重矩阵 W。
+
+形状：W 的形状 = (输出维度, 输入维度)。
+公式：输出 = x 乘 Wᵀ。x 是 (2,3)，W 是 (5,3) 对不上，转置成 (3,5) 才能乘，输出 (2,5)。
+Python 写法：y = x @ W.T
+
+参数量 = 输出维度 × 输入维度。例：W 是 (8,4)，32 个参数。
+
+初始化：不能全填 0（每条标准一样，永远学不出差别）。用正态分布的随机数。
+太大会越乘越大爆掉，太小会越乘越小变成 0。维度越大，方差取得越小。
+σ² = 2 / (输入维度 + 输出维度)</div></div></div></details>
+<details class="qz" id="q2"><summary><span class="no">2</span>为什么不能全零初始化？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">每个神经元算出来的一样，收到的更新也一样，学不出不同的特征，这叫对称性问题。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k1">Linear 层（线性层）</a><p class="qz-src">CS336 作业 1 第 3.4 节</p><div class="qz-txt">做什么：把一组数变成另一组数，对应相乘再相加。
+例：成绩 [90, 80, 70]，文科标准 [0.5, 0.1, 0.4]，文科分 = 90×0.5 + 80×0.1 + 70×0.4 = 81。
+几条打分标准摞在一起就是权重矩阵 W。
+
+形状：W 的形状 = (输出维度, 输入维度)。
+公式：输出 = x 乘 Wᵀ。x 是 (2,3)，W 是 (5,3) 对不上，转置成 (3,5) 才能乘，输出 (2,5)。
+Python 写法：y = x @ W.T
+
+参数量 = 输出维度 × 输入维度。例：W 是 (8,4)，32 个参数。
+
+初始化：不能全填 0（每条标准一样，永远学不出差别）。用正态分布的随机数。
+太大会越乘越大爆掉，太小会越乘越小变成 0。维度越大，方差取得越小。
+σ² = 2 / (输入维度 + 输出维度)</div></div></div></details>
+<details class="qz" id="q3"><summary><span class="no">3</span>初始化太大或太小会怎样？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">太大数值逐层放大，梯度爆炸；太小逐层缩小，梯度消失。所以方差要随维度缩小。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k1">Linear 层（线性层）</a><p class="qz-src">CS336 作业 1 第 3.4 节</p><div class="qz-txt">做什么：把一组数变成另一组数，对应相乘再相加。
+例：成绩 [90, 80, 70]，文科标准 [0.5, 0.1, 0.4]，文科分 = 90×0.5 + 80×0.1 + 70×0.4 = 81。
+几条打分标准摞在一起就是权重矩阵 W。
+
+形状：W 的形状 = (输出维度, 输入维度)。
+公式：输出 = x 乘 Wᵀ。x 是 (2,3)，W 是 (5,3) 对不上，转置成 (3,5) 才能乘，输出 (2,5)。
+Python 写法：y = x @ W.T
+
+参数量 = 输出维度 × 输入维度。例：W 是 (8,4)，32 个参数。
+
+初始化：不能全填 0（每条标准一样，永远学不出差别）。用正态分布的随机数。
+太大会越乘越大爆掉，太小会越乘越小变成 0。维度越大，方差取得越小。
+σ² = 2 / (输入维度 + 输出维度)</div></div></div></details>
+<details class="qz" id="q4"><summary><span class="no">4</span>介绍一下前馈神经网络。</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">由输入层、隐藏层、输出层组成，数据只往前传。每个神经元和上一层所有神经元相连，做加权求和，就是 Linear 层。层间加激活函数，否则叠再多层也等于一层。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k2">前馈神经网络（FNN）</a><p class="qz-src">Happy-LLM 第 18 页</p><div class="qz-txt">输入层 → 隐藏层 → 输出层，数据只往前传，不回头。
+它就是几个 Linear 层叠起来，层与层之间加激活函数（比如 ReLU，把负数变成 0）。
+
+权重在线上，不在圆里。每个神经元都收到全部输入，但用自己的一组权重，所以输入一样结果不一样。
+把每组权重摞起来就是矩阵 W，一行是一个神经元。
+
+短板：不知道词的先后顺序。</div></div></div></details>
+<details class="qz" id="q5"><summary><span class="no">5</span>卷积核是怎么做权重共享的？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">同一个卷积核在输入上滑动，滑到每个位置都用同一组权重，所以参数很少。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k3">卷积神经网络（CNN）</a><p class="qz-src">Happy-LLM 第 19 页</p><div class="qz-txt">一个小方块（卷积核，比如 3×3）在输入上滑动，滑到哪里就和那一小块做对应相乘再相加。
+
+两个词别混：
+权重共享 = 方块滑到哪里都用同一组数字，是优点，参数很少。
+感受野 = 方块一次能看到多大范围，范围有限，是短板。
+
+短板：每次只能看到局部。第 1 个词和第 100 个词要叠很多层才能联系上，理解不了长文本。</div></div></div></details>
+<details class="qz" id="q6"><summary><span class="no">6</span>为什么以前的卷积网络做不出现在大模型的能力？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">卷积核大小有限，每次只能看到局部（感受野有限），远的词要叠很多层才能联系上，理解不了长文本。Transformer 的注意力让每个词直接看到所有词。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k3">卷积神经网络（CNN）</a><p class="qz-src">Happy-LLM 第 19 页</p><div class="qz-txt">一个小方块（卷积核，比如 3×3）在输入上滑动，滑到哪里就和那一小块做对应相乘再相加。
+
+两个词别混：
+权重共享 = 方块滑到哪里都用同一组数字，是优点，参数很少。
+感受野 = 方块一次能看到多大范围，范围有限，是短板。
+
+短板：每次只能看到局部。第 1 个词和第 100 个词要叠很多层才能联系上，理解不了长文本。</div></div></div></details>
+<details class="qz" id="q7"><summary><span class="no">7</span>Transformer 为什么比 RNN 好？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">RNN 必须按顺序一步步算，GPU 的并行能力发挥不出来，训练慢，而且远的词记不住。Transformer 用注意力让每个词直接看到所有词，可以并行，训练快，长文本也理解得好。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k4">RNN 和 Transformer 的对比</a><p class="qz-src">Happy-LLM 第 19 到 20 页</p><div class="qz-txt">RNN 一个词一个词按顺序读，每一步都要用上一步算完的结果。
+
+RNN 两个短板：
+1. 不能并行，慢。必须按顺序一步步算，GPU 的并行能力发挥不出来。
+2. 远的词记不住。文本一长，前面的信息传到后面就淡了。
+
+为什么 Transformer 能并行：RNN 像传话游戏，第 2 个人必须等第 1 个人传完。
+Transformer 像全班一起看黑板，每个词只看原始输入，互相不用等，一次矩阵乘法全部算完。
+
+四种网络：
+FNN：几层 Linear 叠起来，不知道词的顺序
+CNN：卷积核滑着看，只看局部
+RNN：按顺序一个个读，慢，远的词记不住
+Transformer：每个词直接看所有词，上面的短板都解决了</div></div></div></details>
+<details class="qz" id="q8"><summary><span class="no">8</span>讲一下 Attention 机制的原理 / QKV 的含义。</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">Query 是我拿去查的词，Key 是被查的每个词的标签，Value 是它们带的内容。拿 Query 和每个 Key 算相似度，过 softmax 变成加起来等于 1 的权重，再对 Value 加权求和。权重是现场算的，不是固定的。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k5">注意力的想法：Query、Key、Value</a><p class="qz-src">Happy-LLM 第 20 页</p><div class="qz-txt">字典 {&quot;apple&quot;: 10, &quot;banana&quot;: 5, &quot;chair&quot;: 2}
+Key = 字典里的名字：apple、banana、chair
+Value = 名字对应的值：10、5、2
+Query = 我拿去查的词，比如 fruit
+
+普通字典要一字不差才查得到。注意力不报错：拿 Query 和每个 Key 比有多像，
+给每个 Key 一个权重（加起来等于 1），再对 Value 加权求和。
+例：0.6×10 + 0.4×5 + 0×2 = 8
+
+和 Linear 的区别：都是加权求和。Linear 的权重训练好就固定。
+注意力的权重是现场算出来的，Query 不同，权重就不同。</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a></div></div></details>
+<details class="qz" id="q9"><summary><span class="no">9</span>注意力公式是什么？Q、K、V 分别是什么？softmax 的作用？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">attention(Q,K,V) = softmax(Q·Kᵀ/√dk)·V。四步：点积算相似度，除以 √dk 缩小分数，softmax 变成加起来等于 1 的权重，对 V 加权求和。softmax 的作用是把分数变成权重，并且拉开差距，让重要的词权重更高。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k6">注意力公式（四步）</a><p class="qz-src">Happy-LLM 第 20 到 22 页</p><div class="qz-txt">attention(Q, K, V) = softmax( Q·Kᵀ / √dk ) · V
+
+1. Q·Kᵀ：点积，算 Query 和每个 Key 有多像。Kᵀ 的 T 是转置，形状才对得上。
+2. / √dk：把分数缩小。dk = 向量里有几个数。
+3. softmax：先取 e 的次方（全变正数），再除以总和，得到加起来等于 1 的权重。
+4. · V：对 Value 加权求和，得到这个词的新表示。
+
+例：fruit=[1,0]，apple=[1,0]，banana=[0.8,0.2]，chair=[0,1]
+分数 1、0.8、0 → e 次方 2.72、2.23、1 → 权重 0.46、0.37、0.17
+
+为什么点积能衡量相似：向量每个位置是一个特点。同一位置都大，乘出来才大。
+一正一负乘出来是负数，往下扣分。所以点积大 = 方向一致 = 像。
+
+softmax 两个特点：
+永远不给真正的 0（e⁰ = 1）。
+看的是分数的差，差越大越偏心：1、0.8、0 → 0.46、0.37、0.17；10、8、0 → 0.88、0.12、0.00004。</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a></div></div></details>
+<details class="qz" id="q10"><summary><span class="no">10</span>为什么用点积算相似度？余弦相似度不行吗？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">点积衡量两个向量方向有多一致，同一位置都大乘出来才大，而且一次矩阵乘法就能算完，快。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k6">注意力公式（四步）</a><p class="qz-src">Happy-LLM 第 20 到 22 页</p><div class="qz-txt">attention(Q, K, V) = softmax( Q·Kᵀ / √dk ) · V
+
+1. Q·Kᵀ：点积，算 Query 和每个 Key 有多像。Kᵀ 的 T 是转置，形状才对得上。
+2. / √dk：把分数缩小。dk = 向量里有几个数。
+3. softmax：先取 e 的次方（全变正数），再除以总和，得到加起来等于 1 的权重。
+4. · V：对 Value 加权求和，得到这个词的新表示。
+
+例：fruit=[1,0]，apple=[1,0]，banana=[0.8,0.2]，chair=[0,1]
+分数 1、0.8、0 → e 次方 2.72、2.23、1 → 权重 0.46、0.37、0.17
+
+为什么点积能衡量相似：向量每个位置是一个特点。同一位置都大，乘出来才大。
+一正一负乘出来是负数，往下扣分。所以点积大 = 方向一致 = 像。
+
+softmax 两个特点：
+永远不给真正的 0（e⁰ = 1）。
+看的是分数的差，差越大越偏心：1、0.8、0 → 0.46、0.37、0.17；10、8、0 → 0.88、0.12、0.00004。</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a></div></div></details>
+<details class="qz" id="q11"><summary><span class="no">11</span>手写 attention。</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k6">注意力公式（四步）</a><p class="qz-src">Happy-LLM 第 20 到 22 页</p><div class="qz-txt">attention(Q, K, V) = softmax( Q·Kᵀ / √dk ) · V
+
+1. Q·Kᵀ：点积，算 Query 和每个 Key 有多像。Kᵀ 的 T 是转置，形状才对得上。
+2. / √dk：把分数缩小。dk = 向量里有几个数。
+3. softmax：先取 e 的次方（全变正数），再除以总和，得到加起来等于 1 的权重。
+4. · V：对 Value 加权求和，得到这个词的新表示。
+
+例：fruit=[1,0]，apple=[1,0]，banana=[0.8,0.2]，chair=[0,1]
+分数 1、0.8、0 → e 次方 2.72、2.23、1 → 权重 0.46、0.37、0.17
+
+为什么点积能衡量相似：向量每个位置是一个特点。同一位置都大，乘出来才大。
+一正一负乘出来是负数，往下扣分。所以点积大 = 方向一致 = 像。
+
+softmax 两个特点：
+永远不给真正的 0（e⁰ = 1）。
+看的是分数的差，差越大越偏心：1、0.8、0 → 0.46、0.37、0.17；10、8、0 → 0.88、0.12、0.00004。</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a></div></div></details>
+<details class="qz" id="q12"><summary><span class="no">12</span>为什么要除以根号 dk？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">向量维度 dk 越大，点积越大。分数太大时 softmax 会把几乎全部权重给最大的那个，梯度很小，难训练。点积大小随 dk 增长的速度是 √dk，所以除以 √dk 刚好缩回合适范围。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k7">为什么除以 √dk</a><p class="qz-src">Happy-LLM 第 21 到 22 页</p><div class="qz-txt">dk = 向量里有几个数（d 是维度，k 是 Key）。
+
+为什么要除：维度越大，点积越大。分数太大时 softmax 会把几乎全部权重给最大的那个，
+梯度很小，学不动。
+
+为什么是 √dk 不是 dk（我自己的例子）：
+Q、K 全是 1，10 个数 → 点积 10，除以 10 没问题。
+但 K 有正有负 → 正负抵消，点积只有约 √10 ≈ 3，再除以 10 就除多了。
+电脑实测：dk = 4, 16, 64, 256, 1024 → 分数大小 2, 4, 8, 16, 32，正好是 √dk。
+
+三种做法对比：
+不除：一个词拿 0.86，太偏心，梯度消失
+除以 √dk：0.20 0.27 0.10 0.08 0.34，刚好
+除以 dk：全是 0.2 左右，太平均，分不出重点</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a></div></div></details>
+<details class="qz" id="q13"><summary><span class="no">13</span>追问：不除会怎样？为什么是根号，不是直接除以 dk？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">不除：softmax 太偏心，一个词拿走几乎全部权重，梯度消失。除以 dk：除多了，因为向量有正有负会抵消，点积实际只有 √dk 那么大，再除以 dk 权重就全差不多，分不出重点。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k7">为什么除以 √dk</a><p class="qz-src">Happy-LLM 第 21 到 22 页</p><div class="qz-txt">dk = 向量里有几个数（d 是维度，k 是 Key）。
+
+为什么要除：维度越大，点积越大。分数太大时 softmax 会把几乎全部权重给最大的那个，
+梯度很小，学不动。
+
+为什么是 √dk 不是 dk（我自己的例子）：
+Q、K 全是 1，10 个数 → 点积 10，除以 10 没问题。
+但 K 有正有负 → 正负抵消，点积只有约 √10 ≈ 3，再除以 10 就除多了。
+电脑实测：dk = 4, 16, 64, 256, 1024 → 分数大小 2, 4, 8, 16, 32，正好是 √dk。
+
+三种做法对比：
+不除：一个词拿 0.86，太偏心，梯度消失
+除以 √dk：0.20 0.27 0.10 0.08 0.34，刚好
+除以 dk：全是 0.2 左右，太平均，分不出重点</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a></div></div></details>
+<details class="qz" id="q14"><summary><span class="no">14</span>Q、K、V 怎么计算？WQ、WK、WV 的形状是什么？</summary><div class="qz-body"><h3><span class="en">Reference answer</span><span class="zh">参考答案</span></h3><div class="qz-txt">同一个输入 x 过三个 Linear 层得到 q、k、v。</div><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k8">自注意力：Q、K、V 从哪来</a><p class="qz-src">Happy-LLM 第 22 到 23 页</p><div class="qz-txt">Q、K、V 不是一开始给的。同一个输入 x 过三个 Linear 层：
+q = wq(x)，k = wk(x)，v = wv(x)
+
+自注意力 = Q、K、V 都来自同一句话，让句子里每个词去看同一句话里的其他词。</div><a class="qz-note" href="self-attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Self-attention: one sentence becomes Q, K and V</span><span class="zh">自注意力：一句话变出 Q、K、V</span> →</a></div></div></details>
+<details class="qz" id="q15"><summary><span class="no">15</span>讲一下 self-attention。</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k8">自注意力：Q、K、V 从哪来</a><p class="qz-src">Happy-LLM 第 22 到 23 页</p><div class="qz-txt">Q、K、V 不是一开始给的。同一个输入 x 过三个 Linear 层：
+q = wq(x)，k = wk(x)，v = wv(x)
+
+自注意力 = Q、K、V 都来自同一句话，让句子里每个词去看同一句话里的其他词。</div><a class="qz-note" href="self-attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Self-attention: one sentence becomes Q, K and V</span><span class="zh">自注意力：一句话变出 Q、K、V</span> →</a></div></div></details>
+<details class="qz" id="q16"><summary><span class="no">16</span>QKV 为什么这么分、怎么算？同一个 token 的三个向量一样吗？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k8">自注意力：Q、K、V 从哪来</a><p class="qz-src">Happy-LLM 第 22 到 23 页</p><div class="qz-txt">Q、K、V 不是一开始给的。同一个输入 x 过三个 Linear 层：
+q = wq(x)，k = wk(x)，v = wv(x)
+
+自注意力 = Q、K、V 都来自同一句话，让句子里每个词去看同一句话里的其他词。</div><a class="qz-note" href="self-attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Self-attention: one sentence becomes Q, K and V</span><span class="zh">自注意力：一句话变出 Q、K、V</span> →</a></div></div></details>
+<details class="qz" id="q17"><summary><span class="no">17</span>Decoder 里的 Q、K、V 分别来自哪里？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k8">自注意力：Q、K、V 从哪来</a><p class="qz-src">Happy-LLM 第 22 到 23 页</p><div class="qz-txt">Q、K、V 不是一开始给的。同一个输入 x 过三个 Linear 层：
+q = wq(x)，k = wk(x)，v = wv(x)
+
+自注意力 = Q、K、V 都来自同一句话，让句子里每个词去看同一句话里的其他词。</div><a class="qz-note" href="self-attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Self-attention: one sentence becomes Q, K and V</span><span class="zh">自注意力：一句话变出 Q、K、V</span> →</a></div></div></details>
+<details class="qz" id="q18"><summary><span class="no">18</span>Encoder 和 Decoder 怎么交互？cross-attention 是什么？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k8">自注意力：Q、K、V 从哪来</a><p class="qz-src">Happy-LLM 第 22 到 23 页</p><div class="qz-txt">Q、K、V 不是一开始给的。同一个输入 x 过三个 Linear 层：
+q = wq(x)，k = wk(x)，v = wv(x)
+
+自注意力 = Q、K、V 都来自同一句话，让句子里每个词去看同一句话里的其他词。</div><a class="qz-note" href="self-attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Self-attention: one sentence becomes Q, K and V</span><span class="zh">自注意力：一句话变出 Q、K、V</span> →</a></div></div></details>
+<details class="qz" id="q19"><summary><span class="no">19</span>因果掩码数学上怎么做？有没有改 QK？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k9">掩码自注意力</a><p class="qz-src">Happy-LLM 第 23 到 24 页</p><div class="qz-txt">训练时不许偷看后面的词。每个词只能看自己和自己前面的。做法：在 softmax 之前，给后面位置的分数加上负无穷（-inf），e 的负无穷次方是 0，权重就成了真正的 0。被遮住的位置正好是表的右上角，所以叫上三角矩阵。好处：所有位置一次并行算完，不用像 RNN 一步步来。</div><a class="qz-note" href="mask.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The mask: no looking at later words</span><span class="zh">掩码：不许偷看后面的词</span> →</a></div></div></details>
+<details class="qz" id="q20"><summary><span class="no">20</span>其他位置的 token 会受未来影响吗？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k9">掩码自注意力</a><p class="qz-src">Happy-LLM 第 23 到 24 页</p><div class="qz-txt">训练时不许偷看后面的词。每个词只能看自己和自己前面的。做法：在 softmax 之前，给后面位置的分数加上负无穷（-inf），e 的负无穷次方是 0，权重就成了真正的 0。被遮住的位置正好是表的右上角，所以叫上三角矩阵。好处：所有位置一次并行算完，不用像 RNN 一步步来。</div><a class="qz-note" href="mask.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The mask: no looking at later words</span><span class="zh">掩码：不许偷看后面的词</span> →</a></div></div></details>
+<details class="qz" id="q21"><summary><span class="no">21</span>mask 怎么加？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k9">掩码自注意力</a><p class="qz-src">Happy-LLM 第 23 到 24 页</p><div class="qz-txt">训练时不许偷看后面的词。每个词只能看自己和自己前面的。做法：在 softmax 之前，给后面位置的分数加上负无穷（-inf），e 的负无穷次方是 0，权重就成了真正的 0。被遮住的位置正好是表的右上角，所以叫上三角矩阵。好处：所有位置一次并行算完，不用像 RNN 一步步来。</div><a class="qz-note" href="mask.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The mask: no looking at later words</span><span class="zh">掩码：不许偷看后面的词</span> →</a></div></div></details>
+<details class="qz" id="q22"><summary><span class="no">22</span>多头注意力是什么，干什么用？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k10">多头注意力</a><p class="qz-src">Happy-LLM 第 24 到 25 页</p><div class="qz-txt">同一句话同时做好几次自注意力，每次（每个头）有自己的一组 Wq、Wk、Wv，关注的关系不一样。最后把每个头的结果拼接（Concat）起来，再过一个 Linear 层。8 个头就有 8 组 Wq、Wk、Wv。</div><a class="qz-note" href="multi-head.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Multi-head attention: split, compute, glue back</span><span class="zh">多头注意力：切开、各算各的、再拼回去</span> →</a></div></div></details>
+<details class="qz" id="q23"><summary><span class="no">23</span>为什么要用多头？为什么能提升表达能力？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k10">多头注意力</a><p class="qz-src">Happy-LLM 第 24 到 25 页</p><div class="qz-txt">同一句话同时做好几次自注意力，每次（每个头）有自己的一组 Wq、Wk、Wv，关注的关系不一样。最后把每个头的结果拼接（Concat）起来，再过一个 Linear 层。8 个头就有 8 组 Wq、Wk、Wv。</div><a class="qz-note" href="multi-head.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Multi-head attention: split, compute, glue back</span><span class="zh">多头注意力：切开、各算各的、再拼回去</span> →</a></div></div></details>
+<details class="qz" id="q24"><summary><span class="no">24</span>多头注意力每个头怎么算？写出公式。</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k10">多头注意力</a><p class="qz-src">Happy-LLM 第 24 到 25 页</p><div class="qz-txt">同一句话同时做好几次自注意力，每次（每个头）有自己的一组 Wq、Wk、Wv，关注的关系不一样。最后把每个头的结果拼接（Concat）起来，再过一个 Linear 层。8 个头就有 8 组 Wq、Wk、Wv。</div><a class="qz-note" href="multi-head.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Multi-head attention: split, compute, glue back</span><span class="zh">多头注意力：切开、各算各的、再拼回去</span> →</a></div></div></details>
+<details class="qz" id="q25"><summary><span class="no">25</span>多头注意力的参数量和计算量怎么算？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k10">多头注意力</a><p class="qz-src">Happy-LLM 第 24 到 25 页</p><div class="qz-txt">同一句话同时做好几次自注意力，每次（每个头）有自己的一组 Wq、Wk、Wv，关注的关系不一样。最后把每个头的结果拼接（Concat）起来，再过一个 Linear 层。8 个头就有 8 组 Wq、Wk、Wv。</div><a class="qz-note" href="multi-head.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Multi-head attention: split, compute, glue back</span><span class="zh">多头注意力：切开、各算各的、再拼回去</span> →</a></div></div></details>
+<details class="qz" id="q26"><summary><span class="no">26</span>手写多头注意力（MHA）。</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k11">手写代码</a><p class="qz-src">Happy-LLM 第 22 到 27 页</p><div class="qz-txt">目标：能默写 attention 函数和多头注意力。</div></div></div></details>
+<details class="qz" id="q27"><summary><span class="no">27</span>写完多头注意力的追问：dropout 加在哪？mask 加在哪？</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k11">手写代码</a><p class="qz-src">Happy-LLM 第 22 到 27 页</p><div class="qz-txt">目标：能默写 attention 函数和多头注意力。</div></div></div></details>
+<details class="qz" id="q28"><summary><span class="no">28</span>手写 Transformer 结构。</summary><div class="qz-body"><h3><span class="en">Knowledge point</span><span class="zh">对应知识点</span></h3><div class="qz-kp"><a class="qz-jump" href="#k11">手写代码</a><p class="qz-src">Happy-LLM 第 22 到 27 页</p><div class="qz-txt">目标：能默写 attention 函数和多头注意力。</div></div></div></details>
+
+<p class="qz-none" hidden><span class="en">No match.</span><span class="zh">没有找到。</span></p>
+</section>
+<section data-list="k">
+<p class="qz-count"><b>11</b> <span class="en">knowledge points. Click one to see its questions.</span><span class="zh">个知识点。点一个知识点，看它下面的题。</span></p>
+<details class="qz" id="k1"><summary>Linear 层（线性层）<span class="cnt">3 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">CS336 作业 1 第 3.4 节</p><div class="qz-txt">做什么：把一组数变成另一组数，对应相乘再相加。
+例：成绩 [90, 80, 70]，文科标准 [0.5, 0.1, 0.4]，文科分 = 90×0.5 + 80×0.1 + 70×0.4 = 81。
+几条打分标准摞在一起就是权重矩阵 W。
+
+形状：W 的形状 = (输出维度, 输入维度)。
+公式：输出 = x 乘 Wᵀ。x 是 (2,3)，W 是 (5,3) 对不上，转置成 (3,5) 才能乘，输出 (2,5)。
+Python 写法：y = x @ W.T
+
+参数量 = 输出维度 × 输入维度。例：W 是 (8,4)，32 个参数。
+
+初始化：不能全填 0（每条标准一样，永远学不出差别）。用正态分布的随机数。
+太大会越乘越大爆掉，太小会越乘越小变成 0。维度越大，方差取得越小。
+σ² = 2 / (输入维度 + 输出维度)</div><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q1">1. Linear 层做什么？有多少参数？</a></li><li><a class="qz-jump" href="#q2">2. 为什么不能全零初始化？</a></li><li><a class="qz-jump" href="#q3">3. 初始化太大或太小会怎样？</a></li></ul></div></details>
+<details class="qz" id="k2"><summary>前馈神经网络（FNN）<span class="cnt">1 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 18 页</p><div class="qz-txt">输入层 → 隐藏层 → 输出层，数据只往前传，不回头。
+它就是几个 Linear 层叠起来，层与层之间加激活函数（比如 ReLU，把负数变成 0）。
+
+权重在线上，不在圆里。每个神经元都收到全部输入，但用自己的一组权重，所以输入一样结果不一样。
+把每组权重摞起来就是矩阵 W，一行是一个神经元。
+
+短板：不知道词的先后顺序。</div><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q4">4. 介绍一下前馈神经网络。</a></li></ul></div></details>
+<details class="qz" id="k3"><summary>卷积神经网络（CNN）<span class="cnt">2 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 19 页</p><div class="qz-txt">一个小方块（卷积核，比如 3×3）在输入上滑动，滑到哪里就和那一小块做对应相乘再相加。
+
+两个词别混：
+权重共享 = 方块滑到哪里都用同一组数字，是优点，参数很少。
+感受野 = 方块一次能看到多大范围，范围有限，是短板。
+
+短板：每次只能看到局部。第 1 个词和第 100 个词要叠很多层才能联系上，理解不了长文本。</div><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q5">5. 卷积核是怎么做权重共享的？</a></li><li><a class="qz-jump" href="#q6">6. 为什么以前的卷积网络做不出现在大模型的能力？</a></li></ul></div></details>
+<details class="qz" id="k4"><summary>RNN 和 Transformer 的对比<span class="cnt">1 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 19 到 20 页</p><div class="qz-txt">RNN 一个词一个词按顺序读，每一步都要用上一步算完的结果。
+
+RNN 两个短板：
+1. 不能并行，慢。必须按顺序一步步算，GPU 的并行能力发挥不出来。
+2. 远的词记不住。文本一长，前面的信息传到后面就淡了。
+
+为什么 Transformer 能并行：RNN 像传话游戏，第 2 个人必须等第 1 个人传完。
+Transformer 像全班一起看黑板，每个词只看原始输入，互相不用等，一次矩阵乘法全部算完。
+
+四种网络：
+FNN：几层 Linear 叠起来，不知道词的顺序
+CNN：卷积核滑着看，只看局部
+RNN：按顺序一个个读，慢，远的词记不住
+Transformer：每个词直接看所有词，上面的短板都解决了</div><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q7">7. Transformer 为什么比 RNN 好？</a></li></ul></div></details>
+<details class="qz" id="k5"><summary>注意力的想法：Query、Key、Value<span class="cnt">1 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 20 页</p><div class="qz-txt">字典 {&quot;apple&quot;: 10, &quot;banana&quot;: 5, &quot;chair&quot;: 2}
+Key = 字典里的名字：apple、banana、chair
+Value = 名字对应的值：10、5、2
+Query = 我拿去查的词，比如 fruit
+
+普通字典要一字不差才查得到。注意力不报错：拿 Query 和每个 Key 比有多像，
+给每个 Key 一个权重（加起来等于 1），再对 Value 加权求和。
+例：0.6×10 + 0.4×5 + 0×2 = 8
+
+和 Linear 的区别：都是加权求和。Linear 的权重训练好就固定。
+注意力的权重是现场算出来的，Query 不同，权重就不同。</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q8">8. 讲一下 Attention 机制的原理 / QKV 的含义。</a></li></ul></div></details>
+<details class="qz" id="k6"><summary>注意力公式（四步）<span class="cnt">3 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 20 到 22 页</p><div class="qz-txt">attention(Q, K, V) = softmax( Q·Kᵀ / √dk ) · V
+
+1. Q·Kᵀ：点积，算 Query 和每个 Key 有多像。Kᵀ 的 T 是转置，形状才对得上。
+2. / √dk：把分数缩小。dk = 向量里有几个数。
+3. softmax：先取 e 的次方（全变正数），再除以总和，得到加起来等于 1 的权重。
+4. · V：对 Value 加权求和，得到这个词的新表示。
+
+例：fruit=[1,0]，apple=[1,0]，banana=[0.8,0.2]，chair=[0,1]
+分数 1、0.8、0 → e 次方 2.72、2.23、1 → 权重 0.46、0.37、0.17
+
+为什么点积能衡量相似：向量每个位置是一个特点。同一位置都大，乘出来才大。
+一正一负乘出来是负数，往下扣分。所以点积大 = 方向一致 = 像。
+
+softmax 两个特点：
+永远不给真正的 0（e⁰ = 1）。
+看的是分数的差，差越大越偏心：1、0.8、0 → 0.46、0.37、0.17；10、8、0 → 0.88、0.12、0.00004。</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q9">9. 注意力公式是什么？Q、K、V 分别是什么？softmax 的作用？</a></li><li><a class="qz-jump" href="#q10">10. 为什么用点积算相似度？余弦相似度不行吗？</a></li><li><a class="qz-jump" href="#q11">11. 手写 attention。</a></li></ul></div></details>
+<details class="qz" id="k7"><summary>为什么除以 √dk<span class="cnt">2 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 21 到 22 页</p><div class="qz-txt">dk = 向量里有几个数（d 是维度，k 是 Key）。
+
+为什么要除：维度越大，点积越大。分数太大时 softmax 会把几乎全部权重给最大的那个，
+梯度很小，学不动。
+
+为什么是 √dk 不是 dk（我自己的例子）：
+Q、K 全是 1，10 个数 → 点积 10，除以 10 没问题。
+但 K 有正有负 → 正负抵消，点积只有约 √10 ≈ 3，再除以 10 就除多了。
+电脑实测：dk = 4, 16, 64, 256, 1024 → 分数大小 2, 4, 8, 16, 32，正好是 √dk。
+
+三种做法对比：
+不除：一个词拿 0.86，太偏心，梯度消失
+除以 √dk：0.20 0.27 0.10 0.08 0.34，刚好
+除以 dk：全是 0.2 左右，太平均，分不出重点</div><a class="qz-note" href="attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The attention function, one step at a time</span><span class="zh">注意力函数：点一行看一步</span> →</a><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q12">12. 为什么要除以根号 dk？</a></li><li><a class="qz-jump" href="#q13">13. 追问：不除会怎样？为什么是根号，不是直接除以 dk？</a></li></ul></div></details>
+<details class="qz" id="k8"><summary>自注意力：Q、K、V 从哪来<span class="cnt">5 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 22 到 23 页</p><div class="qz-txt">Q、K、V 不是一开始给的。同一个输入 x 过三个 Linear 层：
+q = wq(x)，k = wk(x)，v = wv(x)
+
+自注意力 = Q、K、V 都来自同一句话，让句子里每个词去看同一句话里的其他词。</div><a class="qz-note" href="self-attention.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Self-attention: one sentence becomes Q, K and V</span><span class="zh">自注意力：一句话变出 Q、K、V</span> →</a><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q14">14. Q、K、V 怎么计算？WQ、WK、WV 的形状是什么？</a></li><li><a class="qz-jump" href="#q15">15. 讲一下 self-attention。</a></li><li><a class="qz-jump" href="#q16">16. QKV 为什么这么分、怎么算？同一个 token 的三个向量一样吗？</a></li><li><a class="qz-jump" href="#q17">17. Decoder 里的 Q、K、V 分别来自哪里？</a></li><li><a class="qz-jump" href="#q18">18. Encoder 和 Decoder 怎么交互？cross-attention 是什么？</a></li></ul></div></details>
+<details class="qz" id="k9"><summary>掩码自注意力<span class="cnt">3 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 23 到 24 页</p><div class="qz-txt">训练时不许偷看后面的词。每个词只能看自己和自己前面的。做法：在 softmax 之前，给后面位置的分数加上负无穷（-inf），e 的负无穷次方是 0，权重就成了真正的 0。被遮住的位置正好是表的右上角，所以叫上三角矩阵。好处：所有位置一次并行算完，不用像 RNN 一步步来。</div><a class="qz-note" href="mask.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">The mask: no looking at later words</span><span class="zh">掩码：不许偷看后面的词</span> →</a><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q19">19. 因果掩码数学上怎么做？有没有改 QK？</a></li><li><a class="qz-jump" href="#q20">20. 其他位置的 token 会受未来影响吗？</a></li><li><a class="qz-jump" href="#q21">21. mask 怎么加？</a></li></ul></div></details>
+<details class="qz" id="k10"><summary>多头注意力<span class="cnt">4 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 24 到 25 页</p><div class="qz-txt">同一句话同时做好几次自注意力，每次（每个头）有自己的一组 Wq、Wk、Wv，关注的关系不一样。最后把每个头的结果拼接（Concat）起来，再过一个 Linear 层。8 个头就有 8 组 Wq、Wk、Wv。</div><a class="qz-note" href="multi-head.html"><span class="en">Interactive note: </span><span class="zh">互动笔记：</span><span class="en">Multi-head attention: split, compute, glue back</span><span class="zh">多头注意力：切开、各算各的、再拼回去</span> →</a><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q22">22. 多头注意力是什么，干什么用？</a></li><li><a class="qz-jump" href="#q23">23. 为什么要用多头？为什么能提升表达能力？</a></li><li><a class="qz-jump" href="#q24">24. 多头注意力每个头怎么算？写出公式。</a></li><li><a class="qz-jump" href="#q25">25. 多头注意力的参数量和计算量怎么算？</a></li></ul></div></details>
+<details class="qz" id="k11"><summary>手写代码<span class="cnt">3 <span class="en">Q</span><span class="zh">题</span></span></summary><div class="qz-body"><p class="qz-src">Happy-LLM 第 22 到 27 页</p><div class="qz-txt">目标：能默写 attention 函数和多头注意力。</div><h3><span class="en">Questions</span><span class="zh">对应的题</span></h3><ul class="qz-qs"><li><a class="qz-jump" href="#q26">26. 手写多头注意力（MHA）。</a></li><li><a class="qz-jump" href="#q27">27. 写完多头注意力的追问：dropout 加在哪？mask 加在哪？</a></li><li><a class="qz-jump" href="#q28">28. 手写 Transformer 结构。</a></li></ul></div></details>
+
+<p class="qz-none" hidden><span class="en">No match.</span><span class="zh">没有找到。</span></p>
+</section>
+<script>
+(function(){
+var lists=[].slice.call(document.querySelectorAll('[data-list]')),tabs=[].slice.call(document.querySelectorAll('[data-view]')),find=document.getElementById('find');
+function view(v){
+  lists.forEach(function(l){l.hidden=l.dataset.list!==v});
+  tabs.forEach(function(b){var on=b.dataset.view===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+function filter(){
+  var s=find.value.trim().toLowerCase();
+  lists.forEach(function(l){
+    var n=0;
+    l.querySelectorAll('.qz').forEach(function(d){d.hidden=s!==''&&d.textContent.toLowerCase().indexOf(s)<0;if(!d.hidden)n++});
+    l.querySelector('.qz-count b').textContent=n;l.querySelector('.qz-none').hidden=n>0;
+  });
+}
+// #q5 = question 5, #k2 = knowledge point 2: show its list, open it, scroll to it
+function go(hash){
+  var d=/^#[qk]\d+$/.test(hash)&&document.querySelector(hash);
+  if(!d){view('q');return}
+  if(d.hidden){find.value='';filter()}
+  view(hash.charAt(1));d.open=true;d.scrollIntoView();
+}
+tabs.forEach(function(b){b.onclick=function(){view(b.dataset.view)}});
+find.oninput=filter;
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a.qz-jump');
+  if(!a)return;
+  e.preventDefault();history.pushState(null,'',a.hash);go(a.hash);
+  document.querySelector(a.hash+' summary').focus({preventScroll:true});
+});
+addEventListener('popstate',function(){go(location.hash)});
+go(location.hash);
+})();
+</script>
+</main>
+<footer class="footer slim"><div class="wrap"><div class="social light">
+<a href="https://scholar.google.com/citations?user=Rb_cmcgAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3z"/></svg>Google Scholar</a>
+<a href="https://github.com/LuyuNiu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/niu-luyu-379399288" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+<a href="mailto:xiaohuanxiongcat@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9z"/></svg>Email</a></div><small>© 2026 Luyu Niu</small></div></footer>
+</body></html>

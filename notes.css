@@ -16,21 +16,21 @@ body{overflow-x:clip} /* lets the top bar and the code stay in place while scrol
 .nt-sub{color:var(--muted);margin-bottom:22px;max-width:46em}
 .nt-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .nt-grid>*{min-width:0}
-.nt pre{background:var(--ink);color:#e9edf3;border-radius:16px;padding:16px;font:13px/2.1 Consolas,Menlo,monospace;overflow-x:auto;white-space:pre}
+.nt pre{background:var(--code-bg);color:#e9edf3;border-radius:16px;padding:16px;font:13px/2.1 Consolas,Menlo,monospace;overflow-x:auto;white-space:pre}
 .nt .dim{color:#98a4b5}
 .nt .seg{cursor:pointer;border-radius:5px;padding:2px 1px;border-bottom:1px dashed #98a4b5}
 .nt .seg:hover{background:#33445a}
-.nt .seg.on{background:#f0bd72;color:var(--ink);border-bottom-color:transparent}
+.nt .seg.on{background:#f0bd72;color:#16202c;border-bottom-color:transparent}
 .nt :focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .nt-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.nt button{font:500 14px Inter,"Noto Sans SC",sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.nt button{font:500 14px Inter,"Noto Sans SC",sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:.2s}
 .nt button:hover:not(:disabled){border-color:var(--accent)}
 .nt-steps button{border-radius:999px;padding:7px 14px}
-.nt-steps button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.nt-steps button.on{background:var(--fill);border-color:var(--fill);color:#fff}
 .nt-nav{display:flex;gap:10px;margin-top:14px}
 .nt-nav button{flex:1;padding:12px;border-radius:12px;font-weight:600}
 .nt-nav button:disabled{opacity:.4;cursor:default}
-.nt-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.nt-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .nt h2{font-size:22px;margin-bottom:6px}
 .nt .line{font:14px/1.6 Consolas,Menlo,monospace;background:var(--soft);border-radius:8px;padding:5px 10px;display:inline-block;margin:2px 0 6px;overflow-wrap:anywhere}
 .nt-panel p{margin:8px 0}
@@ -40,13 +40,13 @@ body{overflow-x:clip} /* lets the top bar and the code stay in place while scrol
 .nt .cap{margin-bottom:4px}
 .nt .sc{overflow-x:auto}
 .nt table{border-collapse:collapse;font:14px/1.6 Consolas,Menlo,monospace}
-.nt th,.nt td{padding:6px 10px;text-align:right;border:1px solid #d9dfe9}
+.nt th,.nt td{padding:6px 10px;text-align:right;border:1px solid var(--cell-line)}
 .nt th{font:500 13px/1.6 "Noto Sans SC",sans-serif;color:var(--muted);white-space:nowrap}
 .nt td{white-space:nowrap;font-family:Consolas,Menlo,"Noto Sans SC",monospace}
 .nt pre{font-family:Consolas,Menlo,"Noto Sans SC",monospace}
 .nt th.r{text-align:left;color:var(--ink)}
 .nt td{background:var(--soft)}
-.nt td.m{background:#fbe0ae}
+.nt td.m{background:var(--hl);color:var(--hl-ink)}
 .nt .arrow{align-self:center;font-size:22px;color:var(--muted)}
 .nt .note{background:var(--rose);color:var(--ink);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:15px}
 @media(min-width:960px){
@@ -61,14 +61,14 @@ body{overflow-x:clip} /* lets the top bar and the code stay in place while scrol
 /* shape of a tensor: every number with its meaning under it */
 .nt .shps{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0 14px}
 .nt .shp{display:flex;gap:6px}
-.nt .shp div{background:var(--soft);border:1px solid #d9dfe9;border-radius:10px;padding:5px 9px;text-align:center;min-width:50px}
+.nt .shp div{background:var(--soft);border:1px solid var(--cell-line);border-radius:10px;padding:5px 9px;text-align:center;min-width:50px}
 .nt .shp b{display:block;font:600 20px/1.3 Consolas,Menlo,monospace;color:var(--ink)}
 .nt .shp span{display:block;font-size:12px;line-height:1.4;color:var(--muted);white-space:nowrap}
-.nt .shp .hd{background:#fbe0ae;border-color:#f0bd72}
-.nt .shp .hd span{color:var(--ink)}
+.nt .shp .hd{background:var(--hl);border-color:var(--hl-line)}
+.nt .shp .hd b,.nt .shp .hd span{color:var(--hl-ink)}
 .nt-panel a{color:var(--accent);text-decoration:underline}
 .nt-panel code{font:14px Consolas,Menlo,monospace;background:var(--soft);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
-.nt .note code{background:rgba(255,255,255,.7)}
+.nt .note code{background:var(--note-code)}
 
 /* collapsed second block of code (__init__) */
 .nt-init{margin-bottom:12px}
@@ -82,3 +82,35 @@ body{overflow-x:clip} /* lets the top bar and the code stay in place while scrol
  .nt-long #code{flex:0 1 auto;min-height:150px}
  .nt-long .nt-init pre{max-height:32vh}
 }
+
+/* dark mode: the colors are in style.css; only the code box needs an edge against the dark page */
+html[data-theme=dark] .nt pre{box-shadow:inset 0 0 0 1px var(--code-line)}
+
+/* self-test questions: notes/questions.html */
+.nt [hidden]{display:none!important}
+.qz-bar{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.qz-bar .nt-steps{margin-top:0}
+.qz-find{flex:0 1 320px}
+.qz-find input{width:100%;font:16px Inter,"Noto Sans SC",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+.qz-find input::placeholder{color:var(--muted);opacity:1}
+.qz-count{color:var(--muted);font-size:15px;margin:18px 0 12px}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;scroll-margin-top:84px;transition:border-color .2s}
+.qz:hover,.qz[open]{border-color:var(--accent)}
+.qz summary{display:flex;align-items:baseline;gap:12px;padding:14px 20px;cursor:pointer;font-weight:600;list-style:none;border-radius:16px}
+.qz summary::-webkit-details-marker{display:none}
+.qz summary::after{content:"+";margin-left:auto;color:var(--muted);font:500 20px/1 Consolas,Menlo,monospace}
+.qz[open] summary::after{content:"\2212"}
+.qz .no{flex:none;min-width:1.6em;color:var(--accent);font-size:14px}
+.qz .cnt{flex:none;background:var(--soft);color:var(--accent);font-size:13px;padding:1px 10px;border-radius:999px}
+.qz-body{padding:0 20px 20px}
+.qz h3{font-size:14px;color:var(--accent2);margin:14px 0 4px}
+.qz-txt{white-space:pre-line;overflow-wrap:anywhere}
+.qz-kp{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:6px}
+.qz-kp>a.qz-jump{font-weight:600;font-size:17px}
+.qz-src{color:var(--muted);font-size:13px;margin-bottom:6px}
+.qz-body a{text-decoration:underline;text-underline-offset:3px}
+.qz-note{display:inline-block;margin-top:12px;font-weight:600}
+.qz-qs{list-style:none}
+.qz-qs li{border-top:1px solid var(--line)}
+.qz-qs a{display:block;padding:10px 0}
+@media(max-width:520px){.qz-find{flex:1 1 100%}.qz summary{padding:13px 16px;gap:8px}.qz-body{padding:0 16px 16px}}
