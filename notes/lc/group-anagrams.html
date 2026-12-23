@@ -42,10 +42,11 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
 <p class="lc-small"><a href="../leetcode-words.html">所有题的常见英文 →</a></p>
 </section>
 <section class="lc-sec" id="know"><h2><span class="en">Ideas used</span><span class="zh">知识点</span></h2>
-<div class="lc-know"><div><h3>哈希表（hash table）</h3><p>像一本通讯录：给它一个名字，它马上告诉你电话。名字叫<b>键</b>（key），电话叫<b>值</b>（value）。Python 里就是字典 <code>dict</code>，写成 <code>{}</code>。</p><p>好处是查得快。列表要从头一个一个找，哈希表不管存了多少，查一次都差不多一样快。</p><p>什么时候想到它：题目里出现“前面有没有见过某个东西”“把同类的放一起”。</p></div><div><h3>排序（sorting）</h3><p>把东西按从小到大放好。<code>sorted(x)</code> 给你一个新列表，<code>x.sort()</code> 直接改原来的列表。</p><p>排好以后有两个方便：相同的东西挨在一起；往右走只会变大或不变。</p></div></div>
+<div class="lc-know"><div><h3><a href="../leetcode-concepts.html#hash-table">哈希表（hash table）<span class="go">从零学 →</span></a></h3><p>像一本通讯录：给它一个名字，它马上告诉你电话。名字叫<b>键</b>（key），电话叫<b>值</b>（value）。Python 里就是字典 <code>dict</code>，写成 <code>{}</code>。</p><p>好处是查得快。列表要从头一个一个找，哈希表不管存了多少，查一次都差不多一样快。</p><p>什么时候想到它：题目里出现“前面有没有见过某个东西”“把同类的放一起”。</p></div><div><h3><a href="../leetcode-concepts.html#sorting">排序（sorting）<span class="go">从零学 →</span></a></h3><p>把东西按从小到大放好。<code>sorted(x)</code> 给你一个新列表，<code>x.sort()</code> 直接改原来的列表。</p><p>排好以后有两个方便：相同的东西挨在一起；往右走只会变大或不变。</p></div></div>
+<p class="lc-small"><a href="../leetcode-concepts.html">所有基础知识点 →</a></p>
 </section>
 <section class="lc-sec" id="idea"><h2><span class="en">How to think about it</span><span class="zh">思路</span></h2>
-<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：拿一个单词，和其他每个单词比，看字母是不是一样。</p><p>为什么慢：1 万个单词两两比，大约 5000 万次，每次还要数字母。</p></div><div><h3>再想怎么变快</h3><p>要是同一组的单词有一个<b>共同的名字</b>就好了，看到名字就知道放哪组。</p><p>名字怎么来？tap 和 pat 只差顺序。那就把字母按顺序排好，都变成 apt。排完一样，就是同一组。</p><p>剩下的事交给哈希表：键是排好的字母，值是这一组的单词列表。走一遍就分完了。</p></div></div>
+<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：拿一个单词，和其他每个单词比，看字母是不是一样。</p><p>为什么慢：1 万个单词两两比，大约 5000 万次，每次还要数字母。</p></div><div><h3>再想怎么变快</h3><p>要是同一组的单词有一个<b>共同的名字</b>就好了，看到名字就知道放哪组。</p><p>名字怎么来？tap 和 pat 只差顺序。那就把字母按顺序排好，都变成 apt。排完一样，就是同一组。</p><p>剩下的事交给<a class="lc-k" href="../leetcode-concepts.html#hash-table">哈希表</a>：键是排好的字母，值是这一组的单词列表。走一遍就分完了。</p></div></div>
 </section>
 <section class="lc-sec" id="trace"><h2><span class="en">Step by step</span><span class="zh">一步一步走</span></h2>
 <p class="nt-sub">例子：strs = ["tap", "pot", "pat", "cat", "top"]。点代码里带虚线的一行，或者点步骤，看这一步跑完以后每个变量变成了什么。同一行会跑很多次，再点一下就到它下一次跑的那一步。也可以按键盘的左右箭头。</p>
@@ -81,7 +82,7 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
         return list(groups.values())</pre>
 </section>
 <section class="lc-sec" id="cost"><h2><span class="en">Time and memory</span><span class="zh">复杂度</span></h2>
-<p><b>时间 O(n · k log k)</b>：n 是单词个数，k 是最长单词的长度。每个单词都要给自己的 k 个字母排一次序，排序要 k log k。</p><p><b>空间 O(n · k)</b>：表里要存下所有单词。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p></details>
+<p><b>时间 O(n · k log k)</b>：n 是单词个数，k 是最长单词的长度。每个单词都要给自己的 k 个字母排一次序，排序要 k log k。</p><p><b>空间 O(n · k)</b>：表里要存下所有单词。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p><p><a href="../leetcode-concepts.html#big-o">从零学大 O →</a></p></details>
 </section>
 <section class="lc-sec" id="traps"><h2><span class="en">Easy mistakes</span><span class="zh">容易错的地方</span></h2>
 <ul><li><code>sorted("tap")</code> 得到的是列表 ['a', 'p', 't']。列表不能当哈希表的键，要用 <code>"".join(...)</code> 拼回字符串。</li><li>第一次见到一个组名时，要先放空列表再 append，不然会报 KeyError（表里没有这个键）。</li><li>最后交回 <code>list(groups.values())</code>，不是整个 <code>groups</code>。</li></ul>

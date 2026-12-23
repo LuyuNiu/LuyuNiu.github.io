@@ -93,3 +93,76 @@ html:not([data-theme=dark]) .lc-d.M{color:#855510}
 .lc-back{text-align:center;margin-top:16px;font-weight:600}
 @media(max-width:820px){.lc-pair,.lc-idea{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.lc-box{padding:6px 16px 18px}.lc-know>div,.lc-idea>div{padding:14px 16px}.nt .lc-words td,.nt .lc-words th{padding:7px 8px;font-size:14px}}
+
+/* links from the problem pages and the list to the concepts page */
+.lc-links{display:flex;flex-wrap:wrap;gap:6px 26px}
+.lc-start{margin-top:12px;font-weight:600}
+.lc-start a,.lc-base a,.lc-small a{text-decoration:underline;text-underline-offset:3px}
+.lc-base{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:2px 0 10px}
+.nt .lc-k,.lc-con p>a[href^="#"],.lc-con li>a[href^="#"],.lc-con td>a[href^="#"]{color:inherit;text-decoration:underline dashed var(--accent2);text-underline-offset:4px}
+.nt .lc-k:hover,.lc-con a[href^="#"]:hover{color:var(--accent)}
+.lc-know h3 a{text-decoration:underline;text-underline-offset:4px}
+.lc-know .go{display:inline-block;margin-left:10px;font-size:13px;font-weight:600;background:var(--soft);border-radius:999px;padding:1px 12px}
+
+/* the basics: notes/leetcode-concepts.html */
+html:has(.lc-con){scroll-behavior:auto} /* long page: jump straight to the concept */
+.lc-idx{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 24px;scroll-margin-top:84px}
+.nt .lc-idx h2{font-size:15px;margin:0 0 6px;color:var(--muted)}
+.lc-idx p{display:flex;flex-wrap:wrap;gap:8px}
+.lc-idx a{background:var(--soft);border:1px solid var(--cell-line);border-radius:999px;padding:5px 14px;font-size:15px}
+.lc-idx a:hover{border-color:var(--accent)}
+.nt .lc-group{margin:44px 0 14px;font-size:26px}
+.lc-con{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 28px 16px;margin-bottom:22px;scroll-margin-top:84px}
+.lc-con:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.nt .lc-con>h2{font-size:24px;margin:0}
+.lc-con>h2 small{display:inline-block;font:500 15px Inter,sans-serif;color:var(--accent);margin-left:12px}
+.lc-con:target>h2::after{content:"你点的就是这个";display:inline-block;vertical-align:middle;margin-left:12px;font:600 13px "Noto Sans SC",sans-serif;background:var(--fill);color:#fff;border-radius:999px;padding:2px 12px}
+.lc-con h3{font-size:17px;color:var(--accent2);margin:26px 0 6px}
+.lc-con p{margin:8px 0}
+.lc-con li{margin:8px 0}
+.lc-con ul{padding-left:22px}
+.lc-con li::marker{color:var(--accent2)}
+.lc-con p>a,.lc-con li>a,.lc-con td>a{text-decoration:underline;text-underline-offset:4px}
+.lc-con code{font:14px Consolas,Menlo,"Noto Sans SC",monospace;background:var(--soft);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.nt .lc-con table{width:100%;font:15px/1.6 Inter,"Noto Sans SC",sans-serif;margin:10px 0}
+.nt .lc-con th,.nt .lc-con td{text-align:left;vertical-align:top;white-space:normal;padding:8px 12px;overflow-wrap:anywhere}
+.nt .lc-con td{background:none;font-family:inherit}
+.nt .lc-con td.c code{display:block;white-space:pre-wrap}
+.nt .lc-con td.c{width:36%}
+.nt .lc-con td.res,.nt .lc-con td.v{font:14px/1.6 Consolas,Menlo,"Noto Sans SC",monospace;background:var(--soft)}
+.nt .lc-con td.res{width:27%}
+.nt .lc-con td.m{background:var(--hl);color:var(--hl-ink)}
+.nt .lc-con td.no{color:var(--muted);font-family:inherit}
+.nt .lc-con td.s{width:36%}
+.nt .lc-con .lc-cost th,.nt .lc-con .lc-cost td{overflow-wrap:break-word}
+.nt .lc-con .lc-cost td:first-child{min-width:5em}
+.lc-run .s b{color:var(--accent);font-weight:600;white-space:nowrap}
+.nt .lc-con .lc-grid{width:auto}
+.nt .lc-con .lc-grid td{padding:10px 20px;background:var(--soft)}
+.nt .lc-code{line-height:1.8}
+.lc-code .ln{display:inline-block;width:2em;margin-right:1em;text-align:right;color:#98a4b5;user-select:none;-webkit-user-select:none}
+.lc-draw{display:block;width:100%;height:auto;margin:12px 0}
+.lc-draw rect{fill:var(--soft);stroke:var(--accent)}
+.lc-draw text{font:15px "Noto Sans SC",sans-serif;fill:var(--ink);text-anchor:middle}
+.lc-draw line{stroke:var(--muted);stroke-width:1.5}
+.lc-draw polygon{fill:var(--muted)}
+.lc-con .lc-use{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+.lc-con .lc-use li{margin:2px 0}
+.lc-use a:not(.has){color:var(--muted)}
+.lc-use .has{font-weight:600}
+.lc-up{text-align:right;font-size:14px}
+@media(max-width:700px){
+ .lc-idx{padding:16px}
+ .lc-con{padding:18px 16px 12px}
+ .nt .lc-con>h2{font-size:22px}
+ .lc-con>h2 small{display:block;margin:2px 0 0}
+ .lc-con:target>h2::after{margin:6px 0 0}
+ /* wide tables become cards: first the sentence, then every variable with its name */
+ .nt .lc-py,.nt .lc-py tbody,.nt .lc-py tr,.nt .lc-py td,.nt .lc-run,.nt .lc-run tbody,.nt .lc-run tr,.nt .lc-run td{display:block}
+ .nt .lc-con .lc-py td,.nt .lc-con .lc-run td{width:auto;border:0;padding:6px 12px}
+ .lc-py tr:first-child,.lc-run tr:first-child{display:none!important}
+ .lc-py tr,.lc-run tr{border:1px solid var(--cell-line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+ .nt .lc-con td.res:empty{display:none}
+ .lc-run td.v::before{content:attr(data-k) "：";color:var(--muted);font-family:"Noto Sans SC",sans-serif}
+ .lc-run td.m::before{color:inherit}
+}

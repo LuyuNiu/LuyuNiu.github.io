@@ -42,10 +42,11 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
 <p class="lc-small"><a href="../leetcode-words.html">所有题的常见英文 →</a></p>
 </section>
 <section class="lc-sec" id="know"><h2><span class="en">Ideas used</span><span class="zh">知识点</span></h2>
-<div class="lc-know"><div><h3>集合（hash set）</h3><p>只记“有没有”，不记别的，像一份签到名单。Python 里写 <code>set()</code>。</p><p>两个特点：同一个东西只留一份；查 <code>x in 集合</code> 很快。它是没有“值”的哈希表。</p><p>注意：集合没有固定顺序，不能用下标取。</p></div><div><h3>一边走一边记最大值（running maximum）</h3><p>用一个变量记住“到现在为止最大的是多少”，每看一个新数就写 <code>best = max(best, 新数)</code>。</p><p>这样不用回头再找，走一遍就知道最大值。</p></div></div>
+<div class="lc-know"><div><h3><a href="../leetcode-concepts.html#hash-set">集合（hash set）<span class="go">从零学 →</span></a></h3><p>只记“有没有”，不记别的，像一份签到名单。Python 里写 <code>set()</code>。</p><p>两个特点：同一个东西只留一份；查 <code>x in 集合</code> 很快。它是没有“值”的哈希表。</p><p>注意：集合没有固定顺序，不能用下标取。</p></div><div><h3><a href="../leetcode-concepts.html#running-max">一边走一边记最大值（running maximum）<span class="go">从零学 →</span></a></h3><p>用一个变量记住“到现在为止最大的是多少”，每看一个新数就写 <code>best = max(best, 新数)</code>。</p><p>这样不用回头再找，走一遍就知道最大值。</p></div></div>
+<p class="lc-small"><a href="../leetcode-concepts.html">所有基础知识点 →</a></p>
 </section>
 <section class="lc-sec" id="idea"><h2><span class="en">How to think about it</span><span class="zh">思路</span></h2>
-<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：对每个数 x，去列表里找 x+1，再找 x+2，一直找到没有为止。</p><p>为什么慢：在列表里找一个数，要从头看到尾。每个数都这么找，次数至少是 O(n²)。</p><p>先排序再数一遍也行，但排序是 O(n log n)，题目不让。</p></div><div><h3>再想怎么变快</h3><p>第一步改进：把数放进集合，查“在不在”就很快了。</p><p>还有一个浪费：3、4、5 这一段，从 3 数一遍，从 4 又数一遍，从 5 再数一遍。其实<b>只从开头 3 数一遍就够了</b>。</p><p>怎么知道 3 是开头？看 2 在不在集合里。不在，3 就是开头；在，就跳过。整道题最妙的就是这一个判断。</p></div></div>
+<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：对每个数 x，去列表里找 x+1，再找 x+2，一直找到没有为止。</p><p>为什么慢：在列表里找一个数，要从头看到尾。每个数都这么找，次数至少是 <a class="lc-k" href="../leetcode-concepts.html#big-o">O(n²)</a>。</p><p>先<a class="lc-k" href="../leetcode-concepts.html#sorting">排序</a>再数一遍也行，但排序是 O(n log n)，题目不让。</p></div><div><h3>再想怎么变快</h3><p>第一步改进：把数放进<a class="lc-k" href="../leetcode-concepts.html#hash-set">集合</a>，查“在不在”就很快了。</p><p>还有一个浪费：3、4、5 这一段，从 3 数一遍，从 4 又数一遍，从 5 再数一遍。其实<b>只从开头 3 数一遍就够了</b>。</p><p>怎么知道 3 是开头？看 2 在不在集合里。不在，3 就是开头；在，就跳过。整道题最妙的就是这一个判断。</p></div></div>
 </section>
 <section class="lc-sec" id="trace"><h2><span class="en">Step by step</span><span class="zh">一步一步走</span></h2>
 <p class="nt-sub">例子：nums = [10, 4, 20, 3, 5, 4]。点代码里带虚线的一行，或者点步骤，看这一步跑完以后每个变量变成了什么。同一行会跑很多次，再点一下就到它下一次跑的那一步。也可以按键盘的左右箭头。</p>
@@ -87,7 +88,7 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
         return best</pre>
 </section>
 <section class="lc-sec" id="cost"><h2><span class="en">Time and memory</span><span class="zh">复杂度</span></h2>
-<p><b>时间 O(n)</b>：看起来有两层循环，但里面那层只从开头数，每个数最多被数到一次，加起来还是 n 的几倍。</p><p><b>空间 O(n)</b>：集合里要存所有不重复的数。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p></details>
+<p><b>时间 O(n)</b>：看起来有两层循环，但里面那层只从开头数，每个数最多被数到一次，加起来还是 n 的几倍。</p><p><b>空间 O(n)</b>：集合里要存所有不重复的数。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p><p><a href="../leetcode-concepts.html#big-o">从零学大 O →</a></p></details>
 </section>
 <section class="lc-sec" id="traps"><h2><span class="en">Easy mistakes</span><span class="zh">容易错的地方</span></h2>
 <ul><li>忘了检查 x − 1，答案还是对的，但是会变慢，数据大的时候超时。</li><li>要在集合里查（<code>in num_set</code>），别写成在列表里查（<code>in nums</code>），后者每次都要从头找。</li><li>循环要写 <code>for x in num_set</code>。如果写成 nums，遇到很多重复的开头，会把同一段数很多遍。</li><li>最后 y 停在第一个<b>缺的</b>数上，所以长度是 y − x，不用再加 1。</li></ul>

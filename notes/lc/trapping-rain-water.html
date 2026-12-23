@@ -42,10 +42,11 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
 <p class="lc-small"><a href="../leetcode-words.html">所有题的常见英文 →</a></p>
 </section>
 <section class="lc-sec" id="know"><h2><span class="en">Ideas used</span><span class="zh">知识点</span></h2>
-<div class="lc-know"><div><h3>双指针（two pointers）</h3><p>这里的<b>指针</b>（pointer）就是一个存下标的变量，像用手指指着列表的某一格。双指针就是用两根手指。</p><p>常见的两种走法：一头一个，往中间走（对撞指针）；或者两个都从左边出发，一快一慢（快慢指针）。</p><p>好处：本来要把每两个数都配对一遍，现在每根手指只往一个方向走，走一遍就够了。</p></div><div><h3>一边走一边记最大值（running maximum）</h3><p>用一个变量记住“到现在为止最大的是多少”，每看一个新数就写 <code>best = max(best, 新数)</code>。</p><p>这样不用回头再找，走一遍就知道最大值。</p></div></div>
+<div class="lc-know"><div><h3><a href="../leetcode-concepts.html#two-pointers">双指针（two pointers）<span class="go">从零学 →</span></a></h3><p>这里的<b>指针</b>（pointer）就是一个存下标的变量，像用手指指着列表的某一格。双指针就是用两根手指。</p><p>常见的两种走法：一头一个，往中间走（对撞指针）；或者两个都从左边出发，一快一慢（快慢指针）。</p><p>好处：本来要把每两个数都配对一遍，现在每根手指只往一个方向走，走一遍就够了。</p></div><div><h3><a href="../leetcode-concepts.html#running-max">一边走一边记最大值（running maximum）<span class="go">从零学 →</span></a></h3><p>用一个变量记住“到现在为止最大的是多少”，每看一个新数就写 <code>best = max(best, 新数)</code>。</p><p>这样不用回头再找，走一遍就知道最大值。</p></div></div>
+<p class="lc-small"><a href="../leetcode-concepts.html">所有基础知识点 →</a></p>
 </section>
 <section class="lc-sec" id="idea"><h2><span class="en">How to think about it</span><span class="zh">思路</span></h2>
-<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>先只看<b>一格</b>。这一格的水面能到多高？看它左边最高的柱子和右边最高的柱子，取矮的那个。再减去自己的高度，就是这一格的水。</p><p>最直接的做法：每一格都往左找一遍最高的，再往右找一遍。</p><p>为什么慢：2 万格，每格都看一遍 2 万根柱子，就是 4 亿次，O(n²)。</p></div><div><h3>再想怎么变快</h3><p>中间一步：先走两遍，把每一格的“左边最高”和“右边最高”都存进两个列表，再算水。这样已经是 O(n) 了，只是要多用两个列表。</p><p>能不能不存？注意，水面只看<b>矮的那边</b>。只要知道哪边矮，另一边到底多高就不重要了。</p><p>所以两头各放一个指针，每次看哪根矮。左边这根矮，说明右边有更高的挡着，左边这格的水由 left_max 决定，马上就能算。算完往右走。反过来也一样。</p><p>为什么放心：每次都是矮的那边走，高的那根会站着不动。所以现在更高的那根，不会比矮的这边走过的任何一根矮。</p></div></div>
+<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>先只看<b>一格</b>。这一格的水面能到多高？看它左边最高的柱子和右边最高的柱子，取矮的那个。再减去自己的高度，就是这一格的水。</p><p>最直接的做法：每一格都往左找一遍最高的，再往右找一遍。</p><p>为什么慢：2 万格，每格都看一遍 2 万根柱子，就是 4 亿次，<a class="lc-k" href="../leetcode-concepts.html#big-o">O(n²)</a>。</p></div><div><h3>再想怎么变快</h3><p>中间一步：先走两遍，把每一格的“左边最高”和“右边最高”都存进两个列表，再算水。这样已经是 O(n) 了，只是要多用两个列表。</p><p>能不能不存？注意，水面只看<b>矮的那边</b>。只要知道哪边矮，另一边到底多高就不重要了。</p><p>所以两头各放一个<a class="lc-k" href="../leetcode-concepts.html#two-pointers">指针</a>，每次看哪根矮。左边这根矮，说明右边有更高的挡着，左边这格的水由 left_max 决定，马上就能算。算完往右走。反过来也一样。</p><p>为什么放心：每次都是矮的那边走，高的那根会站着不动。所以现在更高的那根，不会比矮的这边走过的任何一根矮。</p></div></div>
 </section>
 <section class="lc-sec" id="trace"><h2><span class="en">Step by step</span><span class="zh">一步一步走</span></h2>
 <p class="nt-sub">例子：height = [3, 0, 2, 1, 4, 1, 2]。点代码里带虚线的一行，或者点步骤，看这一步跑完以后每个变量变成了什么。同一行会跑很多次，再点一下就到它下一次跑的那一步。也可以按键盘的左右箭头。</p>
@@ -97,7 +98,7 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
         return water</pre>
 </section>
 <section class="lc-sec" id="cost"><h2><span class="en">Time and memory</span><span class="zh">复杂度</span></h2>
-<p><b>时间 O(n)</b>：每一步有一个指针往中间走一格，每格只算一次。</p><p><b>空间 O(1)</b>：只用了 left、right、left_max、right_max、water 这几个变量。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p></details>
+<p><b>时间 O(n)</b>：每一步有一个指针往中间走一格，每格只算一次。</p><p><b>空间 O(1)</b>：只用了 left、right、left_max、right_max、water 这几个变量。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p><p><a href="../leetcode-concepts.html#big-o">从零学大 O →</a></p></details>
 </section>
 <section class="lc-sec" id="traps"><h2><span class="en">Easy mistakes</span><span class="zh">容易错的地方</span></h2>
 <ul><li>要先更新 left_max，再算水。这样自己就是最高的时候，减出来正好是 0，不会变成负数。</li><li>比的是两根柱子 <code>height[left]</code> 和 <code>height[right]</code>，看哪边矮就算哪边，别算成另一边。</li><li>最左和最右那两格永远存不住水。</li><li>别和盛最多水的容器（11 题）弄混：那道只选两条线，这道要把每一格的水都加起来。</li></ul>

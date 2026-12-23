@@ -42,10 +42,11 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
 <p class="lc-small"><a href="../leetcode-words.html">所有题的常见英文 →</a></p>
 </section>
 <section class="lc-sec" id="know"><h2><span class="en">Ideas used</span><span class="zh">知识点</span></h2>
-<div class="lc-know"><div><h3>双指针（two pointers）</h3><p>这里的<b>指针</b>（pointer）就是一个存下标的变量，像用手指指着列表的某一格。双指针就是用两根手指。</p><p>常见的两种走法：一头一个，往中间走（对撞指针）；或者两个都从左边出发，一快一慢（快慢指针）。</p><p>好处：本来要把每两个数都配对一遍，现在每根手指只往一个方向走，走一遍就够了。</p></div><div><h3>原地修改（in-place）</h3><p>直接在给你的那个列表上改，不另外建一个一样大的新列表。</p><p>判题的时候看的是原来那个列表变成了什么，所以函数不用 <code>return</code>。</p></div></div>
+<div class="lc-know"><div><h3><a href="../leetcode-concepts.html#two-pointers">双指针（two pointers）<span class="go">从零学 →</span></a></h3><p>这里的<b>指针</b>（pointer）就是一个存下标的变量，像用手指指着列表的某一格。双指针就是用两根手指。</p><p>常见的两种走法：一头一个，往中间走（对撞指针）；或者两个都从左边出发，一快一慢（快慢指针）。</p><p>好处：本来要把每两个数都配对一遍，现在每根手指只往一个方向走，走一遍就够了。</p></div><div><h3><a href="../leetcode-concepts.html#in-place">原地修改（in-place）<span class="go">从零学 →</span></a></h3><p>直接在给你的那个列表上改，不另外建一个一样大的新列表。</p><p>判题的时候看的是原来那个列表变成了什么，所以函数不用 <code>return</code>。</p></div></div>
+<p class="lc-small"><a href="../leetcode-concepts.html">所有基础知识点 →</a></p>
 </section>
 <section class="lc-sec" id="idea"><h2><span class="en">How to think about it</span><span class="zh">思路</span></h2>
-<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：建一个新列表，先放所有不是 0 的数，再补 0。简单，但题目不许新建。</p><p>那就在原列表上来：每遇到一个 0，就把它后面的数全往前挪一格，0 放最后。</p><p>为什么慢：挪一次要动很多数。如果有很多 0，次数就是 O(n²)。</p></div><div><h3>再想怎么变快</h3><p>换个角度：别管 0，只管<b>不是 0 的数</b>。它们应该一个挨一个排在最前面。</p><p>用两根手指。fast 从左走到右，负责找不是 0 的数；slow 站着不动，指着“下一个该放哪”。</p><p>fast 找到一个，就和 slow 那格对调，slow 往后一格。0 就这样自己被换到后面去了。因为 fast 是从左到右找的，所以先后顺序不会乱。</p></div></div>
+<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：建一个新列表，先放所有不是 0 的数，再补 0。简单，但题目不许新建。</p><p>那就在原列表上来：每遇到一个 0，就把它后面的数全往前挪一格，0 放最后。</p><p>为什么慢：挪一次要动很多数。如果有很多 0，次数就是 <a class="lc-k" href="../leetcode-concepts.html#big-o">O(n²)</a>。</p></div><div><h3>再想怎么变快</h3><p>换个角度：别管 0，只管<b>不是 0 的数</b>。它们应该一个挨一个排在最前面。</p><p>用两根手指。fast 从左走到右，负责找不是 0 的数；slow 站着不动，指着“下一个该放哪”。</p><p>fast 找到一个，就和 slow 那格对调，slow 往后一格。0 就这样自己被换到后面去了。因为 fast 是从左到右找的，所以先后顺序不会乱。</p></div></div>
 </section>
 <section class="lc-sec" id="trace"><h2><span class="en">Step by step</span><span class="zh">一步一步走</span></h2>
 <p class="nt-sub">例子：nums = [0, 4, 0, 7, 2]。点代码里带虚线的一行，或者点步骤，看这一步跑完以后每个变量变成了什么。同一行会跑很多次，再点一下就到它下一次跑的那一步。也可以按键盘的左右箭头。</p>
@@ -76,7 +77,7 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
                 slow += 1</pre>
 </section>
 <section class="lc-sec" id="cost"><h2><span class="en">Time and memory</span><span class="zh">复杂度</span></h2>
-<p><b>时间 O(n)</b>：fast 从头到尾只走一遍，每次最多换一下。</p><p><b>空间 O(1)</b>：只多用了 slow 和 fast 两个变量，和列表多长没关系。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p></details>
+<p><b>时间 O(n)</b>：fast 从头到尾只走一遍，每次最多换一下。</p><p><b>空间 O(1)</b>：只多用了 slow 和 fast 两个变量，和列表多长没关系。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p><p><a href="../leetcode-concepts.html#big-o">从零学大 O →</a></p></details>
 </section>
 <section class="lc-sec" id="traps"><h2><span class="en">Easy mistakes</span><span class="zh">容易错的地方</span></h2>
 <ul><li>写 <code>nums = 新列表</code> 没有用。这只是让名字 nums 指向另一个列表，原来那个没变。</li><li>slow 只在换过之后才加 1；遇到 0 的时候，slow 不动。</li><li>判断的是“是不是 0”，不是“大不大于 0”，负数也要往前放。</li></ul>

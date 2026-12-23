@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var k='theme',d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)');
+function g(){try{return localStorage.getItem(k)}catch(e){return null}}
+function a(){var x=g()||(m.matches?'dark':'light');d.setAttribute('data-theme',x);d.style.colorScheme=x;}
+a();if(m.addEventListener)m.addEventListener('change',a);window.addEventListener('storage',a);window.addEventListener('pageshow',a);
+document.addEventListener('click',function(e){if(e.target.closest('.theme-btn')){var x=d.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(k,x)}catch(_){}d.setAttribute('data-theme',x);d.style.colorScheme=x;}});})();
+</script>
+<title>刷题基础知识点 · Luyu Niu</title>
+<meta name="description" content="从零开始讲热题 100 用到的基础知识：哈希表、双指针、二叉树、动态规划等。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><meta name="robots" content="noindex"><link rel="stylesheet" href="../notes.css"><link rel="stylesheet" href="../lc.css"><script defer src="../lc.js"></script><script>
+(function(){var k='lang',l=localStorage.getItem(k)||((navigator.language||'').indexOf('zh')===0?'zh':'en');
+function s(x){document.documentElement.setAttribute('data-lang',x);document.documentElement.lang=x==='zh'?'zh-CN':'en';localStorage.setItem(k,x);}
+s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-btn')){s(document.documentElement.getAttribute('data-lang')==='zh'?'en':'zh');}});})();
+</script><script defer src="../fx.js"></script>
+</head><body><nav class="nav"><div class="wrap nav-in"><a class="logo" href="../index.html">Luyu Niu<span class="zh-name"> · 牛鲁豫</span></a>
+<div class="nav-right"><div class="nav-links"><a class="keep" href="leetcode.html"><span class="en">← Hot 100</span><span class="zh">← 热题 100</span></a></div>
+<button class="theme-btn" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7 10 10 0 1 0 12.6 12.6.6.6 0 0 0-.7-.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.9 2.9-1.4 1.4zM16.2 17.6l1.4-1.4 2.9 2.9-1.4 1.4zM3.5 19.1l2.9-2.9 1.4 1.4-2.9 2.9zM16.2 6.4l2.9-2.9 1.4 1.4-2.9 2.9z"/></svg><span class="sr"><span class="en">Switch dark / light mode</span><span class="zh">切换深色 / 浅色模式</span></span></button>
+<button class="lang-btn" aria-label="Switch language"><span class="en">中文</span><span class="zh">EN</span></button></div></div></nav>
+<header class="paper-hero nt-hero"><div class="wrap"><span class="venue"><span class="en">LeetCode Hot 100</span><span class="zh">LeetCode 热题 100</span></span>
+ <h1><span class="en">The basics, from zero</span><span class="zh">刷题基础知识点</span></h1><p class="nt-lang en">This page is written in Chinese.</p></div></header>
+<main class="wrap nt" lang="zh-CN">
+<p class="nt-sub">热题 100 要用到的 33 个基础知识点，都从零讲起。不用按顺序看，做题碰到哪个就点哪个。正文里带虚线的词也可以点，会跳到讲它的地方。</p>
+<nav class="lc-idx" id="top" aria-label="目录">
+<div><h2><span class="en">Start here</span><span class="zh">先看这个</span></h2><p><a href="#big-o">时间 / 空间复杂度（大 O）</a></p></div>
+<div><h2><span class="en">Containers</span><span class="zh">基础容器</span></h2><p><a href="#array">数组 / 列表</a><a href="#string">字符串</a><a href="#hash-table">哈希表</a><a href="#hash-set">集合</a><a href="#class-object">类和对象</a><a href="#linked-list">链表</a><a href="#stack">栈</a><a href="#queue">队列 / 双端队列</a><a href="#heap">堆 / 优先队列</a><a href="#matrix">矩阵 / 二维数组</a></p></div>
+<div><h2><span class="en">Techniques</span><span class="zh">技巧</span></h2><p><a href="#in-place">原地修改</a><a href="#running-max">一边走一边记最大值</a><a href="#sorting">排序</a><a href="#two-pointers">双指针</a><a href="#fast-slow">快慢指针</a><a href="#sliding-window">滑动窗口</a><a href="#prefix-sum">前缀和</a><a href="#monotonic-stack">单调栈</a><a href="#binary-search">二分查找</a><a href="#bit-manipulation">位运算</a></p></div>
+<div><h2><span class="en">Trees and graphs</span><span class="zh">树和图</span></h2><p><a href="#recursion">递归</a><a href="#binary-tree">二叉树</a><a href="#dfs">深度优先搜索</a><a href="#bfs">广度优先搜索</a><a href="#bst">二叉搜索树</a><a href="#graph">图</a><a href="#topological-sort">拓扑排序</a><a href="#trie">前缀树</a></p></div>
+<div><h2><span class="en">Ways of thinking</span><span class="zh">思想</span></h2><p><a href="#greedy">贪心</a><a href="#dynamic-programming">动态规划</a><a href="#dp-2d">二维动态规划</a><a href="#backtracking">回溯</a></p></div>
+</nav>
+<p class="lc-small">表格里黄色的格子，是这一步刚刚变了的东西。“（没有）”的意思是：这时候没有这个变量，可能还没建，也可能函数跑完了，它就不见了。每节最后列出用到它的题：粗的有解析，灰的还没写，点了会到题目列表。</p>
+<h2 class="lc-group"><span class="en">Start here</span><span class="zh">先看这个</span></h2>
+<section class="lc-con" id="big-o"><h2>时间 / 空间复杂度（大 O）<small lang="en">time / space complexity, Big O</small></h2>
+<h3>它是什么</h3><p>说的是：<b>东西变多的时候，活儿会多多少</b>。</p><p>打个比方：在 10 个人里找小明，一个一个问，最多问 10 次；1000 个人就最多问 1000 次。人多几倍，活儿就多几倍，这就写成 O(n)。但如果小明举着牌子站在那儿，不管多少人，看一眼就行，这就写成 O(1)。</p><p><b>n</b> 就是“有多少个东西”。大 O 只看大概的样子，不管零头，所以 2n + 3 也写成 O(n)。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里没有专门的写法，是你自己数出来的：看循环一共要转多少圈。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>names = ["小红", "小明", "小刚", "小丽"]</code></td><td>4 个人，所以这里 n = 4</td><td class="res"></td></tr><tr><td class="c"><code>names[0]</code></td><td>直接拿第一个人，只做一件事：O(1)</td><td class="res">→ '小红'</td></tr><tr><td class="c"><code>"小丽" in names</code></td><td>在列表里从头找到尾，最坏要看 n 个：O(n)</td><td class="res">→ True</td></tr><tr><td class="c"><code>len(names) * len(names)</code></td><td>两层循环，每个人都和每个人配一次，要 n × n 次：O(n²)</td><td class="res">→ 16</td></tr></table>
+<h3>一步一步看</h3><p>数一数：4 个人，一层循环要做几次，两层循环要做几次？</p>
+<pre class="lc-code"><span class="ln">1</span>names = ["小红", "小明", "小刚", "小丽"]
+<span class="ln">2</span>one = 0
+<span class="ln">3</span>for a in names:
+<span class="ln">4</span>    one += 1
+<span class="ln">5</span>two = 0
+<span class="ln">6</span>for a in names:
+<span class="ln">7</span>    for b in names:
+<span class="ln">8</span>        two += 1</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>one</th><th>two</th></tr><tr><td class="s"><b>第 3–4 行</b> 一层循环转完：4 个人，做了 4 次</td><td class="v m" data-k="one">4</td><td class="v no" data-k="two">（没有）</td></tr><tr><td class="s"><b>第 7–8 行</b> 小红 和每个人都配了一次，一共做了 4 次</td><td class="v" data-k="one">4</td><td class="v m" data-k="two">4</td></tr><tr><td class="s"><b>第 7–8 行</b> 小明 和每个人都配了一次，一共做了 8 次</td><td class="v" data-k="one">4</td><td class="v m" data-k="two">8</td></tr><tr><td class="s"><b>第 7–8 行</b> 小刚 和每个人都配了一次，一共做了 12 次</td><td class="v" data-k="one">4</td><td class="v m" data-k="two">12</td></tr><tr><td class="s"><b>第 7–8 行</b> 小丽 和每个人都配了一次，一共做了 16 次</td><td class="v" data-k="one">4</td><td class="v m" data-k="two">16</td></tr></table>
+<p>人数从 4 变成 40（10 倍），一层循环变成 40 次（10 倍），两层循环变成 1600 次（100 倍）。这就是 O(n) 和 O(n²) 的差别。</p>
+<h3>什么时候想到它</h3><p>它不是一种写法，是一把尺子，用来比两个办法哪个快。</p><p>看到题目里的数据范围就想它：n 有 10 万，那 O(n²) 就是 100 亿次，肯定太慢。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>写法</th><th>n = 1000 时大约做几次</th><th>什么样的代码</th></tr><tr><td>O(1)</td><td><b>1</b></td><td>拿一次、算一次，和 n 没关系</td></tr><tr><td>O(log n)</td><td><b>10</b></td><td>每次扔掉一半，比如翻字典。log 就是“能对半分几次”</td></tr><tr><td>O(n)</td><td><b>1000</b></td><td>一层循环</td></tr><tr><td>O(n log n)</td><td><b>1 万</b></td><td>把 n 个东西排好顺序</td></tr><tr><td>O(n²)</td><td><b>100 万</b></td><td>两层循环</td></tr><tr><td>O(2ⁿ)</td><td><b>大到算不完</b></td><td>每样东西都有“要”和“不要”两种选法，全部试一遍</td></tr></table><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是<b>另外</b>要用多少内存。多建一个和原来一样长的列表就是 O(n)，只多用几个变量就是 O(1)。</p>
+<h3>新手常犯的错</h3><ul><li>藏起来的循环也要算。<code>x in 列表</code> 看着只有一行，其实里面从头找到尾，是 O(n)。把它放进循环里，就成了 O(n²)。</li><li>两个循环一前一后，是 n + n，还是 O(n)。一个套在另一个里面，才是 O(n²)。</li><li>“平均 O(1)”的意思是：绝大多数时候一下就好，偶尔会慢一次。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><p>每一道题都会用到。每篇解析里都有“复杂度”这一节，比如：</p><ul class="lc-use"><li><a class="has" href="lc/two-sum.html#cost">1. 两数之和</a></li><li><a class="has" href="lc/group-anagrams.html#cost">49. 字母异位词分组</a></li><li><a class="has" href="lc/longest-consecutive-sequence.html#cost">128. 最长连续序列</a></li><li><a class="has" href="lc/move-zeroes.html#cost">283. 移动零</a></li><li><a class="has" href="lc/container-with-most-water.html#cost">11. 盛最多水的容器</a></li><li><a class="has" href="lc/3sum.html#cost">15. 三数之和</a></li><li><a class="has" href="lc/trapping-rain-water.html#cost">42. 接雨水</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<h2 class="lc-group"><span class="en">Containers</span><span class="zh">基础容器</span></h2>
+<section class="lc-con" id="array"><h2>数组 / 列表<small lang="en">array / list</small></h2>
+<h3>它是什么</h3><p>一排编了号的格子，每格放一个东西。像一排储物格，报出号码就能直接打开那一格。</p><p>号码叫<b>下标</b>（index），<b>从 0 开始</b>数：第一格是 0，第二格是 1。算法题里说的“数组”，在 Python 里就是列表 <code>list</code>。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里叫 <code>list</code>，用方括号 <code>[]</code> 写。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>fruits = ["苹果", "香蕉", "橘子"]</code></td><td>建一个列表，放三个水果</td><td class="res">fruits = ['苹果', '香蕉', '橘子']</td></tr><tr><td class="c"><code>fruits[0]</code></td><td>拿下标 0 的，也就是第一个</td><td class="res">→ '苹果'</td></tr><tr><td class="c"><code>fruits[-1]</code></td><td>拿最后一个</td><td class="res">→ '橘子'</td></tr><tr><td class="c"><code>len(fruits)</code></td><td>一共有几个</td><td class="res">→ 3</td></tr><tr><td class="c"><code>fruits.append("葡萄")</code></td><td>在最后面加一个</td><td class="res">fruits = ['苹果', '香蕉', '橘子', '葡萄']</td></tr><tr><td class="c"><code>fruits[1] = "桃子"</code></td><td>把下标 1 那格换掉</td><td class="res">fruits = ['苹果', '桃子', '橘子', '葡萄']</td></tr><tr><td class="c"><code>fruits.pop()</code></td><td>拿走最后一个，并告诉你拿走的是谁</td><td class="res">→ '葡萄'</td></tr><tr><td class="c"><code>fruits[0:2]</code></td><td>切一段：从下标 0 开始，到下标 2 <b>之前</b>停下</td><td class="res">→ ['苹果', '桃子']</td></tr><tr><td class="c"><code>"橘子" in fruits</code></td><td>问：里面有没有橘子？要从头找</td><td class="res">→ True</td></tr></table>
+<h3>一步一步看</h3><p>一格一格看，把名字和下标都写出来。</p>
+<pre class="lc-code"><span class="ln">1</span>fruits = ["苹果", "香蕉", "橘子"]
+<span class="ln">2</span>line = []
+<span class="ln">3</span>for i in range(len(fruits)):
+<span class="ln">4</span>    line.append(str(i) + fruits[i])</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>i</th><th>fruits[i]</th><th>line</th></tr><tr><td class="s"><b>第 4 行</b> 下标 0 那格是苹果，记下来</td><td class="v m" data-k="i">0</td><td class="v m" data-k="fruits[i]">'苹果'</td><td class="v m" data-k="line">['0苹果']</td></tr><tr><td class="s"><b>第 4 行</b> 下标 1 那格是香蕉，记下来</td><td class="v m" data-k="i">1</td><td class="v m" data-k="fruits[i]">'香蕉'</td><td class="v m" data-k="line">['0苹果', '1香蕉']</td></tr><tr><td class="s"><b>第 4 行</b> 下标 2 那格是橘子，记下来</td><td class="v m" data-k="i">2</td><td class="v m" data-k="fruits[i]">'橘子'</td><td class="v m" data-k="line">['0苹果', '1香蕉', '2橘子']</td></tr></table>
+<p><code>range(len(fruits))</code> 给出 0、1、2，正好是所有的下标。<code>str(i)</code> 把数字变成文字，才能和名字接在一起。</p>
+<h3>什么时候想到它</h3><p>按号码拿东西，在最后面加东西。</p><p>看到 array、list、index、in order 这些词，就是在说它。几乎每道题的输入都是它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>a[i]</code> 拿一个、改一个</td><td><b><a class="lc-k" href="#big-o">O(1)</a></b></td><td>知道号码，直接过去</td></tr><tr><td><code>a.append(x)</code> 最后加一个</td><td><b>平均 O(1)</b></td><td>后面有空位，放进去就好</td></tr><tr><td><code>a.pop()</code> 拿走最后一个</td><td><b>O(1)</b></td><td>别的格子不用动</td></tr><tr><td><code>a.pop(0)</code>、<code>a.insert(0, x)</code></td><td><b>O(n)</b></td><td>后面每个东西都要挪一格</td></tr><tr><td><code>x in a</code></td><td><b>O(n)</b></td><td>不知道在哪格，只能从头找</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>长度是 3，最后一个下标是 2，不是 3。写 <code>a[3]</code> 会报错 IndexError（下标超出范围）。</li><li><code>a[-1]</code> 在 Python 里是最后一个，不会报错。所以 <code>a[i - 1]</code> 在 i = 0 的时候会悄悄拿错。</li><li><code>b = a</code> 不是抄一份，两个名字指着同一个列表，改 b 就等于改 a。要抄一份，写 <code>b = a[:]</code>。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/move-zeroes.html">283. 移动零</a></li><li><a href="leetcode.html#p53">53. 最大子数组和</a></li><li><a href="leetcode.html#p56">56. 合并区间</a></li><li><a href="leetcode.html#p189">189. 轮转数组</a></li><li><a href="leetcode.html#p238">238. 除了自身以外数组的乘积</a></li><li><a href="leetcode.html#p41">41. 缺失的第一个正数</a></li><li><a href="leetcode.html#p121">121. 买卖股票的最佳时机</a></li><li><a href="leetcode.html#p118">118. 杨辉三角</a></li><li><a href="leetcode.html#p169">169. 多数元素</a></li><li><a href="leetcode.html#p75">75. 颜色分类</a></li><li><a href="leetcode.html#p31">31. 下一个排列</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="string"><h2>字符串<small lang="en">string</small></h2>
+<h3>它是什么</h3><p>一串连在一起的字，像用线穿好的珠子。每颗珠子（一个字，叫<b>字符</b> character）也有<a class="lc-k" href="#array">下标</a>，从 0 开始。</p><p>和列表最大的不同：<b>穿好以后不能换其中一颗</b>。想改，只能重新穿一串新的。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里叫 <code>str</code>，用引号写。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>s = "apple pie"</code></td><td>建一个字符串</td><td class="res">s = 'apple pie'</td></tr><tr><td class="c"><code>s[0]</code></td><td>第一个字符</td><td class="res">→ 'a'</td></tr><tr><td class="c"><code>s[0:5]</code></td><td>切一段：下标 0 到 4。从中间连着切下来的一段叫<b>子串</b>（substring）</td><td class="res">→ 'apple'</td></tr><tr><td class="c"><code>len(s)</code></td><td>有几个字符，空格也算</td><td class="res">→ 9</td></tr><tr><td class="c"><code>"pie" in s</code></td><td>里面有没有 pie 这一段</td><td class="res">→ True</td></tr><tr><td class="c"><code>s.split(" ")</code></td><td>按空格切开，变成一个列表</td><td class="res">→ ['apple', 'pie']</td></tr><tr><td class="c"><code>"-".join(["a", "b", "c"])</code></td><td>把列表里的字用 - 连起来，变回一个字符串</td><td class="res">→ 'a-b-c'</td></tr><tr><td class="c"><code>s[::-1]</code></td><td>倒过来</td><td class="res">→ 'eip elppa'</td></tr><tr><td class="c"><code>ord("c") - ord("a")</code></td><td><code>ord</code> 给出一个字符的编号。减一下，就知道 c 是第几个字母（a 算 0）</td><td class="res">→ 2</td></tr></table>
+<h3>一步一步看</h3><p>想把 kitty 的第一个字母换成 m。不能直接改，要先拆成列表，改好再拼回去。</p>
+<pre class="lc-code"><span class="ln">1</span>name = "kitty"
+<span class="ln">2</span>letters = list(name)
+<span class="ln">3</span>letters[0] = "m"
+<span class="ln">4</span>name = "".join(letters)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>letters</th><th>name</th></tr><tr><td class="s"><b>第 2 行</b> 拆开，每个字母一格</td><td class="v m" data-k="letters">['k', 'i', 't', 't', 'y']</td><td class="v m" data-k="name">'kitty'</td></tr><tr><td class="s"><b>第 3 行</b> 列表可以改，换掉第一格</td><td class="v m" data-k="letters">['m', 'i', 't', 't', 'y']</td><td class="v" data-k="name">'kitty'</td></tr><tr><td class="s"><b>第 4 行</b> 用空字符串 "" 拼起来，中间什么都不加</td><td class="v" data-k="letters">['m', 'i', 't', 't', 'y']</td><td class="v m" data-k="name">'mitty'</td></tr></table>
+
+<h3>什么时候想到它</h3><p>存单词、句子；按下标看每个字符。</p><p>看到 string、substring、characters、letters 就是它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>s[i]</code> 看一个字符</td><td><b><a class="lc-k" href="#big-o">O(1)</a></b></td><td>知道号码，直接过去</td></tr><tr><td><code>s + t</code> 接起来</td><td><b>O(n)</b></td><td>要重新穿一整串新的</td></tr><tr><td><code>"".join(列表)</code></td><td><b>O(n)</b></td><td>只穿一次</td></tr><tr><td><code>s == t</code> 比一比</td><td><b>O(n)</b></td><td>最坏要把每个字符都比一遍</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>直接写 <code>s[0] = "m"</code> 会报错 TypeError，因为字符串不能改。</li><li>在循环里一次一次写 <code>s = s + 字符</code>，每次都可能要重抄一整串，会变慢。先放进列表，最后 join 一次。</li><li><b>子串</b>必须是连着的一段。<b>子序列</b>（subsequence）可以跳着挑，只要先后顺序不变：ace 是 abcde 的子序列，但不是它的子串。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/group-anagrams.html">49. 字母异位词分组</a></li><li><a href="leetcode.html#p3">3. 无重复字符的最长子串</a></li><li><a href="leetcode.html#p438">438. 找到字符串中所有字母异位词</a></li><li><a href="leetcode.html#p76">76. 最小覆盖子串</a></li><li><a href="leetcode.html#p208">208. 实现 Trie (前缀树)</a></li><li><a href="leetcode.html#p17">17. 电话号码的字母组合</a></li><li><a href="leetcode.html#p131">131. 分割回文串</a></li><li><a href="leetcode.html#p20">20. 有效的括号</a></li><li><a href="leetcode.html#p394">394. 字符串解码</a></li><li><a href="leetcode.html#p763">763. 划分字母区间</a></li><li><a href="leetcode.html#p139">139. 单词拆分</a></li><li><a href="leetcode.html#p5">5. 最长回文子串</a></li><li><a href="leetcode.html#p1143">1143. 最长公共子序列</a></li><li><a href="leetcode.html#p72">72. 编辑距离</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="hash-table"><h2>哈希表<small lang="en">hash table</small></h2>
+<h3>它是什么</h3><p>一面<b>贴了名字的储物柜</b>。报名字，直接打开那个柜门，不用从第一个柜子开始一个一个翻。</p><p>柜门上的名字叫<b>键</b>（key），柜子里放的东西叫<b>值</b>（value）。一个键配一个值。</p><p>它怎么知道是哪个柜子？它会拿名字算出一个号码，再直接走到那个号码。这个“算号码”就叫哈希（hash）。你不用自己算，Python 都做好了。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里叫字典 <code>dict</code>，用花括号 <code>{}</code> 写。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>d = {}</code></td><td>建一个空的哈希表，一个柜子都还没用</td><td class="res">d = {}</td></tr><tr><td class="c"><code>d["苹果"] = 3</code></td><td>键是苹果，值是 3：在“苹果”这个柜子里放 3</td><td class="res">d = {'苹果': 3}</td></tr><tr><td class="c"><code>d["香蕉"] = 5</code></td><td>再放一个</td><td class="res">d = {'苹果': 3, '香蕉': 5}</td></tr><tr><td class="c"><code>d["苹果"]</code></td><td>打开“苹果”的柜子，看里面是什么</td><td class="res">→ 3</td></tr><tr><td class="c"><code>"香蕉" in d</code></td><td>问：有没有“香蕉”这个柜子？</td><td class="res">→ True</td></tr><tr><td class="c"><code>"西瓜" in d</code></td><td>没有就是 False</td><td class="res">→ False</td></tr><tr><td class="c"><code>d.get("西瓜", 0)</code></td><td>打开“西瓜”；要是没有这个柜子，就当作 0</td><td class="res">→ 0</td></tr><tr><td class="c"><code>d["苹果"] = d.get("苹果", 0) + 1</code></td><td>苹果的数量加 1。数个数就用这一句</td><td class="res">d = {'苹果': 4, '香蕉': 5}</td></tr><tr><td class="c"><code>list(d.keys())</code></td><td>所有的键</td><td class="res">→ ['苹果', '香蕉']</td></tr><tr><td class="c"><code>list(d.values())</code></td><td>所有的值</td><td class="res">→ [4, 5]</td></tr><tr><td class="c"><code>list(d.items())</code></td><td>键和值一对一对地拿出来</td><td class="res">→ [('苹果', 4), ('香蕉', 5)]</td></tr></table>
+<h3>一步一步看</h3><p><b>一边走，一边把看过的记下来。</b>从左到右看水果，找出哪个水果出现了第二次，第一次又是在哪儿。</p>
+<pre class="lc-code"><span class="ln">1</span>fruits = ["苹果", "香蕉", "橘子", "香蕉"]
+<span class="ln">2</span>seen = {}
+<span class="ln">3</span>for i in range(len(fruits)):
+<span class="ln">4</span>    fruit = fruits[i]
+<span class="ln">5</span>    if fruit in seen:
+<span class="ln">6</span>        first = seen[fruit]
+<span class="ln">7</span>    else:
+<span class="ln">8</span>        seen[fruit] = i</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>i</th><th>fruit</th><th>seen</th></tr><tr><td class="s"><b>第 2 行</b> 准备一张空表，还什么都没看过</td><td class="v no" data-k="i">（没有）</td><td class="v no" data-k="fruit">（没有）</td><td class="v m" data-k="seen">{}</td></tr><tr><td class="s"><b>第 8 行</b> 苹果没见过。记下来：苹果在<a class="lc-k" href="#array">下标</a> 0</td><td class="v m" data-k="i">0</td><td class="v m" data-k="fruit">'苹果'</td><td class="v m" data-k="seen">{'苹果': 0}</td></tr><tr><td class="s"><b>第 8 行</b> 香蕉没见过。记下来：香蕉在下标 1</td><td class="v m" data-k="i">1</td><td class="v m" data-k="fruit">'香蕉'</td><td class="v m" data-k="seen">{'苹果': 0, '香蕉': 1}</td></tr><tr><td class="s"><b>第 8 行</b> 橘子没见过。记下来：橘子在下标 2</td><td class="v m" data-k="i">2</td><td class="v m" data-k="fruit">'橘子'</td><td class="v m" data-k="seen">{'苹果': 0, '香蕉': 1, '橘子': 2}</td></tr><tr><td class="s"><b>第 6 行</b> 又是香蕉！表里有它，一查就知道第一次在下标 1</td><td class="v m" data-k="i">3</td><td class="v m" data-k="fruit">'香蕉'</td><td class="v" data-k="seen">{'苹果': 0, '香蕉': 1, '橘子': 2}</td></tr></table>
+<p>看到第二个香蕉的时候，我们<b>没有回头</b>去翻前面的水果，只查了一次表。这就是哈希表最厉害的地方。</p>
+<h3>什么时候想到它</h3><p>一边走一边把看过的东西记下来，以后一查就知道。还有数个数、把同类的放在一起。</p><p>看到这些说法就想到它：有没有见过、出现过几次、找另一半、分组（group）、频率（frequency）、重复（duplicate）。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>d[key]</code> 查、放、改</td><td><b>平均 <a class="lc-k" href="#big-o">O(1)</a></b></td><td>算出号码，直接走到那个柜子</td></tr><tr><td><code>key in d</code></td><td><b>平均 O(1)</b></td><td>同上</td></tr><tr><td><code>del d[key]</code> 删掉</td><td><b>平均 O(1)</b></td><td>同上</td></tr><tr><td>把整张表看一遍</td><td><b>O(n)</b></td><td>每个柜子都要打开</td></tr><tr><td>用掉的内存</td><td><b>O(n)</b></td><td>存几个东西，就要几个柜子</td></tr></table><p>代价是要多用内存：拿内存换时间。极少数时候很多名字会算出同一个号码，就会变慢，做题时按平均 O(1) 算就好。</p>
+<h3>新手常犯的错</h3><ul><li>直接写 <code>d["西瓜"]</code>，表里没有就会报错 KeyError（没有这个键）。先用 <code>in</code> 问一下，或者用 <code>d.get("西瓜", 0)</code>。</li><li><code>in</code> 查的是<b>键</b>，不是值。所以你想拿什么去查，就把什么当键。</li><li>列表不能当键，因为列表会变，柜门上的名字不能变。要用<a class="lc-k" href="#string">字符串</a>、数字，或者元组（tuple，写成圆括号的、不能改的列表）。</li><li>同一个键只有一个柜子。再放一次，旧的值就被换掉了。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/two-sum.html">1. 两数之和</a></li><li><a class="has" href="lc/group-anagrams.html">49. 字母异位词分组</a></li><li><a href="leetcode.html#p3">3. 无重复字符的最长子串</a></li><li><a href="leetcode.html#p438">438. 找到字符串中所有字母异位词</a></li><li><a href="leetcode.html#p560">560. 和为 K 的子数组</a></li><li><a href="leetcode.html#p76">76. 最小覆盖子串</a></li><li><a href="leetcode.html#p138">138. 随机链表的复制</a></li><li><a href="leetcode.html#p146">146. LRU 缓存</a></li><li><a href="leetcode.html#p105">105. 从前序与中序遍历序列构造二叉树</a></li><li><a href="leetcode.html#p437">437. 路径总和 III</a></li><li><a href="leetcode.html#p208">208. 实现 Trie (前缀树)</a></li><li><a href="leetcode.html#p347">347. 前 K 个高频元素</a></li><li><a href="leetcode.html#p763">763. 划分字母区间</a></li><li><a href="leetcode.html#p169">169. 多数元素</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="hash-set"><h2>集合<small lang="en">hash set</small></h2>
+<h3>它是什么</h3><p>一份<b>签到名单</b>：只记“谁来过”，不记别的。同一个人签两次，名单上还是只有一个名字。</p><p>它就是只有柜门名字、里面不放东西的<a class="lc-k" href="#hash-table">哈希表</a>，所以查“在不在”一样快。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里叫 <code>set</code>。空的要写 <code>set()</code>，不能写 <code>{}</code>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>s = set()</code></td><td>建一个空集合</td><td class="res">s = set()</td></tr><tr><td class="c"><code>s.add("小红")</code></td><td>小红签到</td><td class="res">s = {'小红'}</td></tr><tr><td class="c"><code>s.add("小明")</code></td><td>小明签到</td><td class="res">s = {'小明', '小红'}</td></tr><tr><td class="c"><code>s.add("小红")</code></td><td>小红又签一次，没有变化</td><td class="res">s = {'小明', '小红'}</td></tr><tr><td class="c"><code>"小明" in s</code></td><td>小明来过吗？</td><td class="res">→ True</td></tr><tr><td class="c"><code>len(s)</code></td><td>来了几个不同的人</td><td class="res">→ 2</td></tr><tr><td class="c"><code>s.remove("小明")</code></td><td>把小明划掉</td><td class="res">s = {'小红'}</td></tr><tr><td class="c"><code>len(set(["梨", "梨", "桃"]))</code></td><td>把列表放进集合，重复的就没了，只剩 2 种</td><td class="res">→ 2</td></tr></table>
+<h3>一步一步看</h3><p>看一排人，把第二次出现的人找出来。</p>
+<pre class="lc-code"><span class="ln">1</span>names = ["小红", "小明", "小红", "小刚"]
+<span class="ln">2</span>seen = set()
+<span class="ln">3</span>twice = []
+<span class="ln">4</span>for name in names:
+<span class="ln">5</span>    if name in seen:
+<span class="ln">6</span>        twice.append(name)
+<span class="ln">7</span>    else:
+<span class="ln">8</span>        seen.add(name)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>name</th><th>seen</th><th>twice</th></tr><tr><td class="s"><b>第 8 行</b> 小红第一次来，写进名单</td><td class="v m" data-k="name">'小红'</td><td class="v m" data-k="seen">{'小红'}</td><td class="v m" data-k="twice">[]</td></tr><tr><td class="s"><b>第 8 行</b> 小明第一次来，写进名单</td><td class="v m" data-k="name">'小明'</td><td class="v m" data-k="seen">{'小明', '小红'}</td><td class="v" data-k="twice">[]</td></tr><tr><td class="s"><b>第 6 行</b> 小红已经在名单里了，是重复的</td><td class="v m" data-k="name">'小红'</td><td class="v" data-k="seen">{'小明', '小红'}</td><td class="v m" data-k="twice">['小红']</td></tr><tr><td class="s"><b>第 8 行</b> 小刚第一次来，写进名单</td><td class="v m" data-k="name">'小刚'</td><td class="v m" data-k="seen">{'小刚', '小明', '小红'}</td><td class="v" data-k="twice">['小红']</td></tr></table>
+<p>表里把集合按固定顺序写，只是为了好看。真的集合<b>没有顺序</b>。</p>
+<h3>什么时候想到它</h3><p>查“在不在”，去掉重复。</p><p>看到这些说法就想到它：有没有重复、不同的（distinct、unique）、出现过没有、走过没有（visited）。只问有没有，用集合；还要记住别的（在哪儿、几次），用哈希表。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>s.add(x)</code> 加</td><td><b>平均 <a class="lc-k" href="#big-o">O(1)</a></b></td><td>和哈希表一样，算出号码直接过去</td></tr><tr><td><code>x in s</code> 查</td><td><b>平均 O(1)</b></td><td>同上。换成列表，就要从头找，是 O(n)</td></tr><tr><td><code>set(列表)</code></td><td><b>O(n)</b></td><td>每个东西放一次</td></tr></table>
+<h3>新手常犯的错</h3><ul><li><code>{}</code> 是空的字典（<a href="#hash-table">哈希表</a>），不是空集合。空集合要写 <code>set()</code>。</li><li>集合没有顺序，写 <code>s[0]</code> 会报错。</li><li>把列表变成集合，重复的个数就丢了。要数个数，用哈希表。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/longest-consecutive-sequence.html">128. 最长连续序列</a></li><li><a href="leetcode.html#p3">3. 无重复字符的最长子串</a></li><li><a href="leetcode.html#p73">73. 矩阵置零</a></li><li><a href="leetcode.html#p160">160. 相交链表</a></li><li><a href="leetcode.html#p141">141. 环形链表</a></li><li><a href="leetcode.html#p142">142. 环形链表 II</a></li><li><a href="leetcode.html#p51">51. N 皇后</a></li><li><a href="leetcode.html#p139">139. 单词拆分</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="class-object"><h2>类和对象<small lang="en">class / object</small></h2>
+<h3>它是什么</h3><p><b>类</b>（class）是一张空白表格的样子，比如“宠物登记表：名字、吃了几顿”。<b>对象</b>（object）是填好的一张，比如“咪咪，0 顿”。</p><p>同一张空白表格可以填很多张，每张各管各的。后面的<a class="lc-k" href="#linked-list">链表</a>和<a class="lc-k" href="#binary-tree">二叉树</a>，每一个小格子都是一个对象。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里用 <code>class</code> 写。对象里的一项（比如名字）叫<b>属性</b>（attribute），用点号拿：<code>cat.name</code>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>class Cat:
+    def __init__(self, name):
+        self.name = name
+        self.meals = 0
+    def eat(self):
+        self.meals += 1</code></td><td>设计一张表格。<code>__init__</code> 在新建的时候自己跑，把空填好。<code>self</code> 就是“这一张”。<code>eat</code> 是它会做的事，叫<b>方法</b>（method），就是写在类里面的函数</td><td class="res"></td></tr><tr><td class="c"><code>a = Cat("咪咪")</code></td><td>填一张新的，名字写咪咪</td><td class="res">a.name = '咪咪'</td></tr><tr><td class="c"><code>a.meals</code></td><td>看这一张上写着吃了几顿</td><td class="res">→ 0</td></tr><tr><td class="c"><code>a.eat()</code></td><td>叫它吃一顿。<code>self</code> 不用你写，Python 自己放进去</td><td class="res">a.meals = 1</td></tr></table>
+<h3>一步一步看</h3><p>两只猫，各记各的。最后一行再看看：两个名字可以指着同一只猫。</p>
+<pre class="lc-code"><span class="ln">1</span>class Cat:
+<span class="ln">2</span>    def __init__(self, name):
+<span class="ln">3</span>        self.name = name
+<span class="ln">4</span>        self.meals = 0
+<span class="ln">5</span>    def eat(self):
+<span class="ln">6</span>        self.meals += 1
+<span class="ln">7</span>a = Cat("咪咪")
+<span class="ln">8</span>b = Cat("花花")
+<span class="ln">9</span>a.eat()
+<span class="ln">10</span>c = a
+<span class="ln">11</span>c.eat()</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>a.name</th><th>a.meals</th><th>b.meals</th><th>c.meals</th></tr><tr><td class="s"><b>第 7 行</b> 建了第一只，叫咪咪</td><td class="v m" data-k="a.name">'咪咪'</td><td class="v m" data-k="a.meals">0</td><td class="v no" data-k="b.meals">（没有）</td><td class="v no" data-k="c.meals">（没有）</td></tr><tr><td class="s"><b>第 8 行</b> 建了第二只，叫花花</td><td class="v" data-k="a.name">'咪咪'</td><td class="v" data-k="a.meals">0</td><td class="v m" data-k="b.meals">0</td><td class="v no" data-k="c.meals">（没有）</td></tr><tr><td class="s"><b>第 9 行</b> 只有咪咪吃了，花花不变</td><td class="v" data-k="a.name">'咪咪'</td><td class="v m" data-k="a.meals">1</td><td class="v" data-k="b.meals">0</td><td class="v no" data-k="c.meals">（没有）</td></tr><tr><td class="s"><b>第 10 行</b> 没有新的猫，c 和 a 是同一只</td><td class="v" data-k="a.name">'咪咪'</td><td class="v" data-k="a.meals">1</td><td class="v" data-k="b.meals">0</td><td class="v m" data-k="c.meals">1</td></tr><tr><td class="s"><b>第 11 行</b> 让 c 吃，a 的数字也变了，因为是同一只</td><td class="v" data-k="a.name">'咪咪'</td><td class="v m" data-k="a.meals">2</td><td class="v" data-k="b.meals">0</td><td class="v m" data-k="c.meals">2</td></tr></table>
+
+<h3>什么时候想到它</h3><p>把几样有关系的东西绑在一起，比如“名字 + 顿数”，或者“值 + 下一个是谁”。</p><p>题目给你一个写好的 <code>class ListNode</code>、<code>class TreeNode</code>，或者叫你“设计一个……”（design、implement），就是在用它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>新建一个、看一个属性</td><td><b><a class="lc-k" href="#big-o">O(1)</a></b></td><td>只动这一张表格</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>在类里面忘了写 <code>self.</code>，那就只是一个临时变量，函数一结束就没了。</li><li><code>c = a</code> 不会多出一个对象，只是多了一个名字。</li><li><code>None</code> 的意思是“什么都没有”。对 None 写 <code>.name</code> 会报错 AttributeError（没有这个属性）。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p146">146. LRU 缓存</a></li><li><a href="leetcode.html#p208">208. 实现 Trie (前缀树)</a></li><li><a href="leetcode.html#p155">155. 最小栈</a></li><li><a href="leetcode.html#p295">295. 数据流的中位数</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="linked-list"><h2>链表<small lang="en">linked list</small></h2>
+<h3>它是什么</h3><p>像一列<b>火车</b>：每节车厢只知道自己装了什么，和<b>下一节是谁</b>。想去第 5 节，只能从车头一节一节走过去，没有号码可以报。</p><p>每节车厢叫一个<b>节点</b>（node）。它有两样东西：<code>val</code>（装的值）和 <code>next</code>（下一节是谁）。最后一节的 <code>next</code> 是 <code>None</code>，就是“后面没有了”。车头叫 <code>head</code>。</p>
+<h3>在 Python 里怎么写</h3><p>Python 没有现成的链表，每个节点是一个<a href="#class-object">对象</a>。做题时网站会给你下面这个类，不用自己写。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>class ListNode:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next</code></td><td>一节车厢的样子：装的值 <code>val</code>，下一节 <code>next</code>。不说下一节是谁，就是 None</td><td class="res"></td></tr><tr><td class="c"><code>head = ListNode("车头")</code></td><td>只有一节车头</td><td class="res">head.val = '车头'</td></tr><tr><td class="c"><code>head.next = ListNode("餐车")</code></td><td>在车头后面挂一节餐车</td><td class="res">head.next.val = '餐车'</td></tr><tr><td class="c"><code>head.next.next</code></td><td>餐车后面呢？没有了</td><td class="res">→ None</td></tr><tr><td class="c"><code>cur = head</code></td><td><code>cur</code>（current，现在）站在车头</td><td class="res">cur.val = '车头'</td></tr><tr><td class="c"><code>cur = cur.next</code></td><td>往后走一节。走链表就靠这一句</td><td class="res">cur.val = '餐车'</td></tr></table>
+<h3>一步一步看</h3><p>在车头和餐车之间加一节“行李”，再把“卧铺”去掉。</p><svg class="lc-draw" viewBox="0 0 400 50" style="max-width:400px" role="img" aria-label="车头指向餐车，餐车指向卧铺，卧铺后面是 None"><line x1="80" y1="25" x2="120" y2="25"/><polygon points="120.0,25.0 111.0,30.0 111.0,20.0"/><line x1="180" y1="25" x2="220" y2="25"/><polygon points="220.0,25.0 211.0,30.0 211.0,20.0"/><line x1="280" y1="25" x2="320" y2="25"/><polygon points="320.0,25.0 311.0,30.0 311.0,20.0"/><rect x="20" y="9" width="60" height="32" rx="10"/><text x="50" y="30">车头</text><rect x="120" y="9" width="60" height="32" rx="10"/><text x="150" y="30">餐车</text><rect x="220" y="9" width="60" height="32" rx="10"/><text x="250" y="30">卧铺</text><rect x="320" y="9" width="60" height="32" rx="10"/><text x="350" y="30">None</text></svg>
+<pre class="lc-code"><span class="ln">1</span>head = ListNode("车头", ListNode("餐车", ListNode("卧铺")))
+<span class="ln">2</span>new = ListNode("行李")
+<span class="ln">3</span>new.next = head.next
+<span class="ln">4</span>head.next = new
+<span class="ln">5</span>cur = head
+<span class="ln">6</span>while cur.next.next is not None:
+<span class="ln">7</span>    cur = cur.next
+<span class="ln">8</span>cur.next = None</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>从 head 数过去</th><th>从 new 数过去</th><th>cur.val</th></tr><tr><td class="s"><b>第 1 行</b> 一开始有三节</td><td class="v m" data-k="从 head 数过去">'车头 → 餐车 → 卧铺'</td><td class="v no" data-k="从 new 数过去">（没有）</td><td class="v no" data-k="cur.val">（没有）</td></tr><tr><td class="s"><b>第 2 行</b> 造一节新的，还没有挂上去</td><td class="v" data-k="从 head 数过去">'车头 → 餐车 → 卧铺'</td><td class="v m" data-k="从 new 数过去">'行李'</td><td class="v no" data-k="cur.val">（没有）</td></tr><tr><td class="s"><b>第 3 行</b> 先让行李拉住餐车</td><td class="v" data-k="从 head 数过去">'车头 → 餐车 → 卧铺'</td><td class="v m" data-k="从 new 数过去">'行李 → 餐车 → 卧铺'</td><td class="v no" data-k="cur.val">（没有）</td></tr><tr><td class="s"><b>第 4 行</b> 再让车头拉住行李，加好了</td><td class="v m" data-k="从 head 数过去">'车头 → 行李 → 餐车 → 卧铺'</td><td class="v" data-k="从 new 数过去">'行李 → 餐车 → 卧铺'</td><td class="v no" data-k="cur.val">（没有）</td></tr><tr><td class="s"><b>第 7 行</b> 往后走一节，cur 到了行李</td><td class="v" data-k="从 head 数过去">'车头 → 行李 → 餐车 → 卧铺'</td><td class="v" data-k="从 new 数过去">'行李 → 餐车 → 卧铺'</td><td class="v m" data-k="cur.val">'行李'</td></tr><tr><td class="s"><b>第 7 行</b> 往后走一节，cur 到了餐车</td><td class="v" data-k="从 head 数过去">'车头 → 行李 → 餐车 → 卧铺'</td><td class="v" data-k="从 new 数过去">'行李 → 餐车 → 卧铺'</td><td class="v m" data-k="cur.val">'餐车'</td></tr><tr><td class="s"><b>第 8 行</b> 松开后面那节，卧铺就不在车上了</td><td class="v m" data-k="从 head 数过去">'车头 → 行李 → 餐车'</td><td class="v m" data-k="从 new 数过去">'行李 → 餐车'</td><td class="v" data-k="cur.val">'餐车'</td></tr></table>
+<p>加一节，只改了两个 <code>next</code>，别的车厢都没动。</p>
+<h3>什么时候想到它</h3><p>在中间加一节、去掉一节。只要改一两个 <code>next</code>，不用像列表那样把后面的都挪一格。</p><p>看到 linked list、node、head、next 就是它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>走到第 i 个</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>没有号码，只能从头走</td></tr><tr><td>已经站在那儿了，在后面加、删一个</td><td><b>O(1)</b></td><td>只改一两个 <code>next</code></td></tr><tr><td>从头走到尾</td><td><b>O(n)</b></td><td>每个节点走一次</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>顺序写反。先写 <code>head.next = new</code>，原来后面的车厢就找不到了。要先让新的拉住后面，再改前面。</li><li>忘了检查 None。<code>cur</code> 已经是 None 还写 <code>cur.next</code>，会报错 AttributeError。</li><li>直接拿 <code>head</code> 往后走，走完就找不到车头了。用另一个变量 <code>cur</code> 去走。</li><li>车头可能会被删掉或换掉时，在最前面放一节假的车头（叫<b>哨兵节点</b>，dummy node），就不用单独处理了。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p160">160. 相交链表</a></li><li><a href="leetcode.html#p206">206. 反转链表</a></li><li><a href="leetcode.html#p234">234. 回文链表</a></li><li><a href="leetcode.html#p141">141. 环形链表</a></li><li><a href="leetcode.html#p142">142. 环形链表 II</a></li><li><a href="leetcode.html#p21">21. 合并两个有序链表</a></li><li><a href="leetcode.html#p2">2. 两数相加</a></li><li><a href="leetcode.html#p19">19. 删除链表的倒数第 N 个结点</a></li><li><a href="leetcode.html#p24">24. 两两交换链表中的节点</a></li><li><a href="leetcode.html#p25">25. K 个一组翻转链表</a></li><li><a href="leetcode.html#p138">138. 随机链表的复制</a></li><li><a href="leetcode.html#p148">148. 排序链表</a></li><li><a href="leetcode.html#p23">23. 合并 K 个升序链表</a></li><li><a href="leetcode.html#p146">146. LRU 缓存</a></li><li><a href="leetcode.html#p114">114. 二叉树展开为链表</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="stack"><h2>栈<small lang="en">stack</small></h2>
+<h3>它是什么</h3><p>一摞<b>盘子</b>：新洗好的放最上面，要用也从最上面拿。所以<b>最后放的，最先拿走</b>。</p><p>英文常写 LIFO（last in, first out，后进先出）。放上去叫 push，拿下来叫 pop。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里直接用列表 <code>list</code>，把<b>最后面</b>当作最上面。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>plates = []</code></td><td>桌上一个盘子都没有</td><td class="res">plates = []</td></tr><tr><td class="c"><code>plates.append("红盘")</code></td><td>放一个红盘</td><td class="res">plates = ['红盘']</td></tr><tr><td class="c"><code>plates.append("蓝盘")</code></td><td>蓝盘放在红盘上面</td><td class="res">plates = ['红盘', '蓝盘']</td></tr><tr><td class="c"><code>plates[-1]</code></td><td>只看最上面那个，不拿走</td><td class="res">→ '蓝盘'</td></tr><tr><td class="c"><code>plates.pop()</code></td><td>拿走最上面那个</td><td class="res">→ '蓝盘'</td></tr><tr><td class="c"><code>len(plates) == 0</code></td><td>空了吗？还有红盘，所以没有空</td><td class="res">→ False</td></tr></table>
+<h3>一步一步看</h3><p>浏览器的“返回”按钮就是一个栈：点开新网页就放上去，按返回就拿掉最上面那个。</p>
+<pre class="lc-code"><span class="ln">1</span>pages = ["首页"]
+<span class="ln">2</span>pages.append("菜谱")
+<span class="ln">3</span>pages.append("番茄炒蛋")
+<span class="ln">4</span>left = pages.pop()
+<span class="ln">5</span>now = pages[-1]</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>pages</th><th>left</th><th>now</th></tr><tr><td class="s"><b>第 1 行</b> 打开浏览器，在首页</td><td class="v m" data-k="pages">['首页']</td><td class="v no" data-k="left">（没有）</td><td class="v no" data-k="now">（没有）</td></tr><tr><td class="s"><b>第 2 行</b> 点开菜谱</td><td class="v m" data-k="pages">['首页', '菜谱']</td><td class="v no" data-k="left">（没有）</td><td class="v no" data-k="now">（没有）</td></tr><tr><td class="s"><b>第 3 行</b> 又点开番茄炒蛋</td><td class="v m" data-k="pages">['首页', '菜谱', '番茄炒蛋']</td><td class="v no" data-k="left">（没有）</td><td class="v no" data-k="now">（没有）</td></tr><tr><td class="s"><b>第 4 行</b> 按返回：离开番茄炒蛋</td><td class="v m" data-k="pages">['首页', '菜谱']</td><td class="v m" data-k="left">'番茄炒蛋'</td><td class="v no" data-k="now">（没有）</td></tr><tr><td class="s"><b>第 5 行</b> 最上面的就是现在看到的：菜谱</td><td class="v" data-k="pages">['首页', '菜谱']</td><td class="v" data-k="left">'番茄炒蛋'</td><td class="v m" data-k="now">'菜谱'</td></tr></table>
+
+<h3>什么时候想到它</h3><p>处理“最近的那个先解决”的事。</p><p>看到这些就想到它：括号要配对（最后打开的最先关上）、撤销、一层套一层、“离我最近的、还没配上的那个”。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>append</code> 放、<code>pop()</code> 拿</td><td><b>平均 <a class="lc-k" href="#big-o">O(1)</a></b></td><td>只动最上面，别的都不碰</td></tr><tr><td><code>stack[-1]</code> 看最上面</td><td><b>O(1)</b></td><td>直接拿</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>栈是空的还 <code>pop()</code>，或者还看 <code>stack[-1]</code>，会报错 IndexError。先写 <code>if stack:</code>（不是空的才做）。</li><li>写成 <code>pop(0)</code>，那是从最下面抽盘子，又错又慢。</li><li>走完一遍以后忘了看：栈里可能还剩着没配上的东西。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p94">94. 二叉树的中序遍历</a></li><li><a href="leetcode.html#p20">20. 有效的括号</a></li><li><a href="leetcode.html#p155">155. 最小栈</a></li><li><a href="leetcode.html#p394">394. 字符串解码</a></li><li><a href="leetcode.html#p739">739. 每日温度</a></li><li><a href="leetcode.html#p84">84. 柱状图中最大的矩形</a></li><li><a href="leetcode.html#p32">32. 最长有效括号</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="queue"><h2>队列 / 双端队列<small lang="en">queue / deque</small></h2>
+<h3>它是什么</h3><p><b>排队买奶茶</b>：新来的站队尾，最前面的先买到走人。所以<b>先来的先走</b>。英文写 FIFO（first in, first out，先进先出）。</p><p><b>双端队列</b>（deque，读作 deck）是升级版：队头和队尾两边都可以进，也都可以出。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里用 <code>collections</code> 里的 <code>deque</code>。用之前要写一行 import（把工具拿过来）。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>from collections import deque</code></td><td>把 deque 这个工具拿过来</td><td class="res"></td></tr><tr><td class="c"><code>q = deque(["小红", "小明"])</code></td><td>两个人在排队，小红在最前面</td><td class="res">q = deque(['小红', '小明'])</td></tr><tr><td class="c"><code>q.append("小刚")</code></td><td>小刚来了，站队尾</td><td class="res">q = deque(['小红', '小明', '小刚'])</td></tr><tr><td class="c"><code>q.popleft()</code></td><td>最前面的人买好走了</td><td class="res">→ '小红'</td></tr><tr><td class="c"><code>q[0]</code></td><td>现在谁在最前面？</td><td class="res">→ '小明'</td></tr><tr><td class="c"><code>q.appendleft("小丽")</code></td><td>从队头插进来（双端队列才可以）</td><td class="res">q = deque(['小丽', '小明', '小刚'])</td></tr><tr><td class="c"><code>q.pop()</code></td><td>从队尾走掉一个（也是双端队列才可以）</td><td class="res">→ '小刚'</td></tr></table>
+<h3>一步一步看</h3><p>奶茶店：小红买完以后，又回到队尾想再买一杯。</p>
+<pre class="lc-code"><span class="ln">1</span>from collections import deque
+<span class="ln">2</span>line = deque(["小红", "小明"])
+<span class="ln">3</span>served = []
+<span class="ln">4</span>again = True
+<span class="ln">5</span>while line:
+<span class="ln">6</span>    who = line.popleft()
+<span class="ln">7</span>    served.append(who)
+<span class="ln">8</span>    if who == "小红" and again:
+<span class="ln">9</span>        line.append(who)
+<span class="ln">10</span>        again = False</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>line</th><th>who</th><th>served</th></tr><tr><td class="s"><b>第 2 行</b> 开门了，两个人在排</td><td class="v m" data-k="line">deque(['小红', '小明'])</td><td class="v no" data-k="who">（没有）</td><td class="v no" data-k="served">（没有）</td></tr><tr><td class="s"><b>第 6 行</b> 小红在最前面，轮到了</td><td class="v m" data-k="line">deque(['小明'])</td><td class="v m" data-k="who">'小红'</td><td class="v m" data-k="served">[]</td></tr><tr><td class="s"><b>第 9 行</b> 小红还想再来一杯，回到队尾</td><td class="v m" data-k="line">deque(['小明', '小红'])</td><td class="v" data-k="who">'小红'</td><td class="v m" data-k="served">['小红']</td></tr><tr><td class="s"><b>第 6 行</b> 小明在最前面，轮到了</td><td class="v m" data-k="line">deque(['小红'])</td><td class="v m" data-k="who">'小明'</td><td class="v" data-k="served">['小红']</td></tr><tr><td class="s"><b>第 6 行</b> 小红在最前面，轮到了</td><td class="v m" data-k="line">deque([])</td><td class="v m" data-k="who">'小红'</td><td class="v m" data-k="served">['小红', '小明']</td></tr><tr><td class="s"><b>第 5 行</b> 队空了，关门。买到的顺序就在 served 里</td><td class="v" data-k="line">deque([])</td><td class="v" data-k="who">'小红'</td><td class="v m" data-k="served">['小红', '小明', '小红']</td></tr></table>
+<p><code>while line:</code> 的意思是“队里还有人，就继续”。</p>
+<h3>什么时候想到它</h3><p>按先来后到处理东西。</p><p>看到这些就想到它：一层一层往外走、最少几步（见<a href="#bfs">广度优先搜索</a>）。双端队列还常用来记“现在这一段里最大的是谁”。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>append</code> 队尾进</td><td><b><a class="lc-k" href="#big-o">O(1)</a></b></td><td>只动队尾</td></tr><tr><td><code>popleft()</code> 队头出</td><td><b>O(1)</b></td><td>deque 专门为这个做的</td></tr><tr><td>用列表的 <code>pop(0)</code> 代替</td><td><b>O(n)</b></td><td>后面每个人都要往前挪一格</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>用普通列表 <code>pop(0)</code> 当队列，结果是对的，但是数据一多就很慢。用 deque。</li><li>忘了写 <code>from collections import deque</code>，会报错 NameError。</li><li>对列表写 <code>popleft()</code> 会报错，列表没有这个功能。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p239">239. 滑动窗口最大值</a></li><li><a href="leetcode.html#p102">102. 二叉树的层序遍历</a></li><li><a href="leetcode.html#p199">199. 二叉树的右视图</a></li><li><a href="leetcode.html#p200">200. 岛屿数量</a></li><li><a href="leetcode.html#p994">994. 腐烂的橘子</a></li><li><a href="leetcode.html#p207">207. 课程表</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="heap"><h2>堆 / 优先队列<small lang="en">heap / priority queue</small></h2>
+<h3>它是什么</h3><p>医院的<b>急诊室</b>：不管谁先来，<b>最急的先看</b>。你随时可以加新病人，也随时可以叫出最急的那个。</p><p>这种“按重要程度叫号”的队叫<b>优先队列</b>（priority queue），<b>堆</b>（heap）是把它做出来的一种办法。Python 的堆是<b>最小堆</b>：每次拿出来的是<b>最小</b>的。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里用 <code>heapq</code>。堆本身就是一个普通列表，只是加和拿都要用 heapq 的函数。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>import heapq</code></td><td>把 heapq 这个工具拿过来</td><td class="res"></td></tr><tr><td class="c"><code>h = []</code></td><td>空的堆</td><td class="res">h = []</td></tr><tr><td class="c"><code>heapq.heappush(h, (3, "感冒"))</code></td><td>加一个病人。圆括号这一对叫元组（tuple），先比第一个数：3 是急的程度，越小越急</td><td class="res">h = [(3, '感冒')]</td></tr><tr><td class="c"><code>heapq.heappush(h, (1, "骨折"))</code></td><td>来了更急的，它自己跑到最前面</td><td class="res">h = [(1, '骨折'), (3, '感冒')]</td></tr><tr><td class="c"><code>h[0]</code></td><td>看最急的是谁，不拿走</td><td class="res">→ (1, '骨折')</td></tr><tr><td class="c"><code>heapq.heappop(h)</code></td><td>把最急的叫走</td><td class="res">→ (1, '骨折')</td></tr><tr><td class="c"><code>nums = [5, 2, 8]</code></td><td>一个普通列表</td><td class="res"></td></tr><tr><td class="c"><code>heapq.heapify(nums)</code></td><td>把整个列表一次变成堆，最小的到了最前面</td><td class="res">nums[0] = 2</td></tr></table>
+<h3>一步一步看</h3><p>病人一个一个来，然后按急的程度叫号。数字越小越急。</p>
+<pre class="lc-code"><span class="ln">1</span>import heapq
+<span class="ln">2</span>room = []
+<span class="ln">3</span>heapq.heappush(room, (3, "感冒"))
+<span class="ln">4</span>heapq.heappush(room, (2, "发烧"))
+<span class="ln">5</span>heapq.heappush(room, (1, "骨折"))
+<span class="ln">6</span>order = []
+<span class="ln">7</span>while room:
+<span class="ln">8</span>    level, name = heapq.heappop(room)
+<span class="ln">9</span>    order.append(name)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>room</th><th>order</th></tr><tr><td class="s"><b>第 3 行</b> 感冒来了</td><td class="v m" data-k="room">[(3, '感冒')]</td><td class="v no" data-k="order">（没有）</td></tr><tr><td class="s"><b>第 4 行</b> 发烧来了，比感冒急</td><td class="v m" data-k="room">[(2, '发烧'), (3, '感冒')]</td><td class="v no" data-k="order">（没有）</td></tr><tr><td class="s"><b>第 5 行</b> 骨折最后来，但是最急</td><td class="v m" data-k="room">[(1, '骨折'), (3, '感冒'), (2, '发烧')]</td><td class="v no" data-k="order">（没有）</td></tr><tr><td class="s"><b>第 8–9 行</b> 叫走最急的：骨折</td><td class="v m" data-k="room">[(2, '发烧'), (3, '感冒')]</td><td class="v m" data-k="order">['骨折']</td></tr><tr><td class="s"><b>第 8–9 行</b> 叫走最急的：发烧</td><td class="v m" data-k="room">[(3, '感冒')]</td><td class="v m" data-k="order">['骨折', '发烧']</td></tr><tr><td class="s"><b>第 8–9 行</b> 叫走最急的：感冒</td><td class="v m" data-k="room">[]</td><td class="v m" data-k="order">['骨折', '发烧', '感冒']</td></tr></table>
+<p>看第三行：room 不是完全排好的（3 在 2 前面），堆只保证<b>最前面那个是最小的</b>。</p>
+<h3>什么时候想到它</h3><p>东西一直在加，又要随时知道“最小的”或“最大的”是谁。</p><p>看到这些就想到它：第 K 大、前 K 个（top K）、最小的几个、合并好几个排好的东西。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>heappush</code> 加一个</td><td><b><a class="lc-k" href="#big-o">O(log n)</a></b></td><td>只和几个上级比一比，不用和所有人比</td></tr><tr><td><code>heappop</code> 拿走最小的</td><td><b>O(log n)</b></td><td>拿走以后，补位也只要比几次</td></tr><tr><td><code>h[0]</code> 看最小的</td><td><b>O(1)</b></td><td>它总是在最前面</td></tr><tr><td><code>heapify</code> 整个变成堆</td><td><b>O(n)</b></td><td>一次弄好，比一个一个加快</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>以为堆是排好序的列表。只有 <code>h[0]</code> 一定是最小的，后面是乱的。</li><li>想要最大的，常用的办法是放负数：放 −8、−5，最小的 −8 就是原来最大的 8。拿出来记得把负号去掉。</li><li>用 <code>h.append()</code> 加东西，堆就乱了。要用 <code>heapq.heappush(h, x)</code>。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p23">23. 合并 K 个升序链表</a></li><li><a href="leetcode.html#p215">215. 数组中的第K个最大元素</a></li><li><a href="leetcode.html#p347">347. 前 K 个高频元素</a></li><li><a href="leetcode.html#p295">295. 数据流的中位数</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="matrix"><h2>矩阵 / 二维数组<small lang="en">matrix / 2D array</small></h2>
+<h3>它是什么</h3><p>一张<b>座位表</b>：有几行，每行有几个座位。说“第几行、第几个”，就能找到一个人。</p><p>它就是<b>列表里面装列表</b>：外面的列表装着每一行，每一行自己又是一个列表。横的叫<b>行</b>（row），竖的叫<b>列</b>（column）。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里就是列表套列表 <code>[[...], [...]]</code>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>seats = [["小红", "小明", "小刚"], ["小丽", "小华", "小美"]]</code></td><td>2 行，每行 3 个座位</td><td class="res"></td></tr><tr><td class="c"><code>seats[0]</code></td><td>第 0 行，一整行</td><td class="res">→ ['小红', '小明', '小刚']</td></tr><tr><td class="c"><code>seats[1][2]</code></td><td>第 1 行、第 2 列的人。<b>先行，后列</b></td><td class="res">→ '小美'</td></tr><tr><td class="c"><code>len(seats)</code></td><td>有几行</td><td class="res">→ 2</td></tr><tr><td class="c"><code>len(seats[0])</code></td><td>有几列</td><td class="res">→ 3</td></tr><tr><td class="c"><code>grid = [[0] * 3 for _ in range(2)]</code></td><td>建一个 2 行 3 列、全是 0 的表：把“一行三个 0”做 2 次</td><td class="res">grid = [[0, 0, 0], [0, 0, 0]]</td></tr><tr><td class="c"><code>grid[1][0] = 9</code></td><td>只改第 1 行第 0 列</td><td class="res">grid = [[0, 0, 0], [9, 0, 0]]</td></tr></table>
+<h3>一步一步看</h3><p>小明坐在第 0 行第 1 列。看看他的上、下、左、右坐着谁，走出教室的不算。</p>
+<pre class="lc-code"><span class="ln">1</span>seats = [["小红", "小明", "小刚"], ["小丽", "小华", "小美"]]
+<span class="ln">2</span>r, c = 0, 1
+<span class="ln">3</span>near = []
+<span class="ln">4</span>for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+<span class="ln">5</span>    nr, nc = r + dr, c + dc
+<span class="ln">6</span>    if 0 &lt;= nr &lt; 2 and 0 &lt;= nc &lt; 3:
+<span class="ln">7</span>        near.append(seats[nr][nc])
+<span class="ln">8</span>    else:
+<span class="ln">9</span>        pass</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>nr</th><th>nc</th><th>near</th></tr><tr><td class="s"><b>第 9 行</b> 第 -1 行？教室外面，不算</td><td class="v m" data-k="nr">-1</td><td class="v m" data-k="nc">1</td><td class="v m" data-k="near">[]</td></tr><tr><td class="s"><b>第 7 行</b> 第 1 行第 1 列在教室里，是小华</td><td class="v m" data-k="nr">1</td><td class="v" data-k="nc">1</td><td class="v m" data-k="near">['小华']</td></tr><tr><td class="s"><b>第 7 行</b> 第 0 行第 0 列在教室里，是小红</td><td class="v m" data-k="nr">0</td><td class="v m" data-k="nc">0</td><td class="v m" data-k="near">['小华', '小红']</td></tr><tr><td class="s"><b>第 7 行</b> 第 0 行第 2 列在教室里，是小刚</td><td class="v" data-k="nr">0</td><td class="v m" data-k="nc">2</td><td class="v m" data-k="near">['小华', '小红', '小刚']</td></tr></table>
+<p>(-1, 0) 是往上一行，(1, 0) 是往下一行，(0, -1) 是往左，(0, 1) 是往右。<code>pass</code> 的意思是“什么都不做”。</p>
+<h3>什么时候想到它</h3><p>放地图、棋盘、表格。</p><p>看到 matrix、grid、board、m x n 就是它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>g[r][c]</code> 看一格</td><td><b><a class="lc-k" href="#big-o">O(1)</a></b></td><td>行号、列号都知道，直接过去</td></tr><tr><td>每格都看一遍</td><td><b>O(行数 × 列数)</b></td><td>有几格就看几次</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>行和列写反。先行后列：<code>g[r][c]</code>。r 最多到 <code>len(g) - 1</code>，c 最多到 <code>len(g[0]) - 1</code>。</li><li>写 <code>[[0] * 3] * 2</code> 建表：两行其实是<b>同一行</b>，改一行，另一行也跟着变。要用上面 <code>for _ in range(2)</code> 的写法。</li><li>往上、往左走的时候忘了检查。<a class="lc-k" href="#array">下标</a>变成 −1 不会报错，会悄悄拿到最后一个。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p73">73. 矩阵置零</a></li><li><a href="leetcode.html#p54">54. 螺旋矩阵</a></li><li><a href="leetcode.html#p48">48. 旋转图像</a></li><li><a href="leetcode.html#p240">240. 搜索二维矩阵 II</a></li><li><a href="leetcode.html#p200">200. 岛屿数量</a></li><li><a href="leetcode.html#p994">994. 腐烂的橘子</a></li><li><a href="leetcode.html#p79">79. 单词搜索</a></li><li><a href="leetcode.html#p51">51. N 皇后</a></li><li><a href="leetcode.html#p74">74. 搜索二维矩阵</a></li><li><a href="leetcode.html#p118">118. 杨辉三角</a></li><li><a href="leetcode.html#p62">62. 不同路径</a></li><li><a href="leetcode.html#p64">64. 最小路径和</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<h2 class="lc-group"><span class="en">Techniques</span><span class="zh">技巧</span></h2>
+<section class="lc-con" id="in-place"><h2>原地修改<small lang="en">in-place</small></h2>
+<h3>它是什么</h3><p>整理书架时，<b>就在这个书架上换位置</b>，不另外买一个新书架。</p><p>写代码时就是：直接改给你的那个列表，不另外建一个一样大的。</p>
+<h3>在 Python 里怎么写</h3><p>没有专门的函数。用 <code>a[i] = ...</code> 改一格，或者两格对调。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>books = ["地理", "历史", "数学"]</code></td><td>书架上三本书</td><td class="res">books = ['地理', '历史', '数学']</td></tr><tr><td class="c"><code>books[0], books[2] = books[2], books[0]</code></td><td>第 0 格和第 2 格对调，一行写完</td><td class="res">books = ['数学', '历史', '地理']</td></tr><tr><td class="c"><code>books.reverse()</code></td><td>在原来的列表上倒过来</td><td class="res">books = ['地理', '历史', '数学']</td></tr><tr><td class="c"><code>books[:] = ["语文", "英语"]</code></td><td>加了 <code>[:]</code>，意思是把原来列表<b>里面</b>的东西全部换掉</td><td class="res">books = ['语文', '英语']</td></tr></table>
+<h3>一步一步看</h3><p>变量名只是贴在列表上的<b>标签</b>。看看“改里面的东西”和“把标签贴到别处”有什么不一样。</p>
+<pre class="lc-code"><span class="ln">1</span>mine = ["苹果", "香蕉"]
+<span class="ln">2</span>yours = mine
+<span class="ln">3</span>mine[0] = "桃子"
+<span class="ln">4</span>mine = ["西瓜"]</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>mine</th><th>yours</th></tr><tr><td class="s"><b>第 2 行</b> 两张标签，贴在同一个列表上</td><td class="v m" data-k="mine">['苹果', '香蕉']</td><td class="v m" data-k="yours">['苹果', '香蕉']</td></tr><tr><td class="s"><b>第 3 行</b> 改里面的东西：两边都看得到</td><td class="v m" data-k="mine">['桃子', '香蕉']</td><td class="v m" data-k="yours">['桃子', '香蕉']</td></tr><tr><td class="s"><b>第 4 行</b> 把 mine 撕下来，贴到新的列表上。yours 没有变</td><td class="v m" data-k="mine">['西瓜']</td><td class="v" data-k="yours">['桃子', '香蕉']</td></tr></table>
+<p>判题的时候，手里拿的是 yours 这张标签。所以在函数里写 <code>nums = 新列表</code>，它是看不到的。</p>
+<h3>什么时候想到它</h3><p>省内存。</p><p>看到 in-place、do not allocate extra space、<a class="lc-k" href="#big-o">O(1)</a> extra memory，或者“函数不用返回”就是它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>两格对调</td><td><b>O(1)</b></td><td>只动两格</td></tr><tr><td>另外用的内存</td><td><b>O(1)</b></td><td>没有新建列表，只多几个变量</td></tr><tr><td><code>nums[:] = 新列表</code></td><td><b>内存 O(n)</b></td><td>虽然改到了原来的列表，但还是先建了一个新的，不算真的省内存</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>写 <code>nums = 新列表</code>，原来的没有变。</li><li>还没用到的东西被盖掉了。先存到一个变量里，或者用对调。</li><li>一边从前往后走一边删，会漏掉东西，因为后面的都往前挪了一格。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/move-zeroes.html">283. 移动零</a></li><li><a href="leetcode.html#p189">189. 轮转数组</a></li><li><a href="leetcode.html#p41">41. 缺失的第一个正数</a></li><li><a href="leetcode.html#p73">73. 矩阵置零</a></li><li><a href="leetcode.html#p48">48. 旋转图像</a></li><li><a href="leetcode.html#p114">114. 二叉树展开为链表</a></li><li><a href="leetcode.html#p75">75. 颜色分类</a></li><li><a href="leetcode.html#p31">31. 下一个排列</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="running-max"><h2>一边走一边记最大值<small lang="en">running maximum</small></h2>
+<h3>它是什么</h3><p>像看<b>跳高比赛</b>：黑板上只写着“目前最高纪录”。每跳完一个人，比一下，更高就擦掉重写。不用记住每个人的成绩。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里用一个变量加 <code>max()</code>（两个里面大的那个）。记最小值就用 <code>min()</code>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>best = 0</code></td><td>黑板上先写 0</td><td class="res">best = 0</td></tr><tr><td class="c"><code>best = max(best, 120)</code></td><td>跳了 120，比 0 高，重写</td><td class="res">best = 120</td></tr><tr><td class="c"><code>best = max(best, 110)</code></td><td>跳了 110，没有更高，不变</td><td class="res">best = 120</td></tr><tr><td class="c"><code>worst = float("inf")</code></td><td><code>inf</code> 是无穷大，比什么数都大。找最小值时，开头就写它</td><td class="res">worst = inf</td></tr><tr><td class="c"><code>worst = min(worst, 110)</code></td><td>第一个数一定比无穷大小</td><td class="res">worst = 110</td></tr></table>
+<h3>一步一步看</h3><p>四个人跳高，走一遍，记下最高的成绩和是谁。</p>
+<pre class="lc-code"><span class="ln">1</span>jumps = [("小红", 110), ("小明", 125), ("小刚", 118), ("小丽", 130)]
+<span class="ln">2</span>best = 0
+<span class="ln">3</span>who = ""
+<span class="ln">4</span>for name, h in jumps:
+<span class="ln">5</span>    if h &gt; best:
+<span class="ln">6</span>        best = h
+<span class="ln">7</span>        who = name
+<span class="ln">8</span>    else:
+<span class="ln">9</span>        pass</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>name</th><th>h</th><th>best</th><th>who</th></tr><tr><td class="s"><b>第 5–7 行</b> 小红跳了 110，破纪录，重写黑板</td><td class="v m" data-k="name">'小红'</td><td class="v m" data-k="h">110</td><td class="v m" data-k="best">110</td><td class="v m" data-k="who">'小红'</td></tr><tr><td class="s"><b>第 5–7 行</b> 小明跳了 125，破纪录，重写黑板</td><td class="v m" data-k="name">'小明'</td><td class="v m" data-k="h">125</td><td class="v m" data-k="best">125</td><td class="v m" data-k="who">'小明'</td></tr><tr><td class="s"><b>第 9 行</b> 小刚跳了 118，没破纪录，不变</td><td class="v m" data-k="name">'小刚'</td><td class="v m" data-k="h">118</td><td class="v" data-k="best">125</td><td class="v" data-k="who">'小明'</td></tr><tr><td class="s"><b>第 5–7 行</b> 小丽跳了 130，破纪录，重写黑板</td><td class="v m" data-k="name">'小丽'</td><td class="v m" data-k="h">130</td><td class="v m" data-k="best">130</td><td class="v m" data-k="who">'小丽'</td></tr></table>
+
+<h3>什么时候想到它</h3><p>走一遍就得到最大、最小、最长、最多。</p><p>看到 maximum、longest、largest、at most 就想到它。它经常和别的办法一起用。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>比一次、改一次</td><td><b><a class="lc-k" href="#big-o">O(1)</a></b></td><td>只比两个数</td></tr><tr><td>走完一遍</td><td><b>O(n)</b></td><td>每个东西看一次</td></tr><tr><td>另外用的内存</td><td><b>O(1)</b></td><td>只有一两个变量</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>数可能全是负数的时候，开头不能写 <code>best = 0</code>，不然答案会变成 0。用第一个数，或者 <code>float("-inf")</code>（无穷小）。</li><li>写成 <code>max(best, x)</code> 却忘了 <code>best = </code>，算了但是没有记下来。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/longest-consecutive-sequence.html">128. 最长连续序列</a></li><li><a class="has" href="lc/container-with-most-water.html">11. 盛最多水的容器</a></li><li><a class="has" href="lc/trapping-rain-water.html">42. 接雨水</a></li><li><a href="leetcode.html#p3">3. 无重复字符的最长子串</a></li><li><a href="leetcode.html#p53">53. 最大子数组和</a></li><li><a href="leetcode.html#p543">543. 二叉树的直径</a></li><li><a href="leetcode.html#p124">124. 二叉树中的最大路径和</a></li><li><a href="leetcode.html#p84">84. 柱状图中最大的矩形</a></li><li><a href="leetcode.html#p121">121. 买卖股票的最佳时机</a></li><li><a href="leetcode.html#p55">55. 跳跃游戏</a></li><li><a href="leetcode.html#p45">45. 跳跃游戏 II</a></li><li><a href="leetcode.html#p152">152. 乘积最大子数组</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="sorting"><h2>排序<small lang="en">sorting</small></h2>
+<h3>它是什么</h3><p>像<b>按身高排队</b>，从矮到高站好。站好以后，一样高的人一定挨着，越往右越高（或一样高）。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里有两个：<code>sorted(x)</code> 给你一个<b>新的</b>，<code>x.sort()</code> <b>直接改</b>原来的。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>nums = [3, 1, 2]</code></td><td>没排好的列表</td><td class="res"></td></tr><tr><td class="c"><code>sorted(nums)</code></td><td>给你一个排好的新列表</td><td class="res">→ [1, 2, 3]</td></tr><tr><td class="c"><code>nums</code></td><td>原来的还是老样子</td><td class="res">→ [3, 1, 2]</td></tr><tr><td class="c"><code>nums.sort()</code></td><td>这次直接改原来的</td><td class="res">nums = [1, 2, 3]</td></tr><tr><td class="c"><code>sorted(nums, reverse=True)</code></td><td>从大到小</td><td class="res">→ [3, 2, 1]</td></tr><tr><td class="c"><code>sorted("tap")</code></td><td><a class="lc-k" href="#string">字符串</a>也能排，得到一个字母的列表</td><td class="res">→ ['a', 'p', 't']</td></tr><tr><td class="c"><code>people = [("小红", 150), ("小明", 140)]</code></td><td>每个人有名字和身高</td><td class="res"></td></tr><tr><td class="c"><code>sorted(people, key=lambda p: p[1])</code></td><td><code>key</code> 说的是“按什么来排”。<code>lambda p: p[1]</code> 是一个很短的函数：给我 p，我交回 p[1]，就是身高</td><td class="res">→ [('小明', 140), ('小红', 150)]</td></tr></table>
+<h3>一步一步看</h3><p>水果有重复，想知道有几种。先排好，一样的就挨在一起，只要和前一个比。</p>
+<pre class="lc-code"><span class="ln">1</span>fruits = ["pear", "apple", "pear", "fig", "apple"]
+<span class="ln">2</span>fruits.sort()
+<span class="ln">3</span>kinds = []
+<span class="ln">4</span>for i in range(len(fruits)):
+<span class="ln">5</span>    if i &gt; 0 and fruits[i] == fruits[i - 1]:
+<span class="ln">6</span>        continue
+<span class="ln">7</span>    kinds.append(fruits[i])</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>fruits</th><th>kinds</th></tr><tr><td class="s"><b>第 2 行</b> 按字母顺序排好，一样的挨在一起了</td><td class="v m" data-k="fruits">['apple', 'apple', 'fig', 'pear', 'pear']</td><td class="v no" data-k="kinds">（没有）</td></tr><tr><td class="s"><b>第 7 行</b> <a class="lc-k" href="#array">下标</a> 0 的 apple 是新的一种</td><td class="v" data-k="fruits">['apple', 'apple', 'fig', 'pear', 'pear']</td><td class="v m" data-k="kinds">['apple']</td></tr><tr><td class="s"><b>第 5–6 行</b> 下标 1 的 apple 和前一个一样，跳过</td><td class="v" data-k="fruits">['apple', 'apple', 'fig', 'pear', 'pear']</td><td class="v" data-k="kinds">['apple']</td></tr><tr><td class="s"><b>第 7 行</b> 下标 2 的 fig 是新的一种</td><td class="v" data-k="fruits">['apple', 'apple', 'fig', 'pear', 'pear']</td><td class="v m" data-k="kinds">['apple', 'fig']</td></tr><tr><td class="s"><b>第 7 行</b> 下标 3 的 pear 是新的一种</td><td class="v" data-k="fruits">['apple', 'apple', 'fig', 'pear', 'pear']</td><td class="v m" data-k="kinds">['apple', 'fig', 'pear']</td></tr><tr><td class="s"><b>第 5–6 行</b> 下标 4 的 pear 和前一个一样，跳过</td><td class="v" data-k="fruits">['apple', 'apple', 'fig', 'pear', 'pear']</td><td class="v" data-k="kinds">['apple', 'fig', 'pear']</td></tr></table>
+<p>还没排好就这样比是不行的：两个 pear 中间隔着 apple，就认不出来了。<code>continue</code> 的意思是“这一圈到此为止，去下一圈”。</p>
+<h3>什么时候想到它</h3><p>让一样的挨在一起，让大小有规律。排好以后就能用<a href="#two-pointers">双指针</a>和<a href="#binary-search">二分查找</a>。</p><p>看到这些就想到它：区间（一段从几到几）要合并、不许有重复的组合、顺序不重要。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>sort()</code>、<code>sorted()</code></td><td><b><a class="lc-k" href="#big-o">O(n log n)</a></b></td><td>比走一遍慢一点，比两层循环快很多</td></tr><tr><td>内存</td><td><b>O(n)</b></td><td>Python 排的时候，最多要用一份差不多大的临时空间</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>写 <code>nums = nums.sort()</code>，nums 就变成 None 了。<code>sort()</code> 只干活，不交回东西。</li><li>题目要的是<b>原来的下标</b>，一排就乱了。</li><li>数字写成字符串会按字来排："10" 排在 "9" 前面。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/group-anagrams.html">49. 字母异位词分组</a></li><li><a class="has" href="lc/3sum.html">15. 三数之和</a></li><li><a href="leetcode.html#p56">56. 合并区间</a></li><li><a href="leetcode.html#p148">148. 排序链表</a></li><li><a href="leetcode.html#p215">215. 数组中的第K个最大元素</a></li><li><a href="leetcode.html#p169">169. 多数元素</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="two-pointers"><h2>双指针<small lang="en">two pointers</small></h2>
+<h3>它是什么</h3><p><b>用两根手指指着一排东西</b>，一起找答案。</p><p><b>指针</b>（pointer）听起来吓人，其实就是一个存<a class="lc-k" href="#array">下标</a>的变量，说的是“手指现在指着第几格”。</p><p>两种走法：左右各一根手指，往中间走；或者两根都从左边出发，一根走得快，一根走得慢。</p>
+<h3>在 Python 里怎么写</h3><p>没有专门的函数，就是两个普通变量，名字常叫 <code>left</code>、<code>right</code>，或者 <code>slow</code>、<code>fast</code>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>row = ["苹果", "香蕉", "橘子", "葡萄"]</code></td><td>一排水果</td><td class="res"></td></tr><tr><td class="c"><code>left, right = 0, len(row) - 1</code></td><td>左手指第一个，右手指最后一个</td><td class="res">→ (0, 3)</td></tr><tr><td class="c"><code>row[left]</code></td><td>左手指着谁</td><td class="res">→ '苹果'</td></tr><tr><td class="c"><code>row[right]</code></td><td>右手指着谁</td><td class="res">→ '葡萄'</td></tr><tr><td class="c"><code>left += 1</code></td><td>左手往右走一格</td><td class="res">row[left] = '香蕉'</td></tr><tr><td class="c"><code>right -= 1</code></td><td>右手往左走一格</td><td class="res">row[right] = '橘子'</td></tr><tr><td class="c"><code>left &lt; right</code></td><td>还没碰到一起吗？这句常写在 while 后面</td><td class="res">→ True</td></tr></table>
+<h3>一步一步看</h3><p>“上海自来水来自海上”，正着念和倒着念一样吗？两头各放一根手指，一对一对地比。</p>
+<pre class="lc-code"><span class="ln">1</span>s = "上海自来水来自海上"
+<span class="ln">2</span>left, right = 0, len(s) - 1
+<span class="ln">3</span>same = True
+<span class="ln">4</span>while left &lt; right:
+<span class="ln">5</span>    if s[left] != s[right]:
+<span class="ln">6</span>        same = False
+<span class="ln">7</span>        break
+<span class="ln">8</span>    left += 1
+<span class="ln">9</span>    right -= 1</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>left</th><th>right</th><th>s[left]</th><th>s[right]</th><th>same</th></tr><tr><td class="s"><b>第 2 行</b> 左手在开头，右手在最后</td><td class="v m" data-k="left">0</td><td class="v m" data-k="right">8</td><td class="v m" data-k="s[left]">'上'</td><td class="v m" data-k="s[right]">'上'</td><td class="v no" data-k="same">（没有）</td></tr><tr><td class="s"><b>第 5–9 行</b> 刚才那一对都是“上”，一样，两根手指都往中间走一格</td><td class="v m" data-k="left">1</td><td class="v m" data-k="right">7</td><td class="v m" data-k="s[left]">'海'</td><td class="v m" data-k="s[right]">'海'</td><td class="v m" data-k="same">True</td></tr><tr><td class="s"><b>第 5–9 行</b> 刚才那一对都是“海”，一样，两根手指都往中间走一格</td><td class="v m" data-k="left">2</td><td class="v m" data-k="right">6</td><td class="v m" data-k="s[left]">'自'</td><td class="v m" data-k="s[right]">'自'</td><td class="v" data-k="same">True</td></tr><tr><td class="s"><b>第 5–9 行</b> 刚才那一对都是“自”，一样，两根手指都往中间走一格</td><td class="v m" data-k="left">3</td><td class="v m" data-k="right">5</td><td class="v m" data-k="s[left]">'来'</td><td class="v m" data-k="s[right]">'来'</td><td class="v" data-k="same">True</td></tr><tr><td class="s"><b>第 5–9 行</b> 刚才那一对都是“来”，一样，两根手指都往中间走一格</td><td class="v m" data-k="left">4</td><td class="v m" data-k="right">4</td><td class="v m" data-k="s[left]">'水'</td><td class="v m" data-k="s[right]">'水'</td><td class="v" data-k="same">True</td></tr></table>
+<p>两根手指在“水”那里碰到了，停。9 个字只比了 4 次。</p>
+<h3>什么时候想到它</h3><p>本来要两两配对的事，走一遍就做完。</p><p>看到这些就想到它：已经排好序的列表里找两个数、两头往中间、正反一样（回文 palindrome）、直接在列表上搬东西。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>整个过程</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>每根手指只往一个方向走，加起来最多走 n 步</td></tr><tr><td>另外用的内存</td><td><b>O(1)</b></td><td>只有两个变量</td></tr></table>
+<h3>新手常犯的错</h3><ul><li><code>left &lt; right</code> 和 <code>left &lt;= right</code> 分清楚：要两个不同的东西，用 <code>&lt;</code>。</li><li>有一种情况下忘了挪手指，就会一直停在那儿，变成死循环（永远停不下来）。</li><li>找两个数加起来等于多少，一定要<b>先<a href="#sorting">排序</a></b>，不然不知道该挪哪根手指。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a class="has" href="lc/move-zeroes.html">283. 移动零</a></li><li><a class="has" href="lc/container-with-most-water.html">11. 盛最多水的容器</a></li><li><a class="has" href="lc/3sum.html">15. 三数之和</a></li><li><a class="has" href="lc/trapping-rain-water.html">42. 接雨水</a></li><li><a href="leetcode.html#p234">234. 回文链表</a></li><li><a href="leetcode.html#p5">5. 最长回文子串</a></li><li><a href="leetcode.html#p75">75. 颜色分类</a></li><li><a href="leetcode.html#p31">31. 下一个排列</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="fast-slow"><h2>快慢指针<small lang="en">fast and slow pointers</small></h2>
+<h3>它是什么</h3><p>两个人在路上走，<b>一个一次走一步，一个一次走两步</b>。</p><p>如果这条路会绕圈，快的那个迟早会从后面追上慢的，两个人碰到一起。如果路有尽头，快的会先走到头，这时慢的正好在中间。</p>
+<h3>在 Python 里怎么写</h3><p>没有专门的函数，就是两个变量 <code>slow</code> 和 <code>fast</code>。最常用在<a href="#linked-list">链表</a>上，因为链表没有<a class="lc-k" href="#array">下标</a>，也不知道有多长。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>road = ["1 号", "2 号", "3 号", "4 号", "5 号"]</code></td><td>一条有 5 站的路</td><td class="res"></td></tr><tr><td class="c"><code>slow, fast = 0, 0</code></td><td>两个人都在起点</td><td class="res">→ (0, 0)</td></tr><tr><td class="c"><code>slow, fast = slow + 1, fast + 2</code></td><td>慢的走一步，快的走两步</td><td class="res">→ (1, 2)</td></tr><tr><td class="c"><code>slow, fast = slow + 1, fast + 2</code></td><td>再来一次，快的到头了</td><td class="res">→ (2, 4)</td></tr><tr><td class="c"><code>road[slow]</code></td><td>这时慢的正好在中间</td><td class="res">→ '3 号'</td></tr></table>
+<h3>一步一步看</h3><p>公交车从家出发：书店、公园、超市，然后又回到书店，一直绕圈。用两个人走，看他们会不会碰上。</p><svg class="lc-draw" viewBox="0 0 420 130" style="max-width:420px" role="img" aria-label="家到书店，书店到公园，公园到超市，超市又回到书店"><line x1="75" y1="30" x2="130" y2="30"/><polygon points="130.0,30.0 121.0,35.0 121.0,25.0"/><line x1="190" y1="30" x2="260" y2="30"/><polygon points="260.0,30.0 251.0,35.0 251.0,25.0"/><line x1="290" y1="46" x2="225" y2="89"/><polygon points="225.0,89.0 229.7,79.9 235.3,88.2"/><line x1="225" y1="89" x2="160" y2="46"/><polygon points="160.0,46.0 170.3,46.8 164.7,55.1"/><rect x="15" y="14" width="60" height="32" rx="10"/><text x="45" y="35">家</text><rect x="130" y="14" width="60" height="32" rx="10"/><text x="160" y="35">书店</text><rect x="260" y="14" width="60" height="32" rx="10"/><text x="290" y="35">公园</text><rect x="195" y="89" width="60" height="32" rx="10"/><text x="225" y="110">超市</text></svg>
+<pre class="lc-code"><span class="ln">1</span>go = {"家": "书店", "书店": "公园", "公园": "超市", "超市": "书店"}
+<span class="ln">2</span>slow, fast = "家", "家"
+<span class="ln">3</span>while True:
+<span class="ln">4</span>    slow = go[slow]
+<span class="ln">5</span>    fast = go[go[fast]]
+<span class="ln">6</span>    if slow == fast:
+<span class="ln">7</span>        break</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>slow</th><th>fast</th></tr><tr><td class="s"><b>第 2 行</b> 两个人都在家</td><td class="v m" data-k="slow">'家'</td><td class="v m" data-k="fast">'家'</td></tr><tr><td class="s"><b>第 4–5 行</b> 慢的走一站到书店，快的走两站到公园</td><td class="v m" data-k="slow">'书店'</td><td class="v m" data-k="fast">'公园'</td></tr><tr><td class="s"><b>第 4–5 行</b> 慢的走一站到公园，快的走两站到书店</td><td class="v m" data-k="slow">'公园'</td><td class="v m" data-k="fast">'书店'</td></tr><tr><td class="s"><b>第 4–5 行</b> 慢的走一站到超市，快的走两站到超市</td><td class="v m" data-k="slow">'超市'</td><td class="v m" data-k="fast">'超市'</td></tr><tr><td class="s"><b>第 6–7 行</b> 都在超市，碰上了：这条路有圈</td><td class="v" data-k="slow">'超市'</td><td class="v" data-k="fast">'超市'</td></tr></table>
+<p><code>go</code> 是一张<a href="#hash-table">哈希表</a>，记着每一站的下一站。真的链表里，下一站写成 <code>slow.next</code> 和 <code>fast.next.next</code>。</p>
+<h3>什么时候想到它</h3><p>不用多余的内存，就能知道有没有圈、中间在哪儿、倒数第几个是谁。</p><p>看到 cycle（圈）、middle（中间）、nth from the end（倒数第 n 个）就想到它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>整个过程</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>没圈，快的很快到头；有圈，慢的走不完一圈就会被追上</td></tr><tr><td>另外用的内存</td><td><b>O(1)</b></td><td>只有两个变量</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>链表有尽头的时候，要先检查 <code>while fast and fast.next</code>，不然 <code>fast.next.next</code> 会报错。</li><li>一开始两个人就在同一个地方，所以要<b>先走一步再比</b>，不然还没出发就说“碰上了”。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p234">234. 回文链表</a></li><li><a href="leetcode.html#p141">141. 环形链表</a></li><li><a href="leetcode.html#p142">142. 环形链表 II</a></li><li><a href="leetcode.html#p19">19. 删除链表的倒数第 N 个结点</a></li><li><a href="leetcode.html#p148">148. 排序链表</a></li><li><a href="leetcode.html#p287">287. 寻找重复数</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="sliding-window"><h2>滑动窗口<small lang="en">sliding window</small></h2>
+<h3>它是什么</h3><p>拿一个<b>可以伸缩的窗框</b>，在一排东西上从左往右滑，只看框里面的那一段。</p><p>右边伸出去，多框进来一个；太多了，左边就缩进来，放掉一个。每次只动一头，不用把框里的东西全部重新算。</p>
+<h3>在 Python 里怎么写</h3><p>没有专门的函数。用两个变量 <code>left</code>、<code>right</code> 记住窗框的左右两边，再用一个变量记住框里的情况。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>money = [4, 2, 5, 1, 3]</code></td><td>每天买零食花了多少</td><td class="res"></td></tr><tr><td class="c"><code>total = sum(money[0:3])</code></td><td>先框住前 3 天，加起来</td><td class="res">total = 11</td></tr><tr><td class="c"><code>total = total + money[3]</code></td><td>窗框往右：进来一天</td><td class="res">total = 12</td></tr><tr><td class="c"><code>total = total - money[0]</code></td><td>最左边那天出去。这就是第 2 到第 4 天的钱，不用重新加 3 个数</td><td class="res">total = 8</td></tr></table>
+<h3>一步一步看</h3><p>每天的零食钱是 4、2、5、1、3。连着的几天里，花的钱加起来不超过 8，最多能连几天？</p>
+<pre class="lc-code"><span class="ln">1</span>days = ["周一", "周二", "周三", "周四", "周五"]
+<span class="ln">2</span>money = [4, 2, 5, 1, 3]
+<span class="ln">3</span>left, total, best = 0, 0, 0
+<span class="ln">4</span>for right in range(len(money)):
+<span class="ln">5</span>    total += money[right]
+<span class="ln">6</span>    while total &gt; 8:
+<span class="ln">7</span>        total -= money[left]
+<span class="ln">8</span>        left += 1
+<span class="ln">9</span>    best = max(best, right - left + 1)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>框里的天</th><th>total</th><th>best</th></tr><tr><td class="s"><b>第 5 行</b> 周一框进来，现在一共 4</td><td class="v m" data-k="框里的天">['周一']</td><td class="v m" data-k="total">4</td><td class="v m" data-k="best">0</td></tr><tr><td class="s"><b>第 5 行</b> 周二框进来，现在一共 6</td><td class="v m" data-k="框里的天">['周一', '周二']</td><td class="v m" data-k="total">6</td><td class="v m" data-k="best">1</td></tr><tr><td class="s"><b>第 5 行</b> 周三框进来，现在一共 11</td><td class="v m" data-k="框里的天">['周一', '周二', '周三']</td><td class="v m" data-k="total">11</td><td class="v m" data-k="best">2</td></tr><tr><td class="s"><b>第 6–8 行</b> 超过 8 了，左边放掉周一，剩 7</td><td class="v m" data-k="框里的天">['周二', '周三']</td><td class="v m" data-k="total">7</td><td class="v" data-k="best">2</td></tr><tr><td class="s"><b>第 5 行</b> 周四框进来，现在一共 8</td><td class="v m" data-k="框里的天">['周二', '周三', '周四']</td><td class="v m" data-k="total">8</td><td class="v" data-k="best">2</td></tr><tr><td class="s"><b>第 5 行</b> 周五框进来，现在一共 11</td><td class="v m" data-k="框里的天">['周二', '周三', '周四', '周五']</td><td class="v m" data-k="total">11</td><td class="v m" data-k="best">3</td></tr><tr><td class="s"><b>第 6–8 行</b> 超过 8 了，左边放掉周二，剩 9</td><td class="v m" data-k="框里的天">['周三', '周四', '周五']</td><td class="v m" data-k="total">9</td><td class="v" data-k="best">3</td></tr><tr><td class="s"><b>第 6–8 行</b> 超过 8 了，左边放掉周三，剩 4</td><td class="v m" data-k="框里的天">['周四', '周五']</td><td class="v m" data-k="total">4</td><td class="v" data-k="best">3</td></tr><tr><td class="s"><b>第 9 行</b> 走完了，最多连 3 天</td><td class="v" data-k="框里的天">['周四', '周五']</td><td class="v" data-k="total">4</td><td class="v" data-k="best">3</td></tr></table>
+<p>框里有几天？<code>right - left + 1</code>。最多的是周二、周三、周四，2 + 5 + 1 = 8。</p>
+<h3>什么时候想到它</h3><p>找<b>连在一起的一段</b>里最长的、最短的，或者符合条件的。</p><p>看到这些就想到它：连续子<a class="lc-k" href="#array">数组</a>（subarray，列表里连着的一段）、子串（substring）、最长、最短、“不超过”“不重复”。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>整个过程</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>看着有两层循环，但每个东西只进来一次、出去一次</td></tr><tr><td>另外用的内存</td><td><b>看框里记了什么</b></td><td>只记一个总数是 O(1)；要记每个字母有几个，就用一张<a href="#hash-table">哈希表</a></td></tr></table>
+<h3>新手常犯的错</h3><ul><li>框里有几个，是 <code>right - left + 1</code>，别忘了加 1。</li><li>左边放掉东西的时候，忘了把它从 total 里减掉。</li><li>数里面有<b>负数</b>的时候，“太大就缩左边”这招不灵了，因为多框一个反而可能变小。这时候用<a href="#prefix-sum">前缀和</a>。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p3">3. 无重复字符的最长子串</a></li><li><a href="leetcode.html#p438">438. 找到字符串中所有字母异位词</a></li><li><a href="leetcode.html#p239">239. 滑动窗口最大值</a></li><li><a href="leetcode.html#p76">76. 最小覆盖子串</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="prefix-sum"><h2>前缀和<small lang="en">prefix sum</small></h2>
+<h3>它是什么</h3><p>像<b>存钱罐上的总数</b>：每天晚上写下“到今天一共存了多少”。想知道周二到周四存了多少？拿周四晚上的总数，减去周一晚上的总数。</p><p>“前缀”就是从开头起的一段。前缀和就是从开头加到这里的总数。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里就是另外建一个列表，每一格写“前面加起来是多少”。最前面多放一个 0。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>save = [5, 2, 4, 3]</code></td><td>周一到周四，每天存的钱</td><td class="res"></td></tr><tr><td class="c"><code>pre = [0]</code></td><td>还没开始存，是 0</td><td class="res">pre = [0]</td></tr><tr><td class="c"><code>pre.append(pre[-1] + save[0])</code></td><td>昨天的总数，加上今天的</td><td class="res">pre = [0, 5]</td></tr><tr><td class="c"><code>pre.append(pre[-1] + save[1])</code></td><td>再加一天</td><td class="res">pre = [0, 5, 7]</td></tr></table>
+<h3>一步一步看</h3><p>先把每天晚上的总数都写好，再查周二到周四一共存了多少。</p>
+<pre class="lc-code"><span class="ln">1</span>days = ["周一", "周二", "周三", "周四"]
+<span class="ln">2</span>save = [5, 2, 4, 3]
+<span class="ln">3</span>pre = [0]
+<span class="ln">4</span>for i in range(len(save)):
+<span class="ln">5</span>    pre.append(pre[-1] + save[i])
+<span class="ln">6</span>ans = pre[4] - pre[1]</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>pre</th><th>ans</th></tr><tr><td class="s"><b>第 5 行</b> 周一存了 5，到这天一共 5</td><td class="v m" data-k="pre">[0, 5]</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 5 行</b> 周二存了 2，到这天一共 7</td><td class="v m" data-k="pre">[0, 5, 7]</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 5 行</b> 周三存了 4，到这天一共 11</td><td class="v m" data-k="pre">[0, 5, 7, 11]</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 5 行</b> 周四存了 3，到这天一共 14</td><td class="v m" data-k="pre">[0, 5, 7, 11, 14]</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 6 行</b> 到周四的 14，减去到周一的 5，就是周二到周四的</td><td class="v" data-k="pre">[0, 5, 7, 11, 14]</td><td class="v m" data-k="ans">9</td></tr></table>
+<p>规则：<a class="lc-k" href="#array">下标</a> a 到 b 的和（两头都算）= <code>pre[b + 1] - pre[a]</code>。这里 a = 1，b = 3。</p>
+<h3>什么时候想到它</h3><p>很多次问“从这里到那里加起来是多少”。</p><p>看到这些就想到它：连着的一段加起来等于 K（subarray sum）、除了自己以外的所有数。乘法也可以用同样的办法，叫前缀积。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>先把总数都写好</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>走一遍</td></tr><tr><td>之后每问一次</td><td><b>O(1)</b></td><td>只做一次减法</td></tr><tr><td>另外用的内存</td><td><b>O(n)</b></td><td>多了一个列表</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>忘了最前面的 0，从第一天开始的那些段就算不出来了。</li><li>差一格的错：<code>pre[i]</code> 是<b>前 i 个</b>的和，不包括下标 i 那个。</li><li>题目问“有几段加起来等于 K”时，只有前缀和还不够快，要再配一张<a href="#hash-table">哈希表</a>，一边走一边记前面出现过哪些总数。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p560">560. 和为 K 的子数组</a></li><li><a href="leetcode.html#p238">238. 除了自身以外数组的乘积</a></li><li><a href="leetcode.html#p437">437. 路径总和 III</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="monotonic-stack"><h2>单调栈<small lang="en">monotonic stack</small></h2>
+<h3>它是什么</h3><p>就是一个<a href="#stack">栈</a>（一摞盘子，后放的先拿），但是有一条规矩：<b>里面的东西一直保持从大到小</b>（或者从小到大）。“单调”就是只往一个方向变。</p><p>想象大家排成一排往右看，每个人都在等<b>右边第一个比自己高的人</b>。还没等到的人先站在栈里等。来了一个高个子，比他矮的都等到了，可以走了。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里还是用列表。多出来的只有一句 while：放之前，先把不合规矩的拿走。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>stack = [160, 150, 140]</code></td><td>三个人在等，从高到矮</td><td class="res">stack = [160, 150, 140]</td></tr><tr><td class="c"><code>h = 155</code></td><td>来了一个 155 的</td><td class="res"></td></tr><tr><td class="c"><code>while stack and stack[-1] &lt; h:
+    stack.pop()</code></td><td>比他矮的都等到了，一个一个走掉</td><td class="res">stack = [160]</td></tr><tr><td class="c"><code>stack.append(h)</code></td><td>他自己也开始等。里面还是从高到矮</td><td class="res">stack = [160, 155]</td></tr></table>
+<h3>一步一步看</h3><p>四个人站一排，找出每个人右边第一个比他高的人是谁。</p>
+<pre class="lc-code"><span class="ln">1</span>people = [("小红", 150), ("小明", 140), ("小刚", 145), ("小丽", 160)]
+<span class="ln">2</span>stack = []
+<span class="ln">3</span>taller = {}
+<span class="ln">4</span>for name, h in people:
+<span class="ln">5</span>    while stack and stack[-1][1] &lt; h:
+<span class="ln">6</span>        short = stack.pop()
+<span class="ln">7</span>        taller[short[0]] = name
+<span class="ln">8</span>    stack.append((name, h))</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>stack</th><th>taller</th></tr><tr><td class="s"><b>第 8 行</b> 小红（150）进来等</td><td class="v m" data-k="stack">[('小红', 150)]</td><td class="v m" data-k="taller">{}</td></tr><tr><td class="s"><b>第 8 行</b> 小明（140）进来等</td><td class="v m" data-k="stack">[('小红', 150), ('小明', 140)]</td><td class="v" data-k="taller">{}</td></tr><tr><td class="s"><b>第 5–7 行</b> 小明比小刚矮，等到了，记下来</td><td class="v m" data-k="stack">[('小红', 150)]</td><td class="v m" data-k="taller">{'小明': '小刚'}</td></tr><tr><td class="s"><b>第 8 行</b> 小刚（145）进来等</td><td class="v m" data-k="stack">[('小红', 150), ('小刚', 145)]</td><td class="v" data-k="taller">{'小明': '小刚'}</td></tr><tr><td class="s"><b>第 5–7 行</b> 小刚比小丽矮，等到了，记下来</td><td class="v m" data-k="stack">[('小红', 150)]</td><td class="v m" data-k="taller">{'小明': '小刚', '小刚': '小丽'}</td></tr><tr><td class="s"><b>第 5–7 行</b> 小红比小丽矮，等到了，记下来</td><td class="v m" data-k="stack">[]</td><td class="v m" data-k="taller">{'小明': '小刚', '小刚': '小丽', '小红': '小丽'}</td></tr><tr><td class="s"><b>第 8 行</b> 小丽（160）进来等</td><td class="v m" data-k="stack">[('小丽', 160)]</td><td class="v" data-k="taller">{'小明': '小刚', '小刚': '小丽', '小红': '小丽'}</td></tr></table>
+<p>最后小丽还在栈里：她右边没有更高的人。</p>
+<h3>什么时候想到它</h3><p>给每个东西找“右边（或左边）第一个比我大（或小）的”。</p><p>看到 next greater（下一个更大的）、“要等几天才会更……”、柱子往两边能伸多远，就想到它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>整个过程</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>每个人最多进一次、出一次，加起来最多 2n 次</td></tr><tr><td>另外用的内存</td><td><b>O(n)</b></td><td>最坏大家都在等</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>方向想反。找<b>更大</b>的，栈里从大到小；找<b>更小</b>的，栈里从小到大。</li><li>要算“隔了几天”的时候，栈里要放<b><a class="lc-k" href="#array">下标</a></b>，光放数值就不知道在哪儿了。</li><li>最后还留在栈里的，就是没等到的，别忘了给它们一个答案（常常是 0 或 −1）。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p239">239. 滑动窗口最大值</a></li><li><a href="leetcode.html#p739">739. 每日温度</a></li><li><a href="leetcode.html#p84">84. 柱状图中最大的矩形</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="binary-search"><h2>二分查找<small lang="en">binary search</small></h2>
+<h3>它是什么</h3><p><b>翻字典</b>：先翻到正中间。要找的字在后面，前面那半本就不用看了；再翻剩下的正中间……每次扔掉一半，很快就找到。</p><p>前提是东西<b>已经排好顺序</b>，或者至少能判断“答案在哪一半”。</p>
+<h3>在 Python 里怎么写</h3><p>自己写一个 while 循环，用 <code>left</code>、<code>right</code>、<code>mid</code>（中间）三个变量。Python 也有现成的工具 <code>bisect</code>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>left, right = 0, 6</code></td><td>要找的范围：<a class="lc-k" href="#array">下标</a> 0 到 6</td><td class="res"></td></tr><tr><td class="c"><code>mid = (left + right) // 2</code></td><td>正中间。<code>//</code> 是除完只要整数</td><td class="res">mid = 3</td></tr><tr><td class="c"><code>(3 + 6) // 2</code></td><td>4.5 只留 4</td><td class="res">→ 4</td></tr><tr><td class="c"><code>from bisect import bisect_left</code></td><td>把现成的工具拿过来</td><td class="res"></td></tr><tr><td class="c"><code>bisect_left([10, 20, 30], 20)</code></td><td>20 应该在哪个下标</td><td class="res">→ 1</td></tr><tr><td class="c"><code>bisect_left([10, 20, 30], 25)</code></td><td>没有 25；要插进去的话，应该放在下标 2</td><td class="res">→ 2</td></tr></table>
+<h3>一步一步看</h3><p>七个按字母顺序排好的单词，找 fox。</p>
+<pre class="lc-code"><span class="ln">1</span>words = ["ant", "bee", "cat", "dog", "fox", "hen", "pig"]
+<span class="ln">2</span>left, right = 0, len(words) - 1
+<span class="ln">3</span>found = -1
+<span class="ln">4</span>while left &lt;= right:
+<span class="ln">5</span>    mid = (left + right) // 2
+<span class="ln">6</span>    if words[mid] == "fox":
+<span class="ln">7</span>        found = mid
+<span class="ln">8</span>        break
+<span class="ln">9</span>    elif words[mid] &lt; "fox":
+<span class="ln">10</span>        left = mid + 1
+<span class="ln">11</span>    else:
+<span class="ln">12</span>        right = mid - 1</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>还剩哪些</th><th>mid</th><th>found</th></tr><tr><td class="s"><b>第 2 行</b> 从整个列表开始找</td><td class="v m" data-k="还剩哪些">['ant', 'bee', 'cat', 'dog', 'fox', 'hen', 'pig']</td><td class="v no" data-k="mid">（没有）</td><td class="v no" data-k="found">（没有）</td></tr><tr><td class="s"><b>第 5–10 行</b> 中间是 dog，在 fox 前面，左半边不要了</td><td class="v m" data-k="还剩哪些">['fox', 'hen', 'pig']</td><td class="v m" data-k="mid">3</td><td class="v m" data-k="found">-1</td></tr><tr><td class="s"><b>第 5–12 行</b> 中间是 hen，在 fox 后面，右半边不要了</td><td class="v m" data-k="还剩哪些">['fox']</td><td class="v m" data-k="mid">5</td><td class="v" data-k="found">-1</td></tr><tr><td class="s"><b>第 5–7 行</b> 中间是 fox，找到了</td><td class="v" data-k="还剩哪些">['fox']</td><td class="v m" data-k="mid">4</td><td class="v m" data-k="found">4</td></tr></table>
+<p>7 个单词，只看了 3 个。要是有 100 万个，最多也只要看 20 个。Python 里<a class="lc-k" href="#string">字符串</a>可以用 <code>&lt;</code> 比，按字母顺序，前面的小。</p>
+<h3>什么时候想到它</h3><p>在排好序的东西里找一个。</p><p>看到 sorted（排好序的）加上“找”，或者题目要求 <a class="lc-k" href="#big-o">O(log n)</a>，就想到它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>找一次</td><td><b>O(log n)</b></td><td>每次扔掉一半，100 万个最多扔 20 次</td></tr><tr><td>另外用的内存</td><td><b>O(1)</b></td><td>只有三个变量</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>没排好序就用，会找错。</li><li>写成 <code>left = mid</code>，范围可能不再变小，就停不下来了。上面这种写法要用 <code>mid + 1</code> 和 <code>mid - 1</code>。</li><li><code>while left &lt;= right</code> 少了等号，最后剩一个的时候就没有看它。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p35">35. 搜索插入位置</a></li><li><a href="leetcode.html#p74">74. 搜索二维矩阵</a></li><li><a href="leetcode.html#p34">34. 在排序数组中查找元素的第一个和最后一个位置</a></li><li><a href="leetcode.html#p33">33. 搜索旋转排序数组</a></li><li><a href="leetcode.html#p153">153. 寻找旋转排序数组中的最小值</a></li><li><a href="leetcode.html#p4">4. 寻找两个正序数组的中位数</a></li><li><a href="leetcode.html#p300">300. 最长递增子序列</a></li><li><a href="leetcode.html#p287">287. 寻找重复数</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="bit-manipulation"><h2>位运算<small lang="en">bit manipulation</small></h2>
+<h3>它是什么</h3><p>电脑里的数都是一排<b>小灯</b>，亮是 1，灭是 0。位运算就是直接去开关这些灯。每盏灯叫一个<b>位</b>（bit）。</p><p>例如 5 就是“亮灭亮”，写作 101：从右边数，第一盏灯代表 1，第二盏代表 2，第三盏代表 4，亮着的加起来 4 + 1 = 5。这种只用 0 和 1 的写法叫<b>二进制</b>（binary）。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里用符号写。最常用的是 <code>^</code>，叫<b>异或</b>（XOR）：两盏灯<b>不一样</b>就亮，一样就灭。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>bin(5)</code></td><td>看 5 的小灯。前面的 0b 只是说“这是二进制”</td><td class="res">→ '0b101'</td></tr><tr><td class="c"><code>5 ^ 5</code></td><td>自己和自己异或：每盏灯都一样，全灭</td><td class="res">→ 0</td></tr><tr><td class="c"><code>5 ^ 0</code></td><td>和 0 异或：没有变化</td><td class="res">→ 5</td></tr><tr><td class="c"><code>6 &amp; 3</code></td><td><code>&</code> 叫“与”：两盏都亮才亮。110 和 011 只有中间那盏都亮</td><td class="res">→ 2</td></tr><tr><td class="c"><code>6 | 3</code></td><td><code>|</code> 叫“或”：有一盏亮就亮，得到 111</td><td class="res">→ 7</td></tr><tr><td class="c"><code>1 &lt;&lt; 3</code></td><td><code>&lt;&lt;</code> 是把灯往左挪 3 格，1 变成 1000</td><td class="res">→ 8</td></tr><tr><td class="c"><code>6 &amp; 1</code></td><td>看最右边那盏灯。0 就是双数，1 就是单数</td><td class="res">→ 0</td></tr></table>
+<h3>一步一步看</h3><p>一盏灯，按一下就换一次。小红和小明各按两下，小刚只按一下。用异或，按两次的会<b>自己抵消</b>。</p>
+<pre class="lc-code"><span class="ln">1</span>number = {"小红": 5, "小明": 3, "小刚": 6}
+<span class="ln">2</span>lamp = 0
+<span class="ln">3</span>for name in ["小红", "小明", "小红", "小刚", "小明"]:
+<span class="ln">4</span>    lamp = lamp ^ number[name]</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>lamp</th><th>二进制</th></tr><tr><td class="s"><b>第 4 行</b> 小红按了（他的号码是 5）</td><td class="v m" data-k="lamp">5</td><td class="v m" data-k="二进制">'0b101'</td></tr><tr><td class="s"><b>第 4 行</b> 小明按了（他的号码是 3）</td><td class="v m" data-k="lamp">6</td><td class="v m" data-k="二进制">'0b110'</td></tr><tr><td class="s"><b>第 4 行</b> 小红按了（他的号码是 5）</td><td class="v m" data-k="lamp">3</td><td class="v m" data-k="二进制">'0b11'</td></tr><tr><td class="s"><b>第 4 行</b> 小刚按了（他的号码是 6）</td><td class="v m" data-k="lamp">5</td><td class="v m" data-k="二进制">'0b101'</td></tr><tr><td class="s"><b>第 4 行</b> 小明按了（他的号码是 3）</td><td class="v m" data-k="lamp">6</td><td class="v m" data-k="二进制">'0b110'</td></tr><tr><td class="s"><b>第 4 行</b> 剩下 6，就是只按了一次的小刚</td><td class="v" data-k="lamp">6</td><td class="v" data-k="二进制">'0b110'</td></tr></table>
+<p>先后顺序没有关系。只要同一个号码出现两次，就等于没按过。</p>
+<h3>什么时候想到它</h3><p>让成对的东西互相抵消，不用多余的内存。</p><p>看到这些就想到它：每个都出现两次、只有一个出现一次、不许用多余的内存。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td><code>^</code>、<code>&</code>、<code>|</code> 做一次</td><td><b><a class="lc-k" href="#big-o">O(1)</a></b></td><td>电脑做这个最快（数不是特别大的时候）</td></tr></table>
+<h3>新手常犯的错</h3><ul><li><code>^</code> 不是“几次方”。Python 里 2 的 3 次方写 <code>2 ** 3</code>。</li><li>和加减混在一起要加括号。<code>5 ^ 1 + 1</code> 会先算 1 + 1，得到 7；想先异或，要写 <code>(5 ^ 1) + 1</code>，得到 5。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p78">78. 子集</a></li><li><a href="leetcode.html#p136">136. 只出现一次的数字</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<h2 class="lc-group"><span class="en">Trees and graphs</span><span class="zh">树和图</span></h2>
+<section class="lc-con" id="recursion"><h2>递归<small lang="en">recursion</small></h2>
+<h3>它是什么</h3><p><b>函数自己叫自己</b>，每次把问题变小一点，直到小得不用想。</p><p>比如排队时你想知道自己是第几个。你问前面的人“你第几个”，他也不知道，又问他前面的……一直问到最前面那个人，他说“我第 1 个”。答案再一个一个传回来，每人加 1。</p>
+<h3>在 Python 里怎么写</h3><p>就是普通的函数，里面又写了自己的名字。一定要有两部分：<b>什么时候停</b>（base case），和<b>怎么变小</b>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>def count(n):
+    if n == 0:
+        return "开始！"
+    return str(n) + " " + count(n - 1)</code></td><td>倒数。n 是 0 就停；不是 0，就说出 n，再叫自己去数 n - 1</td><td class="res"></td></tr><tr><td class="c"><code>count(0)</code></td><td>直接停</td><td class="res">→ '开始！'</td></tr><tr><td class="c"><code>count(3)</code></td><td>3，然后 count(2)，然后 count(1)，最后 count(0)</td><td class="res">→ '3 2 1 开始！'</td></tr></table>
+<h3>一步一步看</h3><p>小丽前面是小明，小明前面是小红，小红前面没有人。小丽是第几个？</p>
+<pre class="lc-code"><span class="ln">1</span>front = {"小丽": "小明", "小明": "小红", "小红": None}
+<span class="ln">2</span>def place(name):
+<span class="ln">3</span>    who = front[name]
+<span class="ln">4</span>    if who is None:
+<span class="ln">5</span>        n = 1
+<span class="ln">6</span>        return n
+<span class="ln">7</span>    n = place(who) + 1
+<span class="ln">8</span>    return n
+<span class="ln">9</span>answer = place("小丽")</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>name</th><th>who</th><th>n</th><th>answer</th></tr><tr><td class="s"><b>第 3 行</b> 问小丽：你前面是谁？</td><td class="v m" data-k="name">'小丽'</td><td class="v m" data-k="who">'小明'</td><td class="v no" data-k="n">（没有）</td><td class="v no" data-k="answer">（没有）</td></tr><tr><td class="s"><b>第 3 行</b> 问小明：你前面是谁？</td><td class="v m" data-k="name">'小明'</td><td class="v m" data-k="who">'小红'</td><td class="v no" data-k="n">（没有）</td><td class="v no" data-k="answer">（没有）</td></tr><tr><td class="s"><b>第 3 行</b> 问小红：你前面是谁？</td><td class="v m" data-k="name">'小红'</td><td class="v m" data-k="who">None</td><td class="v no" data-k="n">（没有）</td><td class="v no" data-k="answer">（没有）</td></tr><tr><td class="s"><b>第 5 行</b> 前面没有人，不用再问了：小红是第 1 个</td><td class="v" data-k="name">'小红'</td><td class="v" data-k="who">None</td><td class="v m" data-k="n">1</td><td class="v no" data-k="answer">（没有）</td></tr><tr><td class="s"><b>第 7 行</b> 前面的人有答案了，小明加 1，是第 2 个</td><td class="v m" data-k="name">'小明'</td><td class="v m" data-k="who">'小红'</td><td class="v m" data-k="n">2</td><td class="v no" data-k="answer">（没有）</td></tr><tr><td class="s"><b>第 7 行</b> 前面的人有答案了，小丽加 1，是第 3 个</td><td class="v m" data-k="name">'小丽'</td><td class="v m" data-k="who">'小明'</td><td class="v m" data-k="n">3</td><td class="v no" data-k="answer">（没有）</td></tr><tr><td class="s"><b>第 9 行</b> 答案传回来了</td><td class="v no" data-k="name">（没有）</td><td class="v no" data-k="who">（没有）</td><td class="v no" data-k="n">（没有）</td><td class="v m" data-k="answer">3</td></tr></table>
+<p>看顺序：先一路<b>问过去</b>（小丽、小明、小红），再一路<b>传回来</b>（小红、小明、小丽）。每次叫函数，都有自己的一份 name 和 n，不会互相弄乱。</p>
+<h3>什么时候想到它</h3><p>东西里面套着<b>一样的、小一点的</b>东西。</p><p>看到这些就想到它：树、一层套一层、大问题可以分成几个一样的小问题。把东西分成两半，各自做好再合起来，叫<b>分治</b>（divide and conquer）。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>时间</td><td><b>叫了几次 × 每次做多少</b></td><td>上面的例子有 n 个人，叫 n 次，是 <a class="lc-k" href="#big-o">O(n)</a></td></tr><tr><td>内存</td><td><b>O(最深叫了几层)</b></td><td>还没答完的函数都要先记着，像一个<a href="#stack">栈</a></td></tr></table>
+<h3>新手常犯的错</h3><ul><li>忘了写什么时候停，就会一直叫下去，最后报错 RecursionError。</li><li>叫了自己，却忘了 <code>return</code>，答案就传不回来，变成 None。</li><li>Python 默认大概只能叫 1000 层，太深也会报 RecursionError。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p206">206. 反转链表</a></li><li><a href="leetcode.html#p21">21. 合并两个有序链表</a></li><li><a href="leetcode.html#p24">24. 两两交换链表中的节点</a></li><li><a href="leetcode.html#p25">25. K 个一组翻转链表</a></li><li><a href="leetcode.html#p148">148. 排序链表</a></li><li><a href="leetcode.html#p104">104. 二叉树的最大深度</a></li><li><a href="leetcode.html#p226">226. 翻转二叉树</a></li><li><a href="leetcode.html#p101">101. 对称二叉树</a></li><li><a href="leetcode.html#p108">108. 将有序数组转换为二叉搜索树</a></li><li><a href="leetcode.html#p105">105. 从前序与中序遍历序列构造二叉树</a></li><li><a href="leetcode.html#p236">236. 二叉树的最近公共祖先</a></li><li><a href="leetcode.html#p394">394. 字符串解码</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="binary-tree"><h2>二叉树<small lang="en">binary tree</small></h2>
+<h3>它是什么</h3><p>像一张<b>倒过来的家谱</b>：最上面一个，下面最多分两个，每个下面又最多分两个。</p><p>每个格子叫<b>节点</b>（node）。最上面的叫<b>根</b>（root）；直接连在下面的叫<b>孩子</b>（child），分左孩子和右孩子；下面没有孩子的叫<b>叶子</b>（leaf）。从上到下最多有几层，叫<b>深度</b>（depth）。</p>
+<h3>在 Python 里怎么写</h3><p>每个节点是一个<a href="#class-object">对象</a>。做题时网站会给你下面这个类。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right</code></td><td>一个节点：值 <code>val</code>，左孩子 <code>left</code>，右孩子 <code>right</code>。没有孩子就是 None（什么都没有）</td><td class="res"></td></tr><tr><td class="c"><code>root = TreeNode("动物")</code></td><td>最上面的根</td><td class="res">root.val = '动物'</td></tr><tr><td class="c"><code>root.left = TreeNode("猫")</code></td><td>左边放一个孩子</td><td class="res">root.left.val = '猫'</td></tr><tr><td class="c"><code>root.right = TreeNode("鸟")</code></td><td>右边放一个孩子</td><td class="res">root.right.val = '鸟'</td></tr><tr><td class="c"><code>root.right.left</code></td><td>鸟的左孩子？没有</td><td class="res">→ None</td></tr></table>
+<h3>一步一步看</h3><p>数一数这棵树有几层。办法：一个节点的层数 = 两个孩子里<b>深的那个</b>，再加 1。孩子也用同样的办法数（这就是<a href="#recursion">递归</a>）。</p><svg class="lc-draw" viewBox="0 0 300 190" style="max-width:300px" role="img" aria-label="动物下面是猫和鸟，猫下面是橘猫和黑猫"><line x1="160" y1="41" x2="90" y2="79"/><line x1="160" y1="41" x2="230" y2="79"/><line x1="90" y1="111" x2="40" y2="149"/><line x1="90" y1="111" x2="140" y2="149"/><rect x="130" y="9" width="60" height="32" rx="10"/><text x="160" y="30">动物</text><rect x="60" y="79" width="60" height="32" rx="10"/><text x="90" y="100">猫</text><rect x="200" y="79" width="60" height="32" rx="10"/><text x="230" y="100">鸟</text><rect x="10" y="149" width="60" height="32" rx="10"/><text x="40" y="170">橘猫</text><rect x="110" y="149" width="60" height="32" rx="10"/><text x="140" y="170">黑猫</text></svg>
+<pre class="lc-code"><span class="ln">1</span>cat = TreeNode("猫", TreeNode("橘猫"), TreeNode("黑猫"))
+<span class="ln">2</span>root = TreeNode("动物", cat, TreeNode("鸟"))
+<span class="ln">3</span>def depth(node):
+<span class="ln">4</span>    if node is None:
+<span class="ln">5</span>        return 0
+<span class="ln">6</span>    l = depth(node.left)
+<span class="ln">7</span>    r = depth(node.right)
+<span class="ln">8</span>    d = max(l, r) + 1
+<span class="ln">9</span>    return d
+<span class="ln">10</span>ans = depth(root)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>node.val</th><th>l</th><th>r</th><th>d</th><th>ans</th></tr><tr><td class="s"><b>第 8 行</b> 橘猫：左边 0 层，右边 0 层，加上自己，是 1 层</td><td class="v m" data-k="node.val">'橘猫'</td><td class="v m" data-k="l">0</td><td class="v m" data-k="r">0</td><td class="v m" data-k="d">1</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 8 行</b> 黑猫：左边 0 层，右边 0 层，加上自己，是 1 层</td><td class="v m" data-k="node.val">'黑猫'</td><td class="v" data-k="l">0</td><td class="v" data-k="r">0</td><td class="v" data-k="d">1</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 8 行</b> 猫：左边 1 层，右边 1 层，加上自己，是 2 层</td><td class="v m" data-k="node.val">'猫'</td><td class="v m" data-k="l">1</td><td class="v m" data-k="r">1</td><td class="v m" data-k="d">2</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 8 行</b> 鸟：左边 0 层，右边 0 层，加上自己，是 1 层</td><td class="v m" data-k="node.val">'鸟'</td><td class="v m" data-k="l">0</td><td class="v m" data-k="r">0</td><td class="v m" data-k="d">1</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 8 行</b> 动物：左边 2 层，右边 1 层，加上自己，是 3 层</td><td class="v m" data-k="node.val">'动物'</td><td class="v m" data-k="l">2</td><td class="v m" data-k="r">1</td><td class="v m" data-k="d">3</td><td class="v no" data-k="ans">（没有）</td></tr><tr><td class="s"><b>第 10 行</b> 整棵树有 3 层</td><td class="v no" data-k="node.val">（没有）</td><td class="v no" data-k="l">（没有）</td><td class="v no" data-k="r">（没有）</td><td class="v no" data-k="d">（没有）</td><td class="v m" data-k="ans">3</td></tr></table>
+<p>看顺序：最下面的先算好，最上面的“动物”最后算。</p>
+<h3>什么时候想到它</h3><p>表示一层一层分下去的东西。</p><p>看到 tree、root、left、right、leaf 就是它。大多数题的做法：先想“左边和右边都帮我算好了，我自己该做什么？”</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>每个节点走一遍</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>n 个节点，每个去一次</td></tr><tr><td>内存</td><td><b>O(树有几层)</b></td><td>用递归走，最多同时记着一条从上到下的路</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>忘了处理空的：<code>node</code> 是 None 还写 <code>node.left</code>，会报错 AttributeError。第一行先写 <code>if node is None</code>。</li><li>把“深度”和“有几个节点”弄混。深度数的是层。</li><li>只有一个孩子也可以，另一边就是 None，不要以为一定有两个。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p94">94. 二叉树的中序遍历</a></li><li><a href="leetcode.html#p104">104. 二叉树的最大深度</a></li><li><a href="leetcode.html#p226">226. 翻转二叉树</a></li><li><a href="leetcode.html#p101">101. 对称二叉树</a></li><li><a href="leetcode.html#p543">543. 二叉树的直径</a></li><li><a href="leetcode.html#p102">102. 二叉树的层序遍历</a></li><li><a href="leetcode.html#p108">108. 将有序数组转换为二叉搜索树</a></li><li><a href="leetcode.html#p98">98. 验证二叉搜索树</a></li><li><a href="leetcode.html#p230">230. 二叉搜索树中第 K 小的元素</a></li><li><a href="leetcode.html#p199">199. 二叉树的右视图</a></li><li><a href="leetcode.html#p114">114. 二叉树展开为链表</a></li><li><a href="leetcode.html#p105">105. 从前序与中序遍历序列构造二叉树</a></li><li><a href="leetcode.html#p437">437. 路径总和 III</a></li><li><a href="leetcode.html#p236">236. 二叉树的最近公共祖先</a></li><li><a href="leetcode.html#p124">124. 二叉树中的最大路径和</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="dfs"><h2>深度优先搜索<small lang="en">depth-first search, DFS</small></h2>
+<h3>它是什么</h3><p>走迷宫的一种走法：<b>选一条路，一直走到底</b>；走不通了，退回上一个路口，换另一条。</p>
+<h3>在 Python 里怎么写</h3><p>最常用<a href="#recursion">递归</a>（函数自己叫自己）来写：每到一个地方，就对它的每个邻居再叫一次自己。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right</code></td><td><a href="#binary-tree">二叉树</a>的一个节点，和上面一样</td><td class="res"></td></tr><tr><td class="c"><code>def walk(node, out):
+    if node is None:
+        return
+    out.append(node.val)
+    walk(node.left, out)
+    walk(node.right, out)</code></td><td>先记自己，再走完整个左边，再走完整个右边</td><td class="res"></td></tr><tr><td class="c"><code>root = TreeNode("动物", TreeNode("猫"), TreeNode("鸟"))</code></td><td>一棵小树</td><td class="res"></td></tr><tr><td class="c"><code>out = []</code></td><td>准备一个空列表，记路过谁</td><td class="res"></td></tr><tr><td class="c"><code>walk(root, out)</code></td><td>从根开始走</td><td class="res">out = ['动物', '猫', '鸟']</td></tr></table>
+<h3>一步一步看</h3><p>还是这棵树，用深度优先走一遍。看看路过每个节点的顺序。代码里的 <code>root</code> 就是图里最上面的“动物”，树已经建好了。</p><svg class="lc-draw" viewBox="0 0 300 190" style="max-width:300px" role="img" aria-label="动物下面是猫和鸟，猫下面是橘猫和黑猫"><line x1="160" y1="41" x2="90" y2="79"/><line x1="160" y1="41" x2="230" y2="79"/><line x1="90" y1="111" x2="40" y2="149"/><line x1="90" y1="111" x2="140" y2="149"/><rect x="130" y="9" width="60" height="32" rx="10"/><text x="160" y="30">动物</text><rect x="60" y="79" width="60" height="32" rx="10"/><text x="90" y="100">猫</text><rect x="200" y="79" width="60" height="32" rx="10"/><text x="230" y="100">鸟</text><rect x="10" y="149" width="60" height="32" rx="10"/><text x="40" y="170">橘猫</text><rect x="110" y="149" width="60" height="32" rx="10"/><text x="140" y="170">黑猫</text></svg>
+<pre class="lc-code"><span class="ln">1</span>out = []
+<span class="ln">2</span>def walk(node):
+<span class="ln">3</span>    if node is None:
+<span class="ln">4</span>        return
+<span class="ln">5</span>    out.append(node.val)
+<span class="ln">6</span>    walk(node.left)
+<span class="ln">7</span>    walk(node.right)
+<span class="ln">8</span>walk(root)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>out</th></tr><tr><td class="s"><b>第 5 行</b> 到了动物，记下来</td><td class="v m" data-k="out">['动物']</td></tr><tr><td class="s"><b>第 5 行</b> 到了猫，记下来</td><td class="v m" data-k="out">['动物', '猫']</td></tr><tr><td class="s"><b>第 5 行</b> 到了橘猫，记下来</td><td class="v m" data-k="out">['动物', '猫', '橘猫']</td></tr><tr><td class="s"><b>第 5 行</b> 到了黑猫，记下来</td><td class="v m" data-k="out">['动物', '猫', '橘猫', '黑猫']</td></tr><tr><td class="s"><b>第 5 行</b> 到了鸟，记下来</td><td class="v m" data-k="out">['动物', '猫', '橘猫', '黑猫', '鸟']</td></tr><tr><td class="s"><b>第 8 行</b> 走完了</td><td class="v" data-k="out">['动物', '猫', '橘猫', '黑猫', '鸟']</td></tr></table>
+<p>先把“猫”这一边走到底，才轮到“鸟”。<br>记自己的那一句放在哪里，有三种：放在最前面（自己、左、右）叫<b>前序</b> preorder，就是上面这种；放在中间（左、自己、右）叫<b>中序</b> inorder；放在最后（左、右、自己）叫<b>后序</b> postorder。</p>
+<h3>什么时候想到它</h3><p>要把每个地方都走到，或者要先知道孩子的答案，才能算自己的。</p><p>看到这些就想到它：树的大多数题、从上到下的路、有几块连在一起的地方。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>时间</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>每个地方只去一次</td></tr><tr><td>内存</td><td><b>O(最深走了几层)</b></td><td>要记住退回去的路</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>在<a href="#graph">图</a>或格子地图上走，要记住“这里来过了”，不然会一直绕圈。树不会绕圈，所以不用。</li><li>要找<b>最少几步</b>，用它不合适，因为它先碰到的不一定是最近的。用<a href="#bfs">广度优先搜索</a>。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p94">94. 二叉树的中序遍历</a></li><li><a href="leetcode.html#p104">104. 二叉树的最大深度</a></li><li><a href="leetcode.html#p226">226. 翻转二叉树</a></li><li><a href="leetcode.html#p101">101. 对称二叉树</a></li><li><a href="leetcode.html#p543">543. 二叉树的直径</a></li><li><a href="leetcode.html#p98">98. 验证二叉搜索树</a></li><li><a href="leetcode.html#p230">230. 二叉搜索树中第 K 小的元素</a></li><li><a href="leetcode.html#p114">114. 二叉树展开为链表</a></li><li><a href="leetcode.html#p105">105. 从前序与中序遍历序列构造二叉树</a></li><li><a href="leetcode.html#p437">437. 路径总和 III</a></li><li><a href="leetcode.html#p236">236. 二叉树的最近公共祖先</a></li><li><a href="leetcode.html#p124">124. 二叉树中的最大路径和</a></li><li><a href="leetcode.html#p200">200. 岛屿数量</a></li><li><a href="leetcode.html#p207">207. 课程表</a></li><li><a href="leetcode.html#p79">79. 单词搜索</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="bfs"><h2>广度优先搜索<small lang="en">breadth-first search, BFS</small></h2>
+<h3>它是什么</h3><p>像石头扔进水里的<b>水波</b>：先到离得最近的一圈，再到远一点的一圈，一圈一圈往外。</p><p>所以第一次碰到目标的时候，走的一定是<b>最少的步数</b>。</p>
+<h3>在 Python 里怎么写</h3><p>用一个<a href="#queue">队列</a>（先来的先走）来写。从队头拿一个，把它的邻居放到队尾。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>from collections import deque</code></td><td>把队列工具拿过来</td><td class="res"></td></tr><tr><td class="c"><code>friends = {"我": ["小红", "小明"], "小红": ["小刚"], "小明": [], "小刚": []}</code></td><td>一张表：每个人认识谁</td><td class="res"></td></tr><tr><td class="c"><code>q = deque(["我"])</code></td><td>从我开始</td><td class="res">q = deque(['我'])</td></tr><tr><td class="c"><code>who = q.popleft()</code></td><td>从队头拿一个</td><td class="res">who = '我'</td></tr><tr><td class="c"><code>q.extend(friends[who])</code></td><td>把他认识的人都放到队尾。<code>extend</code> 是一次加好几个</td><td class="res">q = deque(['小红', '小明'])</td></tr></table>
+<h3>一步一步看</h3><p>还是这棵树，这次一层一层走。<code>root</code> 还是最上面的“动物”。</p><svg class="lc-draw" viewBox="0 0 300 190" style="max-width:300px" role="img" aria-label="动物下面是猫和鸟，猫下面是橘猫和黑猫"><line x1="160" y1="41" x2="90" y2="79"/><line x1="160" y1="41" x2="230" y2="79"/><line x1="90" y1="111" x2="40" y2="149"/><line x1="90" y1="111" x2="140" y2="149"/><rect x="130" y="9" width="60" height="32" rx="10"/><text x="160" y="30">动物</text><rect x="60" y="79" width="60" height="32" rx="10"/><text x="90" y="100">猫</text><rect x="200" y="79" width="60" height="32" rx="10"/><text x="230" y="100">鸟</text><rect x="10" y="149" width="60" height="32" rx="10"/><text x="40" y="170">橘猫</text><rect x="110" y="149" width="60" height="32" rx="10"/><text x="140" y="170">黑猫</text></svg>
+<pre class="lc-code"><span class="ln">1</span>from collections import deque
+<span class="ln">2</span>q = deque([root])
+<span class="ln">3</span>levels = []
+<span class="ln">4</span>while q:
+<span class="ln">5</span>    level = []
+<span class="ln">6</span>    for _ in range(len(q)):
+<span class="ln">7</span>        node = q.popleft()
+<span class="ln">8</span>        level.append(node.val)
+<span class="ln">9</span>        if node.left:
+<span class="ln">10</span>            q.append(node.left)
+<span class="ln">11</span>        if node.right:
+<span class="ln">12</span>            q.append(node.right)
+<span class="ln">13</span>    levels.append(level)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>队列里的人</th><th>levels</th></tr><tr><td class="s"><b>第 2–3 行</b> 先把根放进队列</td><td class="v m" data-k="队列里的人">['动物']</td><td class="v m" data-k="levels">[]</td></tr><tr><td class="s"><b>第 5–13 行</b> 这一层是动物，走完了</td><td class="v m" data-k="队列里的人">['猫', '鸟']</td><td class="v m" data-k="levels">[['动物']]</td></tr><tr><td class="s"><b>第 5–13 行</b> 这一层是猫、鸟，走完了</td><td class="v m" data-k="队列里的人">['橘猫', '黑猫']</td><td class="v m" data-k="levels">[['动物'], ['猫', '鸟']]</td></tr><tr><td class="s"><b>第 5–13 行</b> 这一层是橘猫、黑猫，走完了</td><td class="v m" data-k="队列里的人">[]</td><td class="v m" data-k="levels">[['动物'], ['猫', '鸟'], ['橘猫', '黑猫']]</td></tr></table>
+<p><code>range(len(q))</code> 在开始的时候就数好“这一层有几个”，所以后来加进去的孩子会留到下一层。<br>和深度优先比一比：那边的顺序是动物、猫、橘猫、黑猫、鸟；这边“鸟”排在“橘猫”前面。</p>
+<h3>什么时候想到它</h3><p>一层一层地看，找最少几步。</p><p>看到这些就想到它：最短、最少几步（minimum steps）、一层一层（level order）、每分钟往旁边传一格。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>时间</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>每个地方进队一次、出队一次。在图上还要加上线的条数</td></tr><tr><td>内存</td><td><b>O(n)</b></td><td>最宽的那一层都要排在队里</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>在图或格子地图上，<b>放进队列的时候</b>就要记“来过了”。等拿出来才记，同一个地方会被放进去很多次。</li><li>想一层一层分开，却忘了先记住这一层有几个，层就混在一起了。</li><li>用普通列表的 <code>pop(0)</code>，会变慢。用 <code>deque</code>。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p101">101. 对称二叉树</a></li><li><a href="leetcode.html#p102">102. 二叉树的层序遍历</a></li><li><a href="leetcode.html#p199">199. 二叉树的右视图</a></li><li><a href="leetcode.html#p200">200. 岛屿数量</a></li><li><a href="leetcode.html#p994">994. 腐烂的橘子</a></li><li><a href="leetcode.html#p207">207. 课程表</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="bst"><h2>二叉搜索树<small lang="en">binary search tree, BST</small></h2>
+<h3>它是什么</h3><p>一棵守规矩的<a href="#binary-tree">二叉树</a>：<b>左边的都比我小，右边的都比我大</b>，每个节点都这样。</p><p>像图书馆的指路牌：每到一个牌子，号码小往左，号码大往右，不用把每本书都看一遍。</p>
+<h3>在 Python 里怎么写</h3><p>和二叉树用的是同一个类 <code>TreeNode</code>，只是数字放的位置有规矩。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right</code></td><td>和普通二叉树一样的节点</td><td class="res"></td></tr><tr><td class="c"><code>root = TreeNode(50, TreeNode(30), TreeNode(70))</code></td><td>30 比 50 小，放左边；70 比 50 大，放右边</td><td class="res">→ (30, 70)</td></tr><tr><td class="c"><code>root.left.val &lt; root.val &lt; root.right.val</code></td><td>检查一下规矩</td><td class="res">→ True</td></tr></table>
+<h3>一步一步看</h3><p>图书馆要找 40 号书。从最上面的指路牌开始。</p><svg class="lc-draw" viewBox="0 0 280 190" style="max-width:280px" role="img" aria-label="50 的左边是 30，右边是 70；30 的左边是 20，右边是 40"><line x1="160" y1="41" x2="90" y2="79"/><line x1="160" y1="41" x2="230" y2="79"/><line x1="90" y1="111" x2="40" y2="149"/><line x1="90" y1="111" x2="140" y2="149"/><rect x="136" y="9" width="48" height="32" rx="10"/><text x="160" y="30">50</text><rect x="66" y="79" width="48" height="32" rx="10"/><text x="90" y="100">30</text><rect x="206" y="79" width="48" height="32" rx="10"/><text x="230" y="100">70</text><rect x="16" y="149" width="48" height="32" rx="10"/><text x="40" y="170">20</text><rect x="116" y="149" width="48" height="32" rx="10"/><text x="140" y="170">40</text></svg>
+<pre class="lc-code"><span class="ln">1</span>left = TreeNode(30, TreeNode(20), TreeNode(40))
+<span class="ln">2</span>root = TreeNode(50, left, TreeNode(70))
+<span class="ln">3</span>want = 40
+<span class="ln">4</span>node = root
+<span class="ln">5</span>seen = []
+<span class="ln">6</span>while node is not None:
+<span class="ln">7</span>    seen.append(node.val)
+<span class="ln">8</span>    if want == node.val:
+<span class="ln">9</span>        break
+<span class="ln">10</span>    elif want &lt; node.val:
+<span class="ln">11</span>        node = node.left
+<span class="ln">12</span>    else:
+<span class="ln">13</span>        node = node.right</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>看过的牌子</th><th>现在在</th></tr><tr><td class="s"><b>第 10–11 行</b> 40 比 50 小，往左</td><td class="v m" data-k="看过的牌子">[50]</td><td class="v m" data-k="现在在">30</td></tr><tr><td class="s"><b>第 13 行</b> 40 比 30 大，往右</td><td class="v m" data-k="看过的牌子">[50, 30]</td><td class="v m" data-k="现在在">40</td></tr><tr><td class="s"><b>第 8–9 行</b> 就是 40，找到了</td><td class="v m" data-k="看过的牌子">[50, 30, 40]</td><td class="v" data-k="现在在">40</td></tr></table>
+<p>按“左、自己、右”（中序）的顺序走一遍，得到 20、30、40、50、70，正好<b>从小到大</b>。很多题就靠这一点。</p>
+<h3>什么时候想到它</h3><p>又要找得快，又要保持大小顺序。</p><p>看到 BST、binary search tree 就是它。先想两件事：左小右大；中序走一遍就是排好序的。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>找一个数</td><td><b><a class="lc-k" href="#big-o">O(树有几层)</a></b></td><td>每层只看一个</td></tr><tr><td>树长得匀称时</td><td><b>O(log n)</b></td><td>每次扔掉一半，和<a href="#binary-search">二分查找</a>一样</td></tr><tr><td>树长成一条线时</td><td><b>O(n)</b></td><td>每次只扔掉一个，和从头找一样慢</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>只比<b>自己和两个孩子</b>是不够的。左边那<b>一整片</b>都要比我小，包括孙子。</li><li>题目常常说不许有相等的数。看清楚是“小于”还是“小于等于”。</li><li>以为二叉搜索树一定很快。要是长成一条线，就和<a class="lc-k" href="#linked-list">链表</a>一样慢。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p108">108. 将有序数组转换为二叉搜索树</a></li><li><a href="leetcode.html#p98">98. 验证二叉搜索树</a></li><li><a href="leetcode.html#p230">230. 二叉搜索树中第 K 小的元素</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="graph"><h2>图<small lang="en">graph</small></h2>
+<h3>它是什么</h3><p>不是图片，是一张<b>关系网</b>：很多点，有些点之间连着线。像朋友关系、地铁线路。</p><p>每个点叫<b>节点</b>（node），每条线叫<b>边</b>（edge）。线没有方向（我们互相认识）叫无向图；线有方向（A 要在 B 前面做）叫有向图。</p><p><a class="lc-k" href="#binary-tree">二叉树</a>也是一种图，只不过它不会绕圈。格子地图也是图：每格是一个点，和上下左右连着。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里常用<a href="#hash-table">哈希表</a>来存：键是一个点，值是它连着的点。这叫<b>邻接表</b>（adjacency list），就是“每个人的好友名单”。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>g = {}</code></td><td>空的关系网</td><td class="res">g = {}</td></tr><tr><td class="c"><code>g["小红"] = ["小明", "小丽"]</code></td><td>小红认识小明和小丽</td><td class="res">g = {'小红': ['小明', '小丽']}</td></tr><tr><td class="c"><code>g["小明"] = ["小红"]</code></td><td>小明也认识小红。没有方向的线，两边都要写</td><td class="res">g = {'小红': ['小明', '小丽'], '小明': ['小红']}</td></tr><tr><td class="c"><code>len(g["小红"])</code></td><td>小红连着几个人</td><td class="res">→ 2</td></tr><tr><td class="c"><code>"小丽" in g["小红"]</code></td><td>小红认识小丽吗？</td><td class="res">→ True</td></tr></table>
+<h3>一步一步看</h3><p>从小红开始，看看通过朋友能认识到哪些人。用 seen 记住来过的人，才不会绕圈。</p><svg class="lc-draw" viewBox="0 0 320 130" style="max-width:320px" role="img" aria-label="小红认识小明和小丽，小明认识小刚"><line x1="80" y1="30" x2="130" y2="30"/><line x1="50" y1="46" x2="50" y2="89"/><line x1="190" y1="30" x2="240" y2="30"/><rect x="20" y="14" width="60" height="32" rx="10"/><text x="50" y="35">小红</text><rect x="130" y="14" width="60" height="32" rx="10"/><text x="160" y="35">小明</text><rect x="20" y="89" width="60" height="32" rx="10"/><text x="50" y="110">小丽</text><rect x="240" y="14" width="60" height="32" rx="10"/><text x="270" y="35">小刚</text></svg>
+<pre class="lc-code"><span class="ln">1</span>g = {"小红": ["小明", "小丽"], "小明": ["小红", "小刚"],
+<span class="ln">2</span>     "小丽": ["小红"], "小刚": ["小明"]}
+<span class="ln">3</span>seen = set()
+<span class="ln">4</span>def visit(who):
+<span class="ln">5</span>    seen.add(who)
+<span class="ln">6</span>    for friend in g[who]:
+<span class="ln">7</span>        if friend not in seen:
+<span class="ln">8</span>            visit(friend)
+<span class="ln">9</span>visit("小红")</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>who</th><th>seen</th></tr><tr><td class="s"><b>第 5 行</b> 到了小红，记下来</td><td class="v m" data-k="who">'小红'</td><td class="v m" data-k="seen">{'小红'}</td></tr><tr><td class="s"><b>第 5 行</b> 到了小明，记下来</td><td class="v m" data-k="who">'小明'</td><td class="v m" data-k="seen">{'小明', '小红'}</td></tr><tr><td class="s"><b>第 5 行</b> 到了小刚，记下来</td><td class="v m" data-k="who">'小刚'</td><td class="v m" data-k="seen">{'小刚', '小明', '小红'}</td></tr><tr><td class="s"><b>第 5 行</b> 到了小丽，记下来</td><td class="v m" data-k="who">'小丽'</td><td class="v m" data-k="seen">{'小丽', '小刚', '小明', '小红'}</td></tr><tr><td class="s"><b>第 9 行</b> 走完了，一共认识到 4 个人</td><td class="v no" data-k="who">（没有）</td><td class="v" data-k="seen">{'小丽', '小刚', '小明', '小红'}</td></tr></table>
+<p>这就是<a href="#dfs">深度优先搜索</a>。小明的名单里也有小红，但小红已经在 seen 里，所以不会再走回去。</p>
+<h3>什么时候想到它</h3><p>表示“谁和谁有关系”。</p><p>看到这些就想到它：格子地图里连成一片的地方、谁要在谁前面做、能不能走到、朋友的朋友。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>从一个点走遍所有能到的</td><td><b><a class="lc-k" href="#big-o">O(点数 + 边数)</a></b></td><td>每个点去一次，每条线看一两次</td></tr><tr><td>存下来</td><td><b>O(点数 + 边数)</b></td><td>每个点一个柜子，每条线写一两次</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>忘了记“来过了”，就会在两个点之间来回走，永远停不下来。</li><li>没有方向的线只写了一边。</li><li>图可能<b>分成好几块</b>，从一个点出发走不到所有地方。要对每个没去过的点都试一次。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p200">200. 岛屿数量</a></li><li><a href="leetcode.html#p994">994. 腐烂的橘子</a></li><li><a href="leetcode.html#p207">207. 课程表</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="topological-sort"><h2>拓扑排序<small lang="en">topological sort</small></h2>
+<h3>它是什么</h3><p>排出一个<b>做事的先后顺序</b>。比如要先买菜才能炒菜，炒好了菜、煮好了饭，才能开饭。</p><p>办法很自然：先做<b>什么都不用等</b>的事；做完一件，等它的事就少等一件；谁不用再等了，就轮到谁。</p><p>它叫“<a class="lc-k" href="#sorting">排序</a>”，但不是按大小排，是按先后排。</p>
+<h3>在 Python 里怎么写</h3><p>用两样东西：一张<a href="#hash-table">哈希表</a>记住每件事“还要等几件”（叫<b>入度</b> in-degree），一个<a href="#queue">队列</a>放“现在就能做的事”。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>wait = {"买菜": 0, "炒菜": 1}</code></td><td>买菜不用等，炒菜要等 1 件</td><td class="res"></td></tr><tr><td class="c"><code>after = {"买菜": ["炒菜"], "炒菜": []}</code></td><td>买完菜，炒菜就可以少等一件</td><td class="res"></td></tr><tr><td class="c"><code>for x in after["买菜"]:
+    wait[x] -= 1</code></td><td>买菜做完了，后面的事都少等一件</td><td class="res">wait = {'买菜': 0, '炒菜': 0}</td></tr><tr><td class="c"><code>wait["炒菜"] == 0</code></td><td>炒菜不用等了，可以做了</td><td class="res">→ True</td></tr></table>
+<h3>一步一步看</h3><p>四件事，箭头的意思是“先做这个，才能做那个”。排出一个能做完的顺序。</p><svg class="lc-draw" viewBox="0 0 320 130" style="max-width:320px" role="img" aria-label="买菜在炒菜前面，炒菜和煮饭都在开饭前面"><line x1="80" y1="30" x2="130" y2="30"/><polygon points="130.0,30.0 121.0,35.0 121.0,25.0"/><line x1="190" y1="30" x2="240" y2="30"/><polygon points="240.0,30.0 231.0,35.0 231.0,25.0"/><line x1="50" y1="89" x2="270" y2="46"/><polygon points="270.0,46.0 262.1,52.6 260.2,42.8"/><rect x="20" y="14" width="60" height="32" rx="10"/><text x="50" y="35">买菜</text><rect x="130" y="14" width="60" height="32" rx="10"/><text x="160" y="35">炒菜</text><rect x="20" y="89" width="60" height="32" rx="10"/><text x="50" y="110">煮饭</text><rect x="240" y="14" width="60" height="32" rx="10"/><text x="270" y="35">开饭</text></svg>
+<pre class="lc-code"><span class="ln">1</span>from collections import deque
+<span class="ln">2</span>after = {"买菜": ["炒菜"], "炒菜": ["开饭"], "煮饭": ["开饭"], "开饭": []}
+<span class="ln">3</span>wait = {"买菜": 0, "炒菜": 1, "煮饭": 0, "开饭": 2}
+<span class="ln">4</span>q = deque(["买菜", "煮饭"])
+<span class="ln">5</span>order = []
+<span class="ln">6</span>while q:
+<span class="ln">7</span>    job = q.popleft()
+<span class="ln">8</span>    order.append(job)
+<span class="ln">9</span>    for x in after[job]:
+<span class="ln">10</span>        wait[x] -= 1
+<span class="ln">11</span>        if wait[x] == 0:
+<span class="ln">12</span>            q.append(x)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>q</th><th>wait</th><th>order</th></tr><tr><td class="s"><b>第 4–5 行</b> 买菜和煮饭不用等，先放进队列</td><td class="v m" data-k="q">deque(['买菜', '煮饭'])</td><td class="v m" data-k="wait">{'买菜': 0, '炒菜': 1, '煮饭': 0, '开饭': 2}</td><td class="v m" data-k="order">[]</td></tr><tr><td class="s"><b>第 7–12 行</b> 买菜做好了</td><td class="v m" data-k="q">deque(['煮饭', '炒菜'])</td><td class="v m" data-k="wait">{'买菜': 0, '炒菜': 0, '煮饭': 0, '开饭': 2}</td><td class="v m" data-k="order">['买菜']</td></tr><tr><td class="s"><b>第 7–12 行</b> 煮饭做好了</td><td class="v m" data-k="q">deque(['炒菜'])</td><td class="v m" data-k="wait">{'买菜': 0, '炒菜': 0, '煮饭': 0, '开饭': 1}</td><td class="v m" data-k="order">['买菜', '煮饭']</td></tr><tr><td class="s"><b>第 7–12 行</b> 炒菜做好了</td><td class="v m" data-k="q">deque(['开饭'])</td><td class="v m" data-k="wait">{'买菜': 0, '炒菜': 0, '煮饭': 0, '开饭': 0}</td><td class="v m" data-k="order">['买菜', '煮饭', '炒菜']</td></tr><tr><td class="s"><b>第 7–12 行</b> 开饭做好了</td><td class="v m" data-k="q">deque([])</td><td class="v" data-k="wait">{'买菜': 0, '炒菜': 0, '煮饭': 0, '开饭': 0}</td><td class="v m" data-k="order">['买菜', '煮饭', '炒菜', '开饭']</td></tr></table>
+<p>开饭要等 2 件，煮饭做好以后还差 1 件，所以要等炒菜也做好，才轮到它。</p>
+<h3>什么时候想到它</h3><p>有“先做 A 才能做 B”的规矩时，排顺序；或者看看规矩有没有自相矛盾。</p><p>看到 prerequisite（先修条件）、depends on（依赖）、order（顺序）就想到它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>时间</td><td><b><a class="lc-k" href="#big-o">O(点数 + 边数)</a></b></td><td>每件事做一次，每个箭头看一次</td></tr><tr><td>内存</td><td><b>O(点数 + 边数)</b></td><td>要记住箭头，还有每件事要等几件</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>箭头方向弄反。先问自己：谁做完了，谁才能做？</li><li>忘了检查有没有绕圈。如果 A 等 B、B 又等 A，两个都永远做不了。最后 <code>len(order)</code> 比事情的总数少，就是有圈。</li><li>能做的顺序可能不止一种，都算对。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p207">207. 课程表</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="trie"><h2>前缀树<small lang="en">trie / prefix tree</small></h2>
+<h3>它是什么</h3><p>像手机打字时的<b>联想</b>：打了 a，它知道后面可以接 n（an）或者 t（at）。</p><p><b>前缀</b>（prefix）就是一个词开头的那几个字母。前缀树把开头一样的单词放在同一条路上，一个字母走一步。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里可以用<a href="#hash-table">哈希表</a>套哈希表来做：每个节点是一张表，键是下一个字母。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>root = {}</code></td><td>空的树，只有开头</td><td class="res">root = {}</td></tr><tr><td class="c"><code>root["h"] = {}</code></td><td>从开头可以走到 h</td><td class="res">root = {'h': {}}</td></tr><tr><td class="c"><code>root["h"]["i"] = {}</code></td><td>从 h 可以走到 i</td><td class="res">root = {'h': {'i': {}}}</td></tr><tr><td class="c"><code>root["h"]["i"]["end"] = True</code></td><td>走到这里正好是一个完整的词 hi，做个记号</td><td class="res">root = {'h': {'i': {'end': True}}}</td></tr><tr><td class="c"><code>"h" in root</code></td><td>有没有 h 开头的词？</td><td class="res">→ True</td></tr></table>
+<h3>一步一步看</h3><p>把 an 和 at 放进去。图里的 ● 就是“到这里是一个完整的词”，代码里写成 end。</p><svg class="lc-draw" viewBox="0 0 260 190" style="max-width:260px" role="img" aria-label="从开头到 a，再分成 n 和 t，两个都是单词的结尾"><line x1="130" y1="41" x2="130" y2="79"/><line x1="130" y1="111" x2="75" y2="149"/><line x1="130" y1="111" x2="185" y2="149"/><rect x="100" y="9" width="60" height="32" rx="10"/><text x="130" y="30">开头</text><rect x="100" y="79" width="60" height="32" rx="10"/><text x="130" y="100">a</text><rect x="45" y="149" width="60" height="32" rx="10"/><text x="75" y="170">n ●</text><rect x="155" y="149" width="60" height="32" rx="10"/><text x="185" y="170">t ●</text></svg>
+<pre class="lc-code"><span class="ln">1</span>root = {}
+<span class="ln">2</span>for word in ["an", "at"]:
+<span class="ln">3</span>    node = root
+<span class="ln">4</span>    for ch in word:
+<span class="ln">5</span>        if ch not in node:
+<span class="ln">6</span>            node[ch] = {}
+<span class="ln">7</span>        else:
+<span class="ln">8</span>            pass
+<span class="ln">9</span>        node = node[ch]
+<span class="ln">10</span>    node["end"] = True</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>word</th><th>ch</th><th>root</th></tr><tr><td class="s"><b>第 6 行</b> 没有 a 这条路，开一条</td><td class="v m" data-k="word">'an'</td><td class="v m" data-k="ch">'a'</td><td class="v m" data-k="root">{'a': {}}</td></tr><tr><td class="s"><b>第 6 行</b> 没有 n 这条路，开一条</td><td class="v" data-k="word">'an'</td><td class="v m" data-k="ch">'n'</td><td class="v m" data-k="root">{'a': {'n': {}}}</td></tr><tr><td class="s"><b>第 10 行</b> an 放好了，在这里做记号</td><td class="v" data-k="word">'an'</td><td class="v" data-k="ch">'n'</td><td class="v m" data-k="root">{'a': {'n': {'end': True}}}</td></tr><tr><td class="s"><b>第 8 行</b> a 这条路已经有了，直接走</td><td class="v m" data-k="word">'at'</td><td class="v m" data-k="ch">'a'</td><td class="v" data-k="root">{'a': {'n': {'end': True}}}</td></tr><tr><td class="s"><b>第 6 行</b> 没有 t 这条路，开一条</td><td class="v" data-k="word">'at'</td><td class="v m" data-k="ch">'t'</td><td class="v m" data-k="root">{'a': {'n': {'end': True}, 't': {}}}</td></tr><tr><td class="s"><b>第 10 行</b> at 放好了，在这里做记号</td><td class="v" data-k="word">'at'</td><td class="v" data-k="ch">'t'</td><td class="v m" data-k="root">{'a': {'n': {'end': True}, 't': {'end': True}}}</td></tr></table>
+<p>an 和 at 用的是同一个 a。单词越多，开头一样的越多，省得越多。</p>
+<h3>什么时候想到它</h3><p>存很多单词，很快回答“有没有这个词”“有没有这样开头的词”。</p><p>看到 prefix（前缀）、starts with（以……开头）、autocomplete（自动补全）就想到它。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>放一个词</td><td><b><a class="lc-k" href="#big-o">O(词的长度)</a></b></td><td>一个字母走一步</td></tr><tr><td>找一个词、找一个开头</td><td><b>O(词的长度)</b></td><td>和里面存了多少个词没关系</td></tr><tr><td>内存</td><td><b>O(所有字母的个数)</b></td><td>最坏的情况，每个字母都要开一条新路</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>忘了做“这里是一个完整的词”的记号。只放了 an，找 a 就会以为 a 也是一个词。</li><li>找<b>词</b>和找<b>开头</b>，差别就在最后一步：找词要看记号，找开头只要路走得通。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p208">208. 实现 Trie (前缀树)</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<h2 class="lc-group"><span class="en">Ways of thinking</span><span class="zh">思想</span></h2>
+<section class="lc-con" id="greedy"><h2>贪心<small lang="en">greedy</small></h2>
+<h3>它是什么</h3><p><b>每一步都拿眼前最好的</b>，拿了就不后悔，也不回头看。</p><p>像吃自助餐：每次都拿现在最想吃的。有时候这样真的最好，有时候不是。所以用它之前，要先想清楚为什么不会吃亏。</p>
+<h3>在 Python 里怎么写</h3><p>没有专门的写法，经常是“先<a href="#sorting">排序</a>，再走一遍”，或者只走一遍。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>coins = [10, 5, 1]</code></td><td>三种硬币，从大到小</td><td class="res"></td></tr><tr><td class="c"><code>left = 18</code></td><td>要付 18 元</td><td class="res"></td></tr><tr><td class="c"><code>used = []
+for c in coins:
+    while left &gt;= c:
+        left -= c
+        used.append(c)</code></td><td>每次都拿能拿的最大的那个</td><td class="res">used = [10, 5, 1, 1, 1]</td></tr><tr><td class="c"><code>len(used)</code></td><td>用了几个硬币</td><td class="res">→ 5</td></tr></table>
+<h3>一步一步看</h3><p>晚上有四个节目，同一时间只能看一个。想看<b>最多个</b>节目，怎么选？每次选<b>最早结束</b>的，因为它给后面留的时间最多。列表已经按结束时间排好了。</p>
+<pre class="lc-code"><span class="ln">1</span>shows = [("动画", 1, 3), ("新闻", 4, 5), ("电影", 2, 6), ("音乐", 5, 8)]
+<span class="ln">2</span>free = 0
+<span class="ln">3</span>picked = []
+<span class="ln">4</span>for name, start, end in shows:
+<span class="ln">5</span>    if start &gt;= free:
+<span class="ln">6</span>        picked.append(name)
+<span class="ln">7</span>        free = end
+<span class="ln">8</span>    else:
+<span class="ln">9</span>        pass</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>free</th><th>picked</th></tr><tr><td class="s"><b>第 5–7 行</b> 动画 1 点开始，这时有空，看！到 3 点结束</td><td class="v m" data-k="free">3</td><td class="v m" data-k="picked">['动画']</td></tr><tr><td class="s"><b>第 5–7 行</b> 新闻 4 点开始，这时有空，看！到 5 点结束</td><td class="v m" data-k="free">5</td><td class="v m" data-k="picked">['动画', '新闻']</td></tr><tr><td class="s"><b>第 9 行</b> 电影 2 点就开始了，可我要到 5 点才有空，不看</td><td class="v" data-k="free">5</td><td class="v" data-k="picked">['动画', '新闻']</td></tr><tr><td class="s"><b>第 5–7 行</b> 音乐 5 点开始，这时有空，看！到 8 点结束</td><td class="v m" data-k="free">8</td><td class="v m" data-k="picked">['动画', '新闻', '音乐']</td></tr></table>
+<p><code>free</code> 是“我几点以后有空”。</p>
+<h3>什么时候想到它</h3><p>能证明（或者想得通）“现在拿最好的，以后也不会吃亏”的题。</p><p>看到这些可以试试它：最多几个、最少几个、能不能到最后。试的时候先自己找反例。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>走一遍</td><td><b><a class="lc-k" href="#big-o">O(n)</a></b></td><td>每样东西只决定一次</td></tr><tr><td>要先排序的话</td><td><b>O(n log n)</b></td><td>排序比走一遍慢，所以看排序的</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>看着对，其实不对。硬币是 4、3、1，要付 6 元：每次拿最大的，是 4 + 1 + 1，三个；其实 3 + 3 只要两个。这种要用<a href="#dynamic-programming">动态规划</a>。</li><li>按错了东西排。上面的例子要是按“开始时间”选，先来一个从早播到晚的，就全被它占了。</li><li>写之前先举几个小例子，手算一遍，看看有没有反例。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p121">121. 买卖股票的最佳时机</a></li><li><a href="leetcode.html#p55">55. 跳跃游戏</a></li><li><a href="leetcode.html#p45">45. 跳跃游戏 II</a></li><li><a href="leetcode.html#p763">763. 划分字母区间</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="dynamic-programming"><h2>动态规划<small lang="en">dynamic programming, DP</small></h2>
+<h3>它是什么</h3><p><b>把算过的小答案写在纸上，后面直接拿来用</b>。</p><p>比如算这个月一共花了多少钱。到昨天为止的总数已经写在本子上了，今天只要在它上面加一笔，不用从 1 号重新加起。动态规划就是这样，一格一格往后写。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里用一个列表或者<a href="#hash-table">哈希表</a>当那张纸，名字常叫 <code>dp</code>。写之前先回答三个问题：<b>每一格是什么意思？一格怎么从前面的格子算出来？最开始的格子是多少？</b>第二个问题的答案叫<b>转移</b>（transition）。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>dp = [1, 1]</code></td><td>最开始的两格，先写好</td><td class="res">dp = [1, 1]</td></tr><tr><td class="c"><code>dp.append(dp[-1] + dp[-2])</code></td><td>新的一格 = 前面两格加起来</td><td class="res">dp = [1, 1, 2]</td></tr><tr><td class="c"><code>dp.append(dp[-1] + dp[-2])</code></td><td>再来一格。前面的都不用重新算</td><td class="res">dp = [1, 1, 2, 3]</td></tr><tr><td class="c"><code>dp[-1]</code></td><td>要的答案，常常就是最后一格</td><td class="res">→ 3</td></tr></table>
+<h3>一步一步看</h3><p>从家去海边，可以坐不同的车，每一段车票价钱不一样。最少要花多少钱？<code>cost</code> 写的是：要到这一站，可以从哪几站来，各要多少钱。</p><svg class="lc-draw" viewBox="0 0 400 130" style="max-width:400px" role="img" aria-label="家到书店，家到公园，书店到公园，书店到海边，公园到海边"><line x1="45" y1="46" x2="150" y2="84"/><polygon points="150.0,84.0 139.8,85.6 143.2,76.2"/><line x1="75" y1="30" x2="225" y2="30"/><polygon points="225.0,30.0 216.0,35.0 216.0,25.0"/><line x1="150" y1="84" x2="255" y2="46"/><polygon points="255.0,46.0 248.2,53.8 244.8,44.4"/><line x1="180" y1="100" x2="325" y2="100"/><polygon points="325.0,100.0 316.0,105.0 316.0,95.0"/><line x1="255" y1="46" x2="355" y2="84"/><polygon points="355.0,84.0 344.8,85.5 348.4,76.1"/><rect x="15" y="14" width="60" height="32" rx="10"/><text x="45" y="35">家</text><rect x="120" y="84" width="60" height="32" rx="10"/><text x="150" y="105">书店</text><rect x="225" y="14" width="60" height="32" rx="10"/><text x="255" y="35">公园</text><rect x="325" y="84" width="60" height="32" rx="10"/><text x="355" y="105">海边</text></svg>
+<pre class="lc-code"><span class="ln">1</span>cost = {"书店": {"家": 2},
+<span class="ln">2</span>        "公园": {"家": 5, "书店": 1},
+<span class="ln">3</span>        "海边": {"书店": 6, "公园": 2}}
+<span class="ln">4</span>dp = {"家": 0}
+<span class="ln">5</span>for place in cost:
+<span class="ln">6</span>    best = float("inf")
+<span class="ln">7</span>    for prev in cost[place]:
+<span class="ln">8</span>        best = min(best, dp[prev] + cost[place][prev])
+<span class="ln">9</span>    dp[place] = best</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>place</th><th>dp</th></tr><tr><td class="s"><b>第 4 行</b> 已经在家了，不用钱</td><td class="v no" data-k="place">（没有）</td><td class="v m" data-k="dp">{'家': 0}</td></tr><tr><td class="s"><b>第 6–9 行</b> 到书店，从家来，最少花 2</td><td class="v m" data-k="place">'书店'</td><td class="v m" data-k="dp">{'家': 0, '书店': 2}</td></tr><tr><td class="s"><b>第 6–9 行</b> 到公园，从家、书店来，最少花 3</td><td class="v m" data-k="place">'公园'</td><td class="v m" data-k="dp">{'家': 0, '书店': 2, '公园': 3}</td></tr><tr><td class="s"><b>第 6–9 行</b> 到海边，从书店、公园来，最少花 5</td><td class="v m" data-k="place">'海边'</td><td class="v m" data-k="dp">{'家': 0, '书店': 2, '公园': 3, '海边': 5}</td></tr></table>
+<p><code>dp["公园"]</code> 的意思是“从家到公园最少花多少”。算海边的时候，不用管公园的 3 元是怎么来的，直接用。<code>float("inf")</code> 是无穷大，比什么价钱都大。</p>
+<h3>什么时候想到它</h3><p>大问题的答案可以由小问题的答案拼出来，而且<b>同一个小问题会用到很多次</b>。</p><p>看到这些就想到它：一共有几种办法、最少要几个、最多能拿多少、能不能刚好凑成。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>时间</td><td><b><a class="lc-k" href="#big-o">O(格子数 × 每格要看几个)</a></b></td><td>每格只算一次</td></tr><tr><td>内存</td><td><b>O(格子数)</b></td><td>要把纸上的答案都留着。有时只用到前面一两格，就可以只留那一两格</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>没想清楚 <code>dp[i]</code> 是什么意思就开始写。先用一句中文把它写下来。</li><li>最开始的格子写错，后面就全错。</li><li>算的顺序不对：用到的格子要先算好。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p53">53. 最大子数组和</a></li><li><a href="leetcode.html#p70">70. 爬楼梯</a></li><li><a href="leetcode.html#p118">118. 杨辉三角</a></li><li><a href="leetcode.html#p198">198. 打家劫舍</a></li><li><a href="leetcode.html#p279">279. 完全平方数</a></li><li><a href="leetcode.html#p322">322. 零钱兑换</a></li><li><a href="leetcode.html#p139">139. 单词拆分</a></li><li><a href="leetcode.html#p300">300. 最长递增子序列</a></li><li><a href="leetcode.html#p152">152. 乘积最大子数组</a></li><li><a href="leetcode.html#p416">416. 分割等和子集</a></li><li><a href="leetcode.html#p32">32. 最长有效括号</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="dp-2d"><h2>二维动态规划<small lang="en">2D dynamic programming</small></h2>
+<h3>它是什么</h3><p>还是<a href="#dynamic-programming">动态规划</a>，只是那张纸从<b>一排格子</b>变成了<b>一张表格</b>。</p><p>什么时候要用表格？一个数说不清楚“我现在在哪儿”的时候。比如在地图上，要说第几行、第几列；比较两个单词，要说第一个看到第几个字母、第二个看到第几个字母。</p>
+<h3>在 Python 里怎么写</h3><p>Python 里用<a href="#matrix">列表套列表</a>，写成 <code>dp[i][j]</code>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>dp = [[0] * 3 for _ in range(2)]</code></td><td>建一张 2 行 3 列的表，先全写 0</td><td class="res">dp = [[0, 0, 0], [0, 0, 0]]</td></tr><tr><td class="c"><code>dp[0][0] = 1</code></td><td>第一格先写好</td><td class="res">dp = [[1, 0, 0], [0, 0, 0]]</td></tr><tr><td class="c"><code>dp[0][1] = dp[0][0] + 2</code></td><td>用左边那格算出这一格</td><td class="res">dp = [[1, 3, 0], [0, 0, 0]]</td></tr><tr><td class="c"><code>dp[1][0] = dp[0][0] + 3</code></td><td>用上面那格算出这一格</td><td class="res">dp = [[1, 3, 0], [4, 0, 0]]</td></tr></table>
+<h3>一步一步看</h3><p>每个格子里有几颗糖。从左上角走到右下角，只能往右或者往下，最多能捡几颗？</p><table class="lc-grid"><tr><td>1 颗</td><td>2 颗</td><td>0 颗</td></tr><tr><td>3 颗</td><td>1 颗</td><td>4 颗</td></tr></table>
+<pre class="lc-code"><span class="ln">1</span>candy = [[1, 2, 0], [3, 1, 4]]
+<span class="ln">2</span>dp = [[0] * 3 for _ in range(2)]
+<span class="ln">3</span>for r in range(2):
+<span class="ln">4</span>    for c in range(3):
+<span class="ln">5</span>        up = dp[r - 1][c] if r &gt; 0 else 0
+<span class="ln">6</span>        left = dp[r][c - 1] if c &gt; 0 else 0
+<span class="ln">7</span>        dp[r][c] = max(up, left) + candy[r][c]</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>dp</th></tr><tr><td class="s"><b>第 5–7 行</b> 第 0 行第 0 列：上面 0，左边 0，挑大的，再加这格的 1 颗</td><td class="v m" data-k="dp">[[1, 0, 0], [0, 0, 0]]</td></tr><tr><td class="s"><b>第 5–7 行</b> 第 0 行第 1 列：上面 0，左边 1，挑大的，再加这格的 2 颗</td><td class="v m" data-k="dp">[[1, 3, 0], [0, 0, 0]]</td></tr><tr><td class="s"><b>第 5–7 行</b> 第 0 行第 2 列：上面 0，左边 3，挑大的，再加这格的 0 颗</td><td class="v m" data-k="dp">[[1, 3, 3], [0, 0, 0]]</td></tr><tr><td class="s"><b>第 5–7 行</b> 第 1 行第 0 列：上面 1，左边 0，挑大的，再加这格的 3 颗</td><td class="v m" data-k="dp">[[1, 3, 3], [4, 0, 0]]</td></tr><tr><td class="s"><b>第 5–7 行</b> 第 1 行第 1 列：上面 3，左边 4，挑大的，再加这格的 1 颗</td><td class="v m" data-k="dp">[[1, 3, 3], [4, 5, 0]]</td></tr><tr><td class="s"><b>第 5–7 行</b> 第 1 行第 2 列：上面 3，左边 5，挑大的，再加这格的 4 颗</td><td class="v m" data-k="dp">[[1, 3, 3], [4, 5, 9]]</td></tr></table>
+<p><code>dp[r][c]</code> 的意思是“走到这一格，最多捡了几颗”。最右下角的 9 就是答案：1 + 3 + 1 + 4。<br><code>A if 条件 else B</code> 是一行写完的 if：条件对就用 A，不对就用 B。</p>
+<h3>什么时候想到它</h3><p>在格子地图上走，或者比较两个<a class="lc-k" href="#string">字符串</a>。</p><p>看到这些就想到它：只能往右或往下走、两个字符串有多像、把一个词改成另一个词最少几步。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>时间</td><td><b><a class="lc-k" href="#big-o">O(行数 × 列数)</a></b></td><td>每格算一次，每次只看旁边几格</td></tr><tr><td>内存</td><td><b>O(行数 × 列数)</b></td><td>整张表。很多时候只用到上一行，可以只留一行</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>第一行和第一列没有“上面”或“左边”，要单独想。常见的办法是表格多做一行、一列，当作空的。</li><li>比较两个字符串时，多做的那一行会让 <code>dp[i][j]</code> 对应的是第 i − 1 个字符，容易差一格。</li><li>用 <code>[[0] * 3] * 2</code> 建表，两行会变成同一行。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p62">62. 不同路径</a></li><li><a href="leetcode.html#p64">64. 最小路径和</a></li><li><a href="leetcode.html#p5">5. 最长回文子串</a></li><li><a href="leetcode.html#p1143">1143. 最长公共子序列</a></li><li><a href="leetcode.html#p72">72. 编辑距离</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+<section class="lc-con" id="backtracking"><h2>回溯<small lang="en">backtracking</small></h2>
+<h3>它是什么</h3><p><b>试衣服</b>：穿上这件上衣，配每一条裤子看看；试完了，<b>脱下来</b>，再换下一件上衣。</p><p>就是“选一个，往下试，再把它拿掉，换一个试”，一直到所有搭配都试过。那个“拿掉”就叫回溯。</p>
+<h3>在 Python 里怎么写</h3><p>用<a href="#recursion">递归</a>（函数自己叫自己）写，加一个列表 <code>path</code> 记住“现在选了什么”。固定的三步：<b>选、往下走、拿掉</b>。</p>
+<table class="lc-py"><tr><th>代码</th><th>这行干了什么</th><th>结果</th></tr><tr><td class="c"><code>path = []</code></td><td>现在什么都没选</td><td class="res">path = []</td></tr><tr><td class="c"><code>path.append("上衣")</code></td><td>选</td><td class="res">path = ['上衣']</td></tr><tr><td class="c"><code>copy = path[:]</code></td><td>抄一份存起来，以后 path 再变，它也不变</td><td class="res">copy = ['上衣']</td></tr><tr><td class="c"><code>path.pop()</code></td><td>拿掉，回到选之前的样子</td><td class="res">path = []</td></tr><tr><td class="c"><code>copy</code></td><td>抄的那份还在</td><td class="res">→ ['上衣']</td></tr></table>
+<h3>一步一步看</h3><p>早餐：主食只有包子，饮料可以选豆浆或牛奶。把所有搭配都写出来。</p>
+<pre class="lc-code"><span class="ln">1</span>menu = [["包子"], ["豆浆", "牛奶"]]
+<span class="ln">2</span>path = []
+<span class="ln">3</span>ans = []
+<span class="ln">4</span>def choose(i):
+<span class="ln">5</span>    if i == len(menu):
+<span class="ln">6</span>        ans.append(path[:])
+<span class="ln">7</span>        return
+<span class="ln">8</span>    for food in menu[i]:
+<span class="ln">9</span>        path.append(food)
+<span class="ln">10</span>        choose(i + 1)
+<span class="ln">11</span>        path.pop()
+<span class="ln">12</span>choose(0)</pre>
+<table class="lc-run"><tr><th>跑完哪一行</th><th>path</th><th>ans</th></tr><tr><td class="s"><b>第 9 行</b> 选包子</td><td class="v m" data-k="path">['包子']</td><td class="v m" data-k="ans">[]</td></tr><tr><td class="s"><b>第 9 行</b> 选豆浆</td><td class="v m" data-k="path">['包子', '豆浆']</td><td class="v" data-k="ans">[]</td></tr><tr><td class="s"><b>第 6 行</b> 都选好了，抄一份放进答案</td><td class="v" data-k="path">['包子', '豆浆']</td><td class="v m" data-k="ans">[['包子', '豆浆']]</td></tr><tr><td class="s"><b>第 11 行</b> 拿掉豆浆</td><td class="v m" data-k="path">['包子']</td><td class="v" data-k="ans">[['包子', '豆浆']]</td></tr><tr><td class="s"><b>第 9 行</b> 选牛奶</td><td class="v m" data-k="path">['包子', '牛奶']</td><td class="v" data-k="ans">[['包子', '豆浆']]</td></tr><tr><td class="s"><b>第 6 行</b> 都选好了，抄一份放进答案</td><td class="v" data-k="path">['包子', '牛奶']</td><td class="v m" data-k="ans">[['包子', '豆浆'], ['包子', '牛奶']]</td></tr><tr><td class="s"><b>第 11 行</b> 拿掉牛奶</td><td class="v m" data-k="path">['包子']</td><td class="v" data-k="ans">[['包子', '豆浆'], ['包子', '牛奶']]</td></tr><tr><td class="s"><b>第 11 行</b> 拿掉包子</td><td class="v m" data-k="path">[]</td><td class="v" data-k="ans">[['包子', '豆浆'], ['包子', '牛奶']]</td></tr></table>
+<p><code>i</code> 是“现在在选第几样”。看 path 这一列：一会儿变长，一会儿变短，最后又是空的。这就是回溯。</p>
+<h3>什么时候想到它</h3><p>要把<b>所有</b>可能都列出来。</p><p>看到这些就想到它：所有的组合（combinations）、所有的排列（permutations，先后顺序不同也算不同）、所有的办法、数据很小（比如 n 不超过 20）。只问“有几种”，不用列出来的，常常用<a class="lc-k" href="#dynamic-programming">动态规划</a>更快。</p>
+<h3>快还是慢</h3><table class="lc-cost"><tr><th>做什么</th><th>多快</th><th>为什么</th></tr><tr><td>每样东西“要”或“不要”</td><td><b><a class="lc-k" href="#big-o">O(n × 2ⁿ)</a></b></td><td>2ⁿ 种选法，每种抄一份要 n 步</td></tr><tr><td>排出所有先后顺序</td><td><b>O(n × n!)</b></td><td>n! 就是 n × (n−1) × …… × 1，长得非常快</td></tr><tr><td>内存（不算答案）</td><td><b>O(n)</b></td><td>path 最多 n 个，也最多叫 n 层</td></tr></table>
+<h3>新手常犯的错</h3><ul><li>忘了 <code>path.pop()</code>，前面选的会一直留着，后面全乱了。</li><li>写成 <code>ans.append(path)</code>，没有抄一份。最后答案里全是空的，因为放进去的都是同一个 path。要写 <code>path[:]</code>。</li><li>明明走不通了还继续试，会很慢。早一点发现就早一点停，这叫<b>剪枝</b>（pruning）。</li></ul>
+<h3>热题 100 里哪些题用到它</h3><ul class="lc-use"><li><a href="leetcode.html#p46">46. 全排列</a></li><li><a href="leetcode.html#p78">78. 子集</a></li><li><a href="leetcode.html#p17">17. 电话号码的字母组合</a></li><li><a href="leetcode.html#p39">39. 组合总和</a></li><li><a href="leetcode.html#p22">22. 括号生成</a></li><li><a href="leetcode.html#p79">79. 单词搜索</a></li><li><a href="leetcode.html#p131">131. 分割回文串</a></li><li><a href="leetcode.html#p51">51. N 皇后</a></li></ul>
+<p class="lc-up"><a href="#top">↑ 回到目录</a></p></section>
+</main>
+<footer class="footer slim"><div class="wrap"><div class="social light">
+<a href="https://scholar.google.com/citations?user=Rb_cmcgAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3z"/></svg>Google Scholar</a>
+<a href="https://github.com/LuyuNiu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/niu-luyu-379399288" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+<a href="mailto:xiaohuanxiongcat@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9z"/></svg>Email</a></div><small>© 2026 Luyu Niu</small></div></footer>
+</body></html>

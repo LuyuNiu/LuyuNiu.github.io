@@ -42,10 +42,11 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
 <p class="lc-small"><a href="../leetcode-words.html">所有题的常见英文 →</a></p>
 </section>
 <section class="lc-sec" id="know"><h2><span class="en">Ideas used</span><span class="zh">知识点</span></h2>
-<div class="lc-know"><div><h3>双指针（two pointers）</h3><p>这里的<b>指针</b>（pointer）就是一个存下标的变量，像用手指指着列表的某一格。双指针就是用两根手指。</p><p>常见的两种走法：一头一个，往中间走（对撞指针）；或者两个都从左边出发，一快一慢（快慢指针）。</p><p>好处：本来要把每两个数都配对一遍，现在每根手指只往一个方向走，走一遍就够了。</p></div><div><h3>一边走一边记最大值（running maximum）</h3><p>用一个变量记住“到现在为止最大的是多少”，每看一个新数就写 <code>best = max(best, 新数)</code>。</p><p>这样不用回头再找，走一遍就知道最大值。</p></div></div>
+<div class="lc-know"><div><h3><a href="../leetcode-concepts.html#two-pointers">双指针（two pointers）<span class="go">从零学 →</span></a></h3><p>这里的<b>指针</b>（pointer）就是一个存下标的变量，像用手指指着列表的某一格。双指针就是用两根手指。</p><p>常见的两种走法：一头一个，往中间走（对撞指针）；或者两个都从左边出发，一快一慢（快慢指针）。</p><p>好处：本来要把每两个数都配对一遍，现在每根手指只往一个方向走，走一遍就够了。</p></div><div><h3><a href="../leetcode-concepts.html#running-max">一边走一边记最大值（running maximum）<span class="go">从零学 →</span></a></h3><p>用一个变量记住“到现在为止最大的是多少”，每看一个新数就写 <code>best = max(best, 新数)</code>。</p><p>这样不用回头再找，走一遍就知道最大值。</p></div></div>
+<p class="lc-small"><a href="../leetcode-concepts.html">所有基础知识点 →</a></p>
 </section>
 <section class="lc-sec" id="idea"><h2><span class="en">How to think about it</span><span class="zh">思路</span></h2>
-<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：每两条线都配一次，算出水量，留下最大的。</p><p>为什么慢：10 万条线，两两配对大约 50 亿次。这是 O(n²)。</p></div><div><h3>再想怎么变快</h3><p>水量由两样决定：宽，和矮的那条的高。先让宽最大：两头各放一个指针。</p><p>接下来往中间挪，宽一定变小。要想水变多，<b>只能指望高变高</b>。</p><p>高是矮的那条说了算。挪高的那条，矮的还在，高不会变高，宽又小了，肯定更亏。所以只挪<b>矮的那条</b>，才有机会变好。</p><p>每次扔掉的矮线，和它配的最宽的那个已经算过了，剩下的只会更少，所以不会漏掉答案。</p></div></div>
+<div class="lc-idea"><div><h3>先想最笨的办法（brute force，暴力解法）</h3><p>最直接的想法：每两条线都配一次，算出水量，留下最大的。</p><p>为什么慢：10 万条线，两两配对大约 50 亿次。这是 <a class="lc-k" href="../leetcode-concepts.html#big-o">O(n²)</a>。</p></div><div><h3>再想怎么变快</h3><p>水量由两样决定：宽，和矮的那条的高。先让宽最大：两头各放一个<a class="lc-k" href="../leetcode-concepts.html#two-pointers">指针</a>。</p><p>接下来往中间挪，宽一定变小。要想水变多，<b>只能指望高变高</b>。</p><p>高是矮的那条说了算。挪高的那条，矮的还在，高不会变高，宽又小了，肯定更亏。所以只挪<b>矮的那条</b>，才有机会变好。</p><p>每次扔掉的矮线，和它配的最宽的那个已经算过了，剩下的只会更少，所以不会漏掉答案。</p></div></div>
 </section>
 <section class="lc-sec" id="trace"><h2><span class="en">Step by step</span><span class="zh">一步一步走</span></h2>
 <p class="nt-sub">例子：height = [3, 1, 6, 4, 5, 2]。点代码里带虚线的一行，或者点步骤，看这一步跑完以后每个变量变成了什么。同一行会跑很多次，再点一下就到它下一次跑的那一步。也可以按键盘的左右箭头。</p>
@@ -91,7 +92,7 @@ s(l);document.addEventListener('click',function(e){if(e.target.closest('.lang-bt
         return best</pre>
 </section>
 <section class="lc-sec" id="cost"><h2><span class="en">Time and memory</span><span class="zh">复杂度</span></h2>
-<p><b>时间 O(n)</b>：每一步都有一个指针往中间走一格，走 n − 1 步就碰头了。</p><p><b>空间 O(1)</b>：只用了几个变量。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p></details>
+<p><b>时间 O(n)</b>：每一步都有一个指针往中间走一格，走 n − 1 步就碰头了。</p><p><b>空间 O(1)</b>：只用了几个变量。</p><details class="lc-big"><summary>O(n) 这种写法是什么意思？</summary><p>说的是：数据变多时，要做的事会多多少。<b>n</b> 是数据有多少个。</p><p><b>O(1)</b>：不管 n 多大，活儿一样多。<b>O(n)</b>：n 变 10 倍，活儿也变 10 倍。<b>O(n²)</b>：n 变 10 倍，活儿变 100 倍，这就慢了。<b>O(n log n)</b>：比 O(n) 慢一点点，排序就是这个速度。</p><p><b>空间复杂度</b>（space complexity）用同样的写法，说的是要多用多少内存。</p><p><a href="../leetcode-concepts.html#big-o">从零学大 O →</a></p></details>
 </section>
 <section class="lc-sec" id="traps"><h2><span class="en">Easy mistakes</span><span class="zh">容易错的地方</span></h2>
 <ul><li>高要取 <code>min</code>，不是 <code>max</code>：水会从矮的那边漫出去。</li><li>宽是 <code>right - left</code>，不用加 1。数的是两条线之间的距离，不是有几条线。</li><li>先算水，再挪指针。顺序反了会漏掉一对。</li><li>别和接雨水（42 题）弄混：这道只选两条线，中间的线当作不存在。</li></ul>
