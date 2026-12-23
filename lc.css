@@ -1,0 +1,95 @@
+/* LeetCode Hot 100 pages (loaded after notes.css; colors come from style.css) */
+.lc-top{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.lc-bar{height:12px;border-radius:999px;background:var(--soft);border:1px solid var(--cell-line);overflow:hidden}
+.lc-bar i{display:block;height:100%;width:0;background:var(--fill);transition:width .3s}
+.lc-sum{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px;color:var(--muted)}
+.lc-sum b{color:var(--ink);font-size:20px}
+.lc-warn{color:var(--wip);background:var(--wip-bg);border-radius:12px;padding:10px 16px;margin-top:14px}
+.lc-due,.lc-save{margin-top:28px}
+.lc-links{margin-top:16px;font-weight:600}
+.lc-links a,.lc-save a{text-decoration:underline;text-underline-offset:3px}
+.lc-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lc-act button,.lc-ctl button,#ask button{border-radius:999px;padding:6px 14px}
+#ask button{margin:10px 8px 0 0}
+.lc-cat{margin-top:30px}
+.lc-cat h2 small{font:500 14px Inter,"Noto Sans SC",sans-serif;color:var(--muted);margin-left:8px}
+.lc-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-top:8px;scroll-margin-top:84px}
+.lc-row.due{border-color:var(--accent2)}
+.lc-row:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.lc-no{color:var(--accent);font-weight:600;font-size:14px}
+.lc-ttl b{font-weight:600}
+.lc-ttl .sub{color:var(--muted);font-size:14px;margin-left:6px}
+.lc-meta{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:14px;color:var(--muted);margin-top:2px}
+.lc-meta a{text-decoration:underline;text-underline-offset:3px}
+.lc-meta a.has{font-weight:600}
+.lc-d{font-size:12px;font-weight:600;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.lc-d.E{background:var(--ok-bg);color:var(--ok)}
+.lc-d.M{background:var(--wip-bg);color:var(--wip)}
+.lc-d.H{background:var(--rose);color:var(--accent2)}
+html:not([data-theme=dark]) .lc-d.H{color:#97405f}
+html:not([data-theme=dark]) .lc-d.M{color:#855510}
+.lc-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.lc-ctl button{font:500 13px Inter,"Noto Sans SC",sans-serif;padding:5px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.lc-ctl button:hover:not(:disabled){border-color:var(--accent)}
+.lc-ctl button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.nt .lc-ctl button.on,.lc-ctl button.on{background:var(--fill);border-color:var(--fill);color:#fff}
+.lc-ctl button:disabled{opacity:.45;cursor:default}
+.lc-ctl .st{flex:1 1 100%;text-align:right;font-size:13px;color:var(--muted)}
+.lc-hero-ctl{margin-top:18px;font-family:Inter,"Noto Sans SC",sans-serif}
+.lc-hero-ctl .lc-ctl button{font-size:14px;padding:7px 16px}
+.lc-hero-ctl .lc-ctl{justify-content:flex-start}
+.lc-hero-ctl .lc-ctl .st{text-align:left}
+@media(max-width:820px){.lc-row{grid-template-columns:44px minmax(0,1fr);padding:12px 14px}.lc-row>.lc-ctl{grid-column:1/-1;justify-content:flex-start}.lc-row .lc-ctl .st{text-align:left}}
+
+/* one write-up */
+.lc-toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:22px}
+.lc-sec{margin-bottom:44px;scroll-margin-top:84px}
+.lc-sec>h2{margin-bottom:12px}
+.lc-sec h3{font-size:16px;margin:20px 0 6px}
+.lc-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 24px 22px}
+.lc-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px;padding:9px 0;border-top:1px solid var(--line)}
+.lc-pair>*{min-width:0}
+.lc-box>.lc-pair:first-child,.lc-box>h3+.lc-pair{border-top:0}
+.lc-pair .z{color:var(--body)}
+.lc-ex{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.lc-ex .lc-pair{border-top:0;padding:4px 0 8px}
+.lc-ex .io{font:14px/1.7 Consolas,Menlo,"Noto Sans SC",monospace;background:var(--soft);border-radius:10px;padding:8px 14px;overflow-wrap:anywhere;margin:4px 0}
+.lc-rule{font:600 14px/1.6 Consolas,Menlo,"Noto Sans SC",monospace;grid-column:1/-1}
+.nt .lc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lc-btns .btn{padding:9px 16px;font-size:14px}
+.lc-small{color:var(--muted);font-size:14px;margin-top:8px}
+.lc-sec code,.lc-box code{font:14px Consolas,Menlo,"Noto Sans SC",monospace;background:var(--soft);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.lc-sec .note code{background:var(--note-code)}
+.lc-sec p{margin:8px 0}
+.lc-sec ul{padding-left:22px}
+.lc-sec li{margin:8px 0}
+.lc-sec li::marker{color:var(--accent2)}
+.lc-know{display:grid;gap:12px}
+.lc-know>div,.lc-idea>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px}
+.lc-know h3,.lc-idea h3{margin:0 0 4px}
+.lc-idea{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.lc-idea>*{min-width:0}
+.nt .lc-words{width:100%;font-family:Inter,"Noto Sans SC",sans-serif;background:var(--card)}
+.nt .lc-words th{text-align:left}
+.nt .lc-words td{text-align:left;white-space:normal;background:none;font-family:inherit;vertical-align:top;padding:8px 12px}
+.nt .lc-words td:first-child{font-weight:600}
+.nt .lc-full{line-height:1.75}
+.nt .lc-full .cm{color:#a9c79b}
+.nt pre .seg{display:inline-block;padding:0 4px;margin-left:-4px;line-height:1.75}
+.lc-fig{display:block;width:100%;height:auto;margin:12px 0}
+.lc-fig .ba{fill:var(--muted)}
+.lc-fig .ba.on{fill:var(--hl-line)}
+.lc-fig .wa{fill:#5b9bd5;fill-opacity:.55}
+.lc-fig text{font:13px Consolas,Menlo,monospace;fill:var(--muted);text-anchor:middle}
+.lc-fig line{stroke:var(--muted)}
+.nt th.pt{color:var(--accent);font:600 13px/1.4 Consolas,Menlo,monospace;vertical-align:top}
+.nt .tb table{background:var(--card)}
+.lc-big summary{cursor:pointer;font-weight:600;margin-top:12px}
+.lc-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-pn a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;color:var(--ink)}
+.lc-pn a:hover{border-color:var(--accent)}
+.lc-pn a:last-child:not(:first-child){text-align:right}
+.lc-pn small{display:block;color:var(--muted)}
+.lc-back{text-align:center;margin-top:16px;font-weight:600}
+@media(max-width:820px){.lc-pair,.lc-idea{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.lc-box{padding:6px 16px 18px}.lc-know>div,.lc-idea>div{padding:14px 16px}.nt .lc-words td,.nt .lc-words th{padding:7px 8px;font-size:14px}}
