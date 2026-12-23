@@ -138,15 +138,25 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&wor
 try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){works=false}
 draw();
 
+// ---------- a link to something inside a closed box opens the box ----------
+function reveal(){
+  var e=location.hash.length>1&&$(decodeURIComponent(location.hash.slice(1))),shut=false;
+  for(var p=e&&e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)p.open=shut=true;
+  if(shut)e.scrollIntoView({behavior:'instant'});
+}
+addEventListener('hashchange',reveal);reveal();
+
 // ---------- step-by-step code on a write-up page ----------
+// long page: every step has t, n, h and a button in #steps. short page: say (one sentence), h, and only a counter
 var data=$('lc-steps');if(!data)return;
-var S=JSON.parse(data.textContent),cur=0,code=$('code'),segs=[].slice.call(code.querySelectorAll('.seg'));
+var S=JSON.parse(data.textContent),cur=0,code=$('code'),segs=[].slice.call(code.querySelectorAll('.seg')),bar=$('steps');
 function show(i){
   cur=Math.max(0,Math.min(S.length-1,i));
   var s=S[cur];
-  $('detail').innerHTML='<h2>'+s.t+'：'+s.n+'</h2>'+s.h;
+  $('detail').innerHTML=(s.say?'<p class="say">'+s.say+'</p>':'<h2>'+s.t+'：'+s.n+'</h2>')+s.h;
   segs.forEach(function(e){e.classList.toggle('on',s.on.indexOf(+e.dataset.s)>=0)});
-  [].forEach.call($('steps').children,function(b,j){b.classList.toggle('on',j===cur);if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  if(!bar)$('count').textContent=(cur+1)+' / '+S.length;
+  else [].forEach.call(bar.children,function(b,j){b.classList.toggle('on',j===cur);if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
   // code that does not fit scrolls in its own box: bring the highlighted lines into view
   var on=segs.filter(function(e){return e.classList.contains('on')}),p=code.getBoundingClientRect();
@@ -158,9 +168,10 @@ function show(i){
 function pick(line){
   var hit=S.map(function(s,i){return s.on.indexOf(line)>=0?i:-1}).filter(function(i){return i>=0}),nx=hit.filter(function(i){return i>cur});
   show(nx.length?nx[0]:hit[0]);
-  if(innerWidth<960&&$('detail').getBoundingClientRect().top>innerHeight*.7)scrollTo({top:scrollY+$('prev').getBoundingClientRect().top-80,behavior:'smooth'});
+  if(!bar){if(innerWidth<960&&$('detail').getBoundingClientRect().top<70)$('detail').scrollIntoView({behavior:'smooth'})}
+  else if(innerWidth<960&&$('detail').getBoundingClientRect().top>innerHeight*.7)scrollTo({top:scrollY+$('prev').getBoundingClientRect().top-80,behavior:'smooth'});
 }
-S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.t;b.onclick=function(){show(i)};$('steps').appendChild(b)});
+if(bar)S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.t;b.onclick=function(){show(i)};bar.appendChild(b)});
 segs.forEach(function(e){e.onclick=function(){pick(+e.dataset.s)};e.onkeydown=function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();pick(+e.dataset.s)}}});
 $('prev').onclick=function(){show(cur-1)};$('next').onclick=function(){show(cur+1)};
 addEventListener('keydown',function(e){

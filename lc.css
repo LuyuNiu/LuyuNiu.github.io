@@ -166,3 +166,27 @@ html:has(.lc-con){scroll-behavior:auto} /* long page: jump straight to the conce
  .lc-run td.v::before{content:attr(data-k) "：";color:var(--muted);font-family:"Noto Sans SC",sans-serif}
  .lc-run td.m::before{color:inherit}
 }
+
+/* short pages: one key idea; the rest waits in a closed box */
+.lc-one{font-size:18px;line-height:1.8}
+.nt .lc-orig{display:flex;gap:20px;font-size:14px}
+.lc-orig a{text-decoration:underline;text-underline-offset:3px}
+.lc-key{background:var(--rose);border-radius:18px;padding:22px 28px;margin-bottom:44px}
+.nt .lc-key h2{font:600 15px Inter,"Noto Sans SC",sans-serif;color:var(--muted);margin:0 0 8px}
+.lc-key p{font-size:24px;line-height:1.65;font-weight:600}
+.lc-duo .nt-panel{scroll-margin-top:84px}
+.lc-duo .say{font-size:19px;font-weight:600;margin:0 0 14px}
+.lc-duo .nt-nav{align-items:center}
+.lc-duo #count{min-width:4em;text-align:center;color:var(--muted);font-size:14px}
+.lc-bxs{display:flex;flex-wrap:wrap;gap:8px}
+.lc-bxs .bx{min-width:56px;border:1px solid var(--accent);border-radius:8px;overflow:hidden;text-align:center;font:15px/1.6 Consolas,Menlo,"Noto Sans SC",monospace}
+.lc-bxs .bx b{display:block;background:var(--soft);padding:3px 12px;border-bottom:1px solid var(--accent)}
+.lc-bxs .bx span{display:block;padding:5px 12px}
+.lc-bxs .bx.m,.lc-bxs .bx.m b{background:var(--hl);color:var(--hl-ink)}
+.lc-bxs .bx.no{border-style:dashed;padding:18px 12px 19px;color:var(--muted)}
+.lc-pic{margin:16px 0}
+.lc-more{border:1px solid var(--line);border-radius:16px;padding:0 20px;margin:20px 0}
+.lc-more>summary{cursor:pointer;font-weight:600;color:var(--muted);padding:14px 0}
+.lc-more>.lc-toc{margin-top:10px}
+@media(min-width:960px){.lc-duo{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+@media(max-width:520px){.lc-key{padding:18px}.lc-key p{font-size:20px}.lc-more{padding:0 14px}}
