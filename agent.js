@@ -32,7 +32,7 @@
   new MutationObserver(placeholder).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 
   function offline() {
-    var p = both(el('p'), 'The assistant is offline right now. You can write to Luyu at ', '助手现在不在线，可以直接发邮件给鲁豫：');
+    var p = both(el('p'), 'The assistant could not be reached from your network (this can happen in mainland China). Everything it knows is on this page and in the résumé above, or write to Luyu at ', '你的网络连不上助手（中国大陆有时会这样）。它知道的内容都在这个页面和上面的简历里，也可以直接发邮件给鲁豫：');
     var a = el('a', '', email); a.href = 'mailto:' + email; p.append(a);
     add('bot err', p);
   }
@@ -53,14 +53,14 @@
     var mine = add('me', el('p', '', q));
     var wait = add('bot wait', both(el('p'), 'Searching her documents…', '正在查她的资料…'));
     toTop(mine);
-    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 30000), r = null;
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000), r = null;
     try {
       if (api) {
         var res = await fetch(api + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal,
           body: JSON.stringify({ question: q, lang: lang(), history: history }) });
         r = await res.json();
       }
-    } catch (e) { r = null; }   // no network, wrong address, or longer than 30 seconds
+    } catch (e) { r = null; }   // no network, wrong address, or longer than 15 seconds
     clearTimeout(timer);
     wait.remove();
     if (r && r.answer) {
